@@ -222,13 +222,13 @@ function weekView(n){
   var h='<div class="wrap">';
   h+='<div class="top"><a class="back" href="#/">→</a><div><div class="ttl">الأسبوع '+w.n+'</div>'+
      '<div class="sub2">'+esc(w.range)+' · '+esc(w.phaseName)+'</div></div>'+
-     '<span class="ph" style="background:'+w.color+';margin-inline-start:auto">'+st.pct+'%</span></div>';
+     '<span class="ph" id="wpct" style="background:'+w.color+';margin-inline-start:auto">'+st.pct+'%</span></div>';
 
   h+='<section class="card whead" style="--ac:'+w.color+'">'+
      '<div class="goal">'+esc(w.goal)+'</div>'+
      '<div class="meta"><span class="pill">'+esc(w.budgetTotal)+' ساعة</span>'+
      (w.tag?'<span class="pill">'+esc(w.tag)+'</span>':'')+
-     '<span class="pill">'+st.done+' من '+st.tot+' مهمة</span></div></section>';
+     '<span class="pill" id="wcnt">'+st.done+' من '+st.tot+' مهمة</span></div></section>';
 
   w.days.forEach(function(d,di){
     var isToday=(pos.state==='during'&&pos.week===w.n&&pos.day===di);
@@ -312,6 +312,9 @@ function refreshWeekBar(n){
   var s=document.getElementById('stxt'), b=document.getElementById('sbar');
   if(s)s.textContent='تم '+st.done+' من '+st.tot;
   if(b)b.style.width=st.pct+'%';
+  var pc=document.getElementById('wpct'), cn=document.getElementById('wcnt');
+  if(pc)pc.textContent=st.pct+'%';
+  if(cn)cn.textContent=st.done+' من '+st.tot+' مهمة';
 }
 
 document.addEventListener('click',function(e){
