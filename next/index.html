@@ -209,6 +209,12 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .hrow label:first-child{flex:0 0 118px}
 .wrap,.card,.day,.task .tb{min-width:0}
 html,body{overflow-x:hidden}
+.stagecard{text-align:center}.stagecard .sc1{font-size:12px;color:#64748B}.stagecard .sc2{font-size:22px;font-weight:800;margin-top:2px}.stagecard .sc3{font-size:13px;color:#334155;margin:2px 0 10px}.stagecard .sc4{font-size:12px;color:#64748B;margin-top:8px}
+.mapbox{margin-top:12px;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(15,23,42,.08)}.mapbox svg{display:block}.mapbox a{cursor:pointer}
+.pomoex{margin-top:8px;background:#fff;border:1px dashed #CBD5E1;border-radius:14px;padding:10px 12px;font-size:12px;color:#475569}.pomoex .pe1{margin-bottom:6px;color:#0F172A}.pomoex .pe2{display:flex;flex-direction:column;gap:5px}.pomoex i{display:inline-flex;width:18px;height:18px;border-radius:9px;background:#0F172A;color:#fff;font-style:normal;font-size:11px;align-items:center;justify-content:center;margin-left:8px}
+.pomo .steps{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;margin-bottom:10px}.pomo .steps span{padding:5px 10px;border-radius:12px;background:#F1F5F9;color:#94A3B8;font-weight:700}.pomo .steps span.on{background:#2563EB;color:#fff}.pomo.brk .steps span.on{background:#10B981}.pomo.brk .clock{color:#059669}.pomo .steps .ar{background:none;padding:0}
+.planechip{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;background:#fff;border-radius:14px;padding:11px 14px;font-size:13px;color:#334155;text-decoration:none;box-shadow:0 1px 4px rgba(15,23,42,.06)}.planechip span:nth-child(2){flex:1;font-weight:700}.planechip.go{background:linear-gradient(90deg,#2563EB,#7C3AED);color:#fff;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.02)}}
 
 </style>
 </head>
@@ -464,8 +470,11 @@ function viewToday(){
   var next=null;
   o.d.tasks.forEach(function(x){if(!next&&!state.done[x.id])next=x;});
   if(next){
-    h+='<button class="focusbtn" data-focus="1">⏱️ ابدأ 25 دقيقة تركيز على: '+esc(next.sub)+'</button>';
+    h+='<button class="focusbtn" data-focus="1">⏱️ ابدأ جلسة مذاكرة: '+esc(next.sub)+'</button>'+
+      '<div class="pomoex"><div class="pe1"><b>إزاي الجلسة؟ (بومودورو)</b></div><div class="pe2"><span><i>1</i>تركيز '+FOCUS+' دقيقة من غير موبايل</span><span><i>2</i>راحة '+BREAK+' دقايق</span><span><i>3</i>كرر. بعد 4 جلسات خد راحة 15 دقيقة</span></div></div>';
   }
+  (function(){var cs=currentStage(),pa=typeof state.meta.planeAt==='number'?state.meta.planeAt:cs,pend=cs>pa;
+    h+='<a class="planechip'+(pend?' go':'')+'" href="#/map"><span>✈️</span><span>'+(pend?'الطيارة جاهزة تطير للمحطة '+P.weeks[cs].n+'! اضغط تشوفها':'الطيارة عند المحطة '+P.weeks[cs].n+' من '+P.weeks.length)+'</span><span>←</span></a>';})();
   h+='<div class="sec">مهام النهارده</div><section class="card">';
   o.d.tasks.forEach(function(x){h+=taskRow(x);});
   h+='</section>';
@@ -559,50 +568,133 @@ function viewMe(){
     '<a href="'+P.links.images+'" target="_blank" rel="noopener"><span class="ic">⬇️</span><span>صفحة تحميل الصور</span></a></div></section></div>';
   return h;
 }
+
+var MAPY0=70,MAPDY=92;
+function mapPos(i){return {x:(i%2===0?95:265)+((i%4===1)?-8:(i%4===3)?8:0),y:MAPY0+i*MAPDY};}
+function currentStage(){for(var i=0;i<P.weeks.length;i++){if(weekStats(i).pct<100)return i;}return P.weeks.length-1;}
+function segD(i){var p=mapPos(i),q=mapPos(i+1),m=(p.y+q.y)/2;return 'M'+p.x+' '+p.y+' C'+p.x+' '+m+' '+q.x+' '+m+' '+q.x+' '+q.y;}
+function planeAngle(i){var p=mapPos(i),q=mapPos(Math.min(i+1,P.weeks.length-1));if(q.y===p.y&&q.x===p.x){q=mapPos(i);p=mapPos(Math.max(i-1,0));}return Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;}
 function viewMap(){
-  var h='<div class="wrap"><div class="top"><div><div class="ttl">خريطة الرحلة</div><div class="sub2">من 5 ديسمبر 2026 لحد 21 مايو 2027</div></div></div><section class="card"><div class="subs">';
-  P.subs.forEach(function(s){h+='<div class="sub" style="--c:'+s.color+'"><b style="color:'+s.color+'">'+esc(s.count)+'</b><span style="font-weight:700;color:#0F172A">'+esc(s.label)+'</span><span>'+esc(s.unit)+'</span></div>';});
-  h+='</div></section><div class="sec">المراحل الخمس</div><section class="card">';
-  P.phases.forEach(function(p){h+='<div class="phase"><span class="num" style="background:'+p.color+'">'+p.n+'</span><div><div class="pn">'+esc(p.name)+'</div><div class="pd">'+esc(p.desc)+'</div><div class="pd" style="color:#94A3B8">'+esc(p.dates)+'</div></div><span class="pw" style="color:'+p.color+'">'+esc(p.weeks)+'</span></div>';});
-  h+='</section><div class="sec">قواعد الرحلة</div><section class="card">';
+  var n=P.weeks.length,cur=currentStage(),W=360,H=MAPY0+(n-1)*MAPDY+90;
+  var ph=P.weeks[cur],st=weekStats(cur),left=st.tot-st.done;
+  var h='<div class="wrap"><div class="top"><div><div class="ttl">خريطة الرحلة</div><div class="sub2">'+n+' محطة (أسبوع لكل محطة) من 5 ديسمبر 2026 لحد 21 مايو 2027</div></div></div>';
+  h+='<section class="card stagecard" style="border-top:4px solid '+ph.color+'"><div class="sc1">✈️ الطيارة واقفة عند</div><div class="sc2">المحطة '+ph.n+' من '+n+'</div><div class="sc3">'+esc(ph.phaseName)+'</div>'+
+     '<div class="mini"><i style="width:'+st.pct+'%;background:'+ph.color+'"></i></div><div class="sc4">'+(left>0?'باقي '+left+' مهمة وتطير للمحطة اللي بعدها':'خلصت المحطة دي!')+'</div>'+
+     '<a class="cta" href="#/" style="display:block;text-align:center;text-decoration:none;margin-top:10px">كمّل مهام النهارده</a></section>';
+  h+='<div class="mapbox"><svg id="mapsvg" viewBox="0 0 '+W+' '+H+'" width="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0F2FE"/><stop offset="1" stop-color="#F0FDF4"/></linearGradient></defs><rect width="'+W+'" height="'+H+'" fill="url(#sky)" rx="18"/>';
+  var clouds=[[40,150],[300,260],[60,420],[310,560],[30,760],[300,900],[50,1100],[310,1250],[40,1450],[300,1600],[50,1800],[300,1950]];
+  clouds.forEach(function(c){if(c[1]<H-60)h+='<g opacity=".7"><ellipse cx="'+c[0]+'" cy="'+c[1]+'" rx="26" ry="9" fill="#fff"/><ellipse cx="'+(c[0]+14)+'" cy="'+(c[1]-7)+'" rx="16" ry="9" fill="#fff"/></g>';});
+  // phase bands
+  var idx=0;
+  P.phases.forEach(function(p){var c=parseInt((p.weeks.match(/\d+/)||[p.weeks==='أسبوعان'?2:1])[0],10);if(p.weeks.indexOf('أسبوعان')>=0)c=2;
+    var y1=mapPos(idx).y-46;h+='<rect x="8" y="'+y1+'" width="344" height="'+(c*MAPDY)+'" rx="14" fill="'+p.color+'" opacity=".07"/>';
+    h+='<text x="352" y="'+(y1+16)+'" text-anchor="end" font-size="11" font-weight="700" fill="'+p.color+'" style="font-family:inherit">المرحلة '+p.n+'</text>';
+    idx+=c;});
+  for(var i=0;i<n-1;i++){var done=weekStats(i).pct===100;h+='<path d="'+segD(i)+'" fill="none" stroke="'+(done?P.weeks[i].color:'#CBD5E1')+'" stroke-width="'+(done?5:3)+'" stroke-linecap="round" '+(done?'':'stroke-dasharray="2 9"')+'/>';}
+  for(var j=0;j<n;j++){var p=mapPos(j),w=P.weeks[j],s=weekStats(j),dn=s.pct===100,isc=j===cur;var R=22,C=2*Math.PI*R;
+    h+='<a href="#/w/'+w.n+'"><g>'+(isc?'<circle cx="'+p.x+'" cy="'+p.y+'" r="31" fill="'+w.color+'" opacity=".18"><animate attributeName="r" values="28;35;28" dur="2s" repeatCount="indefinite"/></circle>':'')+
+      '<circle cx="'+p.x+'" cy="'+p.y+'" r="'+R+'" fill="'+(dn?w.color:'#fff')+'" stroke="'+w.color+'" stroke-width="3"/>'+
+      (!dn&&s.pct>0?'<circle cx="'+p.x+'" cy="'+p.y+'" r="'+R+'" fill="none" stroke="'+w.color+'" stroke-width="7" stroke-dasharray="'+(C*s.pct/100)+' '+C+'" transform="rotate(-90 '+p.x+' '+p.y+')" opacity=".45"/>':'')+
+      '<text x="'+p.x+'" y="'+(p.y+6)+'" text-anchor="middle" font-size="16" font-weight="800" fill="'+(dn?'#fff':w.color)+'" style="font-family:inherit">'+(dn?'✓':w.n)+'</text>'+
+      '<text x="'+p.x+'" y="'+(p.y+40)+'" text-anchor="middle" font-size="10" fill="#475569" style="font-family:inherit">'+(w.tag?esc(w.tag):'أسبوع '+w.n)+'</text></g></a>';}
+  var fp=mapPos(n-1);
+  h+='<text x="'+fp.x+'" y="'+(fp.y+70)+'" text-anchor="middle" font-size="30">🏆</text><text x="'+fp.x+'" y="'+(fp.y+86)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309" style="font-family:inherit">الامتحان</text>';
+  var shown=(typeof state.meta.planeAt==='number')?Math.min(state.meta.planeAt,n-1):cur;
+  if(shown>cur)shown=cur;
+  var sp=mapPos(shown);
+  h+='<g id="plane" transform="translate('+sp.x+' '+(sp.y-2)+')"><g id="planer" transform="rotate('+(planeAngle(shown)+45)+')"><text font-size="34" text-anchor="middle" dominant-baseline="central" style="filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))">✈️</text></g></g>';
+  h+='</svg></div>';
+  h+='<div class="sec">قواعد الرحلة</div><section class="card">';
   P.rules.forEach(function(r){h+='<div class="rule"><span class="tick">✓</span><span>'+esc(r)+'</span></div>';});
   h+='</section><div class="sec">قبل ما تبدأ</div><div class="note">موعد الامتحان الرسمي لسه مش ثابت: الوزارة متناقضة بين مايو ويونيو 2027. الخطة بتنهي المنهج قبل 21 مايو، وفيه 3 أسابيع احتياطية لو الامتحان اتأجل ليونيو.</div></div>';
+  setTimeout(function(){mapFly(shown,cur);},60);
   return h;
 }
+var flying=false;
+function mapFly(from,to){
+  var svg=document.getElementById('mapsvg');if(!svg)return;
+  var pl=document.getElementById('plane'),pr=document.getElementById('planer');
+  var y=mapPos(to).y,box=svg.getBoundingClientRect(),sc=box.width/360;
+  if(from>=to){state.meta.planeAt=to;saveNow();window.scrollTo(0,Math.max(0,window.scrollY+box.top+y*sc-window.innerHeight*0.45));return;}
+  window.scrollTo(0,Math.max(0,window.scrollY+box.top+mapPos(from).y*sc-window.innerHeight*0.45));
+  if(flying)return;flying=true;
+  var i=from,NS='http://www.w3.org/2000/svg';
+  function seg(){
+    if(i>=to){flying=false;state.meta.planeAt=to;var nb=checkBadges();saveNow();
+      beep([523,659,784,1047],0.12);buzz([60,60,60]);confetti(80);
+      modal('<div class="mi">✈️</div><div class="mt">وصلت المحطة '+P.weeks[to].n+'</div><div class="ms">'+esc(P.weeks[to].phaseName)+'. كمّل، المحطة اللي بعدها قدامك.</div>','يلا');
+      nb.forEach(function(b){modal('<div class="mi">'+b[1]+'</div><div class="mt">إنجاز جديد: '+esc(b[2])+'</div><div class="ms">'+esc(b[3])+'</div>','جامد');});
+      return;}
+    var pa=document.createElementNS(NS,'path');pa.setAttribute('d',segD(i));var L=pa.getTotalLength(),t0=null,dur=1800;
+    var a0=planeAngle(i);
+    function step(ts){
+      if(!document.getElementById('plane')){flying=false;return;}
+      if(t0===null)t0=ts;var k=Math.min(1,(ts-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+      var pt=pa.getPointAtLength(L*e),pt2=pa.getPointAtLength(Math.min(L,L*e+2));
+      var ang=Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*180/Math.PI;
+      pl.setAttribute('transform','translate('+pt.x+' '+(pt.y-2-Math.sin(k*Math.PI)*8)+')');pr.setAttribute('transform','rotate('+(ang+45)+')');
+      var yy=window.scrollY+svg.getBoundingClientRect().top+pt.y*sc-window.innerHeight*0.45;window.scrollTo(0,Math.max(0,yy));
+      if(k<1)requestAnimationFrame(step);else{i++;beep([440+i*30],0.08);seg();}
+    }
+    requestAnimationFrame(step);
+  }
+  setTimeout(seg,500);
+}
 
-/* ---------- focus timer ---------- */
-var tmr=null;
+/* ---------- focus timer (pomodoro) ---------- */
+var tmr=null,FOCUS=25,BREAK=5;
 function startFocus(){
-  var end=Date.now()+25*60000;state.meta.timerEnd=end;state.meta.timerStart=Date.now();saveNow();runTimer();
+  var m=state.meta;m.phase='focus';m.timerStart=Date.now();m.timerEnd=Date.now()+FOCUS*60000;saveNow();runTimer();
+}
+function timerHtml(ph){
+  var fo=ph==='focus';
+  return '<div class="mdl pomo '+(fo?'':'brk')+'"><div class="steps"><span class="'+(fo?'on':'')+'">① تركيز '+FOCUS+' د</span><span class="ar">←</span><span class="'+(fo?'':'on')+'">② راحة '+BREAK+' د</span></div>'+
+    '<div class="mt">'+(fo?'وقت التركيز':'وقت الراحة')+'</div><div class="clock" id="clk">'+pad(fo?FOCUS:BREAK)+':00</div>'+
+    '<div class="ms">'+(fo?'اقفل الموبايل وخلّيك في مهمة واحدة بس لحد ما العداد يخلص.':'قوم اتحرك، اشرب مية، وبعيد عن الشاشة. هنكمّل بعد العداد.')+'</div>'+
+    (fo?'<button class="mbtn ghost" data-tstop="1">وقّف الجلسة</button>':'<button class="mbtn ghost" data-tskip="1">كفاية راحة، يلا نكمّل</button>')+'</div>';
 }
 function runTimer(){
-  var end=state.meta.timerEnd;if(!end)return;
+  var m=state.meta,ph=m.phase||'focus',end=m.timerEnd;if(!end)return;
   var o=document.getElementById('tmr');
-  if(!o){o=document.createElement('div');o.id='tmr';o.className='ovl tmr';
-    o.innerHTML='<div class="mdl"><div class="mt">تركيز</div><div class="clock" id="clk">25:00</div><div class="ms">موبايلك على جنب. مهمة واحدة بس.</div><button class="mbtn ghost" data-tstop="1">وقّف</button></div>';
-    document.body.appendChild(o);}
+  if(!o){o=document.createElement('div');o.id='tmr';o.className='ovl tmr';document.body.appendChild(o);}
+  o.dataset.ph=ph;o.innerHTML=timerHtml(ph);
   clearInterval(tmr);
   function tick(){
     var left=Math.max(0,Math.round((state.meta.timerEnd-Date.now())/1000));
     var c=document.getElementById('clk');if(c)c.textContent=pad(Math.floor(left/60))+':'+pad(left%60);
-    if(left<=0){clearInterval(tmr);finishFocus(25,true);}
+    if(left<=0){clearInterval(tmr);if(ph==='focus')finishFocus(FOCUS,true);else endBreak();}
   }
   tick();tmr=setInterval(tick,500);
 }
 function finishFocus(min,full){
   clearInterval(tmr);var o=document.getElementById('tmr');if(o)o.remove();
-  var el=state.meta.timerStart;state.meta.timerEnd=0;state.meta.timerStart=0;
-  if(min>=5){state.meta.focusMin+=min;if(full)state.meta.sessions++;}
+  var m=state.meta;m.timerEnd=0;m.timerStart=0;m.phase='';
+  if(min>=5){m.focusMin+=min;if(full)m.sessions++;}
   var nb=checkBadges();saveNow();
-  if(full){beep([523,659,784,1047],0.12);buzz([60,60,60]);confetti(90);
-    modal('<div class="mi">⏱️</div><div class="mt">25 دقيقة تركيز خلصت</div><div class="mx">+5 نقاط</div><div class="ms">خد 5 دقايق راحة، وبعدين كمّل.</div>','تمام');}
+  if(full){
+    beep([523,659,784,1047],0.12);buzz([60,60,60]);confetti(90);
+    m.phase='break';m.timerStart=Date.now();m.timerEnd=Date.now()+BREAK*60000;saveNow();
+    modal('<div class="mi">🎉</div><div class="mt">خلصت '+FOCUS+' دقيقة تركيز</div><div class="ms">دلوقتي '+BREAK+' دقايق راحة. ابعد عن الشاشة.</div>','ابدأ الراحة');
+    nb.forEach(function(b){modal('<div class="mi">'+b[1]+'</div><div class="mt">إنجاز جديد: '+esc(b[2])+'</div><div class="ms">'+esc(b[3])+'</div>','جامد');});
+    var wait=setInterval(function(){if(!mopen){clearInterval(wait);if(state.meta.phase==='break')runTimer();}},200);
+    return;
+  }
   nb.forEach(function(b){modal('<div class="mi">'+b[1]+'</div><div class="mt">إنجاز جديد: '+esc(b[2])+'</div><div class="ms">'+esc(b[3])+'</div>','جامد');});
+  route(true);
+}
+function endBreak(){
+  clearInterval(tmr);var o=document.getElementById('tmr');if(o)o.remove();
+  var m=state.meta;m.timerEnd=0;m.timerStart=0;m.phase='';saveNow();
+  beep([784,659,784],0.12);buzz([80,60,80]);
+  modal('<div class="mi">⏱️</div><div class="mt">الراحة خلصت</div><div class="ms">جلسة جديدة؟ '+FOCUS+' دقيقة تركيز.</div>','ابدأ جلسة جديدة');
+  var wait=setInterval(function(){if(!mopen){clearInterval(wait);if(!state.meta.timerEnd)startFocus();}},200);
   route(true);
 }
 
 /* ---------- ics ---------- */
 function icsDate(d,time){var a=time.split(':');return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(+a[0])+pad(+a[1])+'00';}
 function downloadIcs(){
+  if(window.RescueApp&&RescueApp.scheduleDaily){var tt=(state.meta.time||'16:00').split(':');try{RescueApp.scheduleDaily(+tt[0],+tt[1],'وقت المذاكرة'+(state.meta.cue?' ('+state.meta.cue+')':''));}catch(e){}return;}
   var m=state.meta,t=m.time||'16:00',s=today0(),e=addDays(START,NDAYS-1);
   if(s<START)s=START;
   var endT=(function(){var a=t.split(':');var h=(+a[0]+1)%24;return pad(h)+':'+pad(+a[1]);})();
@@ -662,13 +754,14 @@ document.addEventListener('click',function(e){
     route(true);return;
   }
   if(e.target.closest('[data-focus]')){startFocus();return;}
+  if(e.target.closest('[data-tskip]')){endBreak();return;}
   if(e.target.closest('[data-tstop]')){
     var el=state.meta.timerStart?Math.floor((Date.now()-state.meta.timerStart)/60000):0;finishFocus(el,false);return;
   }
   if(e.target.closest('[data-savehabit]')){
     var tm=document.getElementById('htime'),cu=document.getElementById('hcue');
     if(tm&&tm.value){state.meta.time=tm.value;state.meta.cue=cu?cu.value.trim():'';saveNow();downloadIcs();
-      modal('<div class="mi">🕘</div><div class="mt">اتثبّت الميعاد</div><div class="ms">نزّلنا لك ملف تقويم يومي الساعة '+esc(state.meta.time)+'. افتحه وأضفه للتقويم عشان يفكّرك كل يوم.</div>','تمام');
+      modal('<div class="mi">🕘</div><div class="mt">اتثبّت الميعاد</div><div class="ms">'+(window.RescueApp?'فعّلنا تنبيه يومي الساعة '+esc(state.meta.time)+' على موبايلك.':'نزّلنا لك ملف تقويم يومي الساعة '+esc(state.meta.time)+'. افتحه وأضفه للتقويم عشان يفكّرك كل يوم.')+'</div>','تمام');
       route(true);}
     return;
   }
@@ -694,4 +787,4 @@ else if(state.meta.timerEnd){state.meta.timerEnd=0;saveNow();}
 
 </script>
 </body>
-</html>
+ </html>
