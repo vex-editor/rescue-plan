@@ -382,7 +382,7 @@ function load(){
   return s;
 }
 var state=load();
-function saveNow(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function saveNow(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}try{clearTimeout(saveNow.w);saveNow.w=setTimeout(function(){try{widgetSync();}catch(e){}},1000);}catch(e){}}
 function save(){clearTimeout(save.t);save.t=setTimeout(saveNow,250);}
 
 /* ---------- plan index ---------- */
@@ -951,6 +951,8 @@ function pomoSkip(){
 }
 window.__pomoAct=function(a){
   try{
+    if(a==='open_today'){location.hash='#/';route();return;}
+    if(a==='focus'){location.hash='#/';route();if(!(state.meta&&state.meta.phase))startFocus();return;}
     var m=state.meta;if(!m||!m.phase)return;
     if(a==='pause')pomoPause();
     else if(a==='skip')pomoSkip();
@@ -1527,6 +1529,16 @@ function subjStats(){
   return S;
 }
 
+/* ---------- home-screen widget summary (read-only) ---------- */
+function widgetSync(){
+  if(!(window.RescueApp&&RescueApp.syncWidget))return;
+  var t=today0(),diff=dayDiff(t,START),idx=Math.min(NDAYS-1,Math.max(0,diff)),o=DAYS[idx];if(!o)return;
+  var ds=dayStats(o),li=levelInfo(),st=streakInfo(),tasks=[];
+  o.d.tasks.forEach(function(k){if(tasks.length<3&&!state.done[k.id])tasks.push({t:String(k.sub+': '+k.text).slice(0,60),d:0});});
+  if(!tasks.length)o.d.tasks.slice(0,3).forEach(function(k){tasks.push({t:String(k.sub+': '+k.text).slice(0,60),d:1});});
+  var j={day:dkey(t),lvl:li.n,name:li.name,xp:li.xp,nxt:li.next,pct:li.pct,streak:st.cur,dp:ds.pct,done:ds.done,tot:ds.tot,tasks:tasks};
+  try{RescueApp.syncWidget(JSON.stringify(j));}catch(e){}
+}
 /* ---------- exam mode ---------- */
 var EXKEY='rescue2027.exam.v1';
 function examLoad(){try{var x=JSON.parse(localStorage.getItem(EXKEY)||'{}');}catch(e){var x={};}
@@ -1835,6 +1847,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&doc
 pomoCfg();
 rpgInit();
 route();
+setTimeout(function(){try{widgetSync();}catch(e){}},1500);
 settleTimer();
 rpgCheck();
 })();
