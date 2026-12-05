@@ -868,6 +868,7 @@ function __beepOsc(freqs,dur){
   }catch(e){}
 }
 function alarmSoundFile(freqs,dur){
+  if(window.RescueApp)return true;
   if(__almBad)return false;
   try{
     if(!__almA){
