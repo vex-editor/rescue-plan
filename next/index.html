@@ -815,11 +815,54 @@ function pomoForm(){
   '<button class="mbtn ghost" data-act="pomotog" data-k="ab">الراحة تبدأ لوحدها: '+(pc.ab?'شغّال':'مقفول')+'</button>'+
   '<button class="mbtn ghost" data-act="pomotog" data-k="af">جلسة جديدة تبدأ لوحدها: '+(pc.af?'شغّال':'مقفول')+'</button>'+
   (window.RescueApp&&RescueApp.overlayTimer?'<button class="mbtn ghost" data-act="pomotog" data-k="ov">النافذة العائمة فوق التطبيقات: '+(pc.ov?'شغّال':'مقفول')+'</button>':'')+
+  (window.RescueApp&&RescueApp.testAlarm?'<button class="mbtn ghost" data-act="pomotest">🔔 جرّب المنبه (هيرن بعد 5 ثواني)</button>':'')+
   '<button class="mbtn" data-act="sclose">تمام</button>';
 }
 function pomoAlarm(end,txt){if(window.RescueApp&&RescueApp.scheduleTimer){try{RescueApp.scheduleTimer(end,txt);}catch(e){}}}
 function pomoAlarmOff(){if(window.RescueApp&&RescueApp.cancelTimer){try{RescueApp.cancelTimer();}catch(e){}}}
+function pomoAlarmPause(){if(window.RescueApp&&RescueApp.pauseAlarm){try{RescueApp.pauseAlarm();}catch(e){}}}
+function alarmBeep(freqs,dur){
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.resume)actx.resume();
+    var t0=actx.currentTime;
+    freqs.forEach(function(f,i){
+      var o=actx.createOscillator(),g=actx.createGain();
+      o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,t0+i*dur);
+      g.gain.exponentialRampToValueAtTime(0.28,t0+i*dur+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t0+(i+1)*dur+0.25);
+      o.connect(g);g.connect(actx.destination);
+      o.start(t0+i*dur);o.stop(t0+(i+1)*dur+0.3);
+    });
+  }catch(e){}
+}
 function pomoLive(end,label){if(window.RescueApp&&RescueApp.ongoingTimer){try{RescueApp.ongoingTimer(end,label);}catch(e){}}if(pomoCfg().ov&&window.RescueApp&&RescueApp.overlayTimer){try{RescueApp.overlayTimer(end,label);}catch(e){}}}
+function pomoPause(){
+  var m=state.meta;if(!m.phase||!m.timerEnd)return;
+  if(m.paused){
+    m.paused=0;m.timerStart=Date.now();m.timerEnd=Date.now()+Math.max(1000,m.pausedLeft||1000);m.pausedLeft=0;saveNow();
+    pomoAlarm(m.timerEnd,m.phase==='focus'?'خلصت جلسة التركيز 🎉 ابدأ راحتك':'الراحة خلصت ⏱️ يلا نكمّل');
+    pomoLive(m.timerEnd,m.phase==='focus'?'⏱️ تركيز شغال':'☕ راحة');
+  }else{
+    m.paused=1;m.pausedLeft=Math.max(1000,m.timerEnd-Date.now());saveNow();
+    pomoAlarmPause();pomoLive(0,'⏸️ متوقف مؤقتًا');
+  }
+  runTimer();
+}
+function pomoSkip(){
+  var m=state.meta;
+  if(m.phase==='focus'&&m.timerStart){var el=Math.max(1,Math.floor((Date.now()-m.timerStart)/60000));finishFocus(el,true);}
+  else if(m.phase==='break'){endBreak();}
+}
+window.__pomoAct=function(a){
+  try{
+    var m=state.meta;if(!m||!m.phase)return;
+    if(a==='pause')pomoPause();
+    else if(a==='skip')pomoSkip();
+    else if(a==='stop'){var el=m.timerStart?Math.floor((Date.now()-m.timerStart)/60000):0;finishFocus(el,false);}
+  }catch(e){}
+};
 function startFocus(){
   pomoCfg();var m=state.meta;m.phase='focus';m.brkLen=0;m.timerStart=Date.now();m.timerEnd=Date.now()+FOCUS*60000;saveNow();
   pomoAlarm(m.timerEnd,'خلصت جلسة التركيز 🎉 ابدأ راحتك');
@@ -831,7 +874,8 @@ function timerHtml(ph){
   return '<div class="mdl pomo '+(fo?'':'brk')+'"><div class="steps"><span class="'+(fo?'on':'')+'">① تركيز '+FOCUS+' د</span><span class="ar">←</span><span class="'+(fo?'':'on')+'">② راحة '+BREAK+' د</span></div>'+
     '<div class="mt">'+(fo?'وقت التركيز':'وقت الراحة')+'</div><div class="clock" id="clk">'+pad(fo?FOCUS:BREAK)+':00</div>'+
     '<div class="ms">'+(fo?'اقفل الموبايل وخلّيك في مهمة واحدة بس لحد ما العداد يخلص.':'قوم اتحرك، اشرب مية، وبعيد عن الشاشة. هنكمّل بعد العداد.')+'</div>'+
-    (fo?'<button class="mbtn ghost" data-tstop="1">وقّف الجلسة</button>':'<button class="mbtn ghost" data-tskip="1">كفاية راحة، يلا نكمّل</button>')+
+    '<button class="mbtn ghost" data-tpause="1">'+(state.meta.paused?'▶️ كمّل العداد':'⏸️ إيقاف مؤقت')+'</button>'+
+    (fo?'<button class="mbtn ghost" data-tskip2="1">⏭️ تخطي للراحة</button><button class="mbtn ghost" data-tstop="1">وقّف الجلسة</button>':'<button class="mbtn ghost" data-tskip="1">كفاية راحة، يلا نكمّل</button>')+
     '<button class="mbtn ghost" data-act="pomoset">⚙️ أوقات العداد</button></div>';
 }
 function runTimer(){
@@ -845,7 +889,13 @@ function runTimer(){
   if(!end){o.remove();return;}
   o.dataset.ph=ph;o.innerHTML=timerHtml(ph);
   clearInterval(tmr);
+  if(state.meta.paused){
+    var lp=Math.max(0,Math.round((state.meta.pausedLeft||0)/1000));
+    var cp=document.getElementById('clk');if(cp)cp.textContent=pad(Math.floor(lp/60))+':'+pad(lp%60);
+    return;
+  }
   function tick(){
+    if(state.meta.paused)return;
     var left=Math.max(0,Math.round((state.meta.timerEnd-Date.now())/1000));
     var c=document.getElementById('clk');if(c)c.textContent=pad(Math.floor(left/60))+':'+pad(left%60);
     if(left<=0){clearInterval(tmr);if(ph==='focus')finishFocus(FOCUS,true);else{var tb=dkey(today0());state.meta.rpg.brkDay[tb]=(state.meta.rpg.brkDay[tb]||0)+1;endBreak();}}
@@ -854,12 +904,12 @@ function runTimer(){
 }
 function finishFocus(min,full){
   clearInterval(tmr);pomoAlarmOff();var o=document.getElementById('tmr');if(o)o.remove();
-  var m=state.meta;m.timerEnd=0;m.timerStart=0;m.phase='';m.brkLen=0;
+  var m=state.meta;m.timerEnd=0;m.timerStart=0;m.phase='';m.brkLen=0;m.paused=0;m.pausedLeft=0;
   var tkf=dkey(today0());if(min>=5){m.focusMin+=min;m.rpg.focusDay[tkf]=(m.rpg.focusDay[tkf]||0)+min;if(full){m.sessions++;m.rpg.sessDay[tkf]=(m.rpg.sessDay[tkf]||0)+1;}}
   var nb=checkBadges();saveNow();rpgCheck();
   if(full){
     var pc=pomoCfg(),isLong=(m.sessions%pc.c===0),blen=isLong?pc.l:pc.b;
-    beep([523,659,784,1047],0.12);buzz([60,60,60]);confetti(90);
+    alarmBeep([659,784,1047,784,1047],0.14);buzz([60,60,60]);confetti(90);
     m.phase='break';m.brkLen=blen;
     if(pc.ab){m.timerStart=Date.now();m.timerEnd=Date.now()+blen*60000;saveNow();pomoAlarm(m.timerEnd,'الراحة خلصت ⏱️ يلا نكمّل');pomoLive(m.timerEnd,isLong?'☕ راحة طويلة':'☕ راحة');}
     else saveNow();
@@ -873,6 +923,7 @@ function finishFocus(min,full){
 }
 function settleTimer(){
   var m=state.meta;
+  if(m.paused&&m.phase&&m.timerEnd){runTimer();return;}
   if(m.phase==='break'&&!m.timerEnd){runTimer();return;}
   if(m.timerEnd&&m.timerEnd>Date.now()){runTimer();return;}
   if(m.timerEnd){
@@ -882,8 +933,8 @@ function settleTimer(){
 }
 function endBreak(){
   clearInterval(tmr);pomoAlarmOff();var o=document.getElementById('tmr');if(o)o.remove();
-  var m=state.meta;m.timerEnd=0;m.timerStart=0;m.phase='';m.brkLen=0;saveNow();rpgCheck();
-  beep([784,659,784],0.12);buzz([80,60,80]);
+  var m=state.meta;m.timerEnd=0;m.timerStart=0;m.phase='';m.brkLen=0;m.paused=0;m.pausedLeft=0;saveNow();rpgCheck();
+  alarmBeep([784,659,784,659],0.14);buzz([80,60,80]);
   var pc=pomoCfg();
   modal('<div class="mi">⏱️</div><div class="mt">الراحة خلصت</div><div class="ms">جلسة جديدة؟ '+FOCUS+' دقيقة تركيز.</div>',pc.af?'ابدأ جلسة جديدة':'تمام');
   if(pc.af){var wait=setInterval(function(){if(!mopen){clearInterval(wait);if(!state.meta.timerEnd&&state.meta.phase!=='break')startFocus();}},200);}
@@ -1099,6 +1150,7 @@ function rpgClick(e){
     pomoAlarm(m2.timerEnd,'الراحة خلصت ⏱️ يلا نكمّل');pomoLive(m2.timerEnd,'☕ راحة');runTimer();return true;
   }
   if(act==='pomoset'){openSheet(pomoForm());return true;}
+  if(act==='pomotest'){if(window.RescueApp&&RescueApp.testAlarm){try{RescueApp.testAlarm();toast('🔔 المنبه هيرن بعد 5 ثواني. اخرج من التطبيق واستنى.');}catch(e){}}return true;}
   if(act==='pomotog'){
     var pk=a.getAttribute('data-k'),pc2=pomoCfg();pc2[pk]=pc2[pk]?0:1;saveNow();
     if(document.getElementById('sheet'))openSheet(pomoForm());else route(true);return true;
@@ -1207,6 +1259,8 @@ document.addEventListener('click',function(e){
   }
   if(e.target.closest('[data-focus]')){startFocus();return;}
   if(e.target.closest('[data-tskip]')){endBreak();return;}
+  if(e.target.closest('[data-tskip2]')){pomoSkip();return;}
+  if(e.target.closest('[data-tpause]')){pomoPause();return;}
   if(e.target.closest('[data-tstop]')){
     var el=state.meta.timerStart?Math.floor((Date.now()-state.meta.timerStart)/60000):0;finishFocus(el,false);return;
   }
@@ -1242,4 +1296,4 @@ rpgCheck();
 
 </script>
 </body>
- </html>
+   </html>
