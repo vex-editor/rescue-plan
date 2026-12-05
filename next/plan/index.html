@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080D18">
+<title>خطة الإنقاذ — الجدول الملموس</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:dark;background:#080D18}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif;
+ background:radial-gradient(130% 90% at 50% -12%,#16233c 0%,#0B1220 46%,#080D18 100%) fixed;color:#F4F7FF;
+ padding:0 0 40px;font-size:15px;line-height:1.5}
+body:before,body:after{content:"";position:fixed;pointer-events:none;z-index:0;border-radius:50%;filter:blur(58px)}
+body:before{width:300px;height:300px;top:-130px;inset-inline-end:-100px;background:radial-gradient(circle,rgba(57,135,255,.40),transparent 70%)}
+body:after{width:260px;height:260px;top:44%;inset-inline-start:-130px;background:radial-gradient(circle,rgba(150,112,255,.24),transparent 70%)}
+a{color:inherit;text-decoration:none}
+.hd{position:relative;z-index:1;padding:14px 14px 12px;background:linear-gradient(180deg,rgba(20,34,56,.92),rgba(8,13,24,.72));
+ border-bottom:1px solid rgba(255,255,255,.10);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.hrow{display:flex;align-items:center;gap:10px}
+.back{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:17px;flex:0 0 auto}
+.hdt{font-size:17px;font-weight:700;letter-spacing:.2px}
+.hds{font-size:11.5px;color:#75849B;margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.042));border:1px solid rgba(255,255,255,.13);
+ border-radius:16px;padding:9px 8px;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.10)}
+.stat b{display:block;font-size:15px;line-height:1.2;margin-bottom:2px}
+.stat span{font-size:10.5px;color:#75849B;display:block}
+.stat.g b{color:#F5C451}.stat.b b{color:#45D9F5}.stat.v b{color:#9670FF}
+.pw{margin-top:12px}
+.pbar{height:9px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden;border:1px solid rgba(255,255,255,.09)}
+.pbar i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#35D49A,#45D9F5 60%,#3987FF);transition:width .35s}
+.pmeta{display:flex;justify-content:space-between;font-size:11px;color:#A5B1C5;margin-top:5px}
+main{position:relative;z-index:1;padding:14px 12px 0;max-width:520px;margin:0 auto}
+.lead{font-size:12px;color:#A5B1C5;margin:0 4px 12px}
+.day{background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.042));border:1px solid rgba(255,255,255,.13);
+ border-radius:20px;box-shadow:0 10px 28px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.10);margin-bottom:12px;overflow:hidden}
+.day.today{background:linear-gradient(180deg,rgba(57,135,255,.16),rgba(255,255,255,.045));border-color:rgba(120,170,255,.45);box-shadow:0 0 0 1px rgba(57,135,255,.45),0 12px 30px rgba(20,60,140,.34)}
+.day.done{border-color:rgba(53,212,154,.45)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:11px 13px;border-bottom:1px solid rgba(255,255,255,.09);flex-wrap:wrap}
+.dhl{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+.dhl b{font-size:14.5px}
+.dhd{font-size:12px;color:#A5B1C5}
+.hrs{font-size:12px;font-weight:700;color:#45D9F5;background:rgba(69,217,245,.12);border:1px solid rgba(69,217,245,.25);border-radius:99px;padding:3px 9px}
+.resth{color:#9670FF;background:rgba(150,112,255,.13);border-color:rgba(150,112,255,.28)}
+.blocks{padding:4px 0 6px}
+.blk{padding:9px 12px}
+.bhead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.blk+.blk{border-top:1px dashed rgba(255,255,255,.08)}
+.bt{font-size:11px;color:#8FA0B8;direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bh{font-size:10px;color:#5F6D82;margin-inline-start:auto;white-space:nowrap}
+.bchk{display:block;flex:0 0 auto}
+.bchk input{position:absolute;opacity:0;width:0;height:0}
+.bchk i{display:block;width:21px;height:21px;border-radius:7px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.05);position:relative}
+.bchk input:checked+i{background:linear-gradient(180deg,#35D49A,#20B87F);border-color:#35D49A}
+.bchk input:checked+i:after{content:"";position:absolute;inset:0;background:no-repeat center/13px url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23071326' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='M20 6L9 17l-5-5'/></svg>")}
+.bl{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;line-height:1.5;margin-bottom:2px}
+.ls.cnt{opacity:.6;font-size:11.5px;margin-bottom:4px}
+.ls .sb{font-size:10px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 38%,transparent);border-radius:99px;padding:1px 7px;flex:0 0 auto}
+.ls .lt{flex:1 1 130px;min-width:0;color:#E7EDFA}
+.ls .lh{font-size:10px;color:#75849B;flex:0 0 auto}
+.bg{font-size:9.5px;border-radius:99px;padding:1px 6px;border:1px solid transparent;flex:0 0 auto}
+.bg-m{color:#F5C451;background:rgba(245,196,81,.13);border-color:rgba(245,196,81,.30)}
+.bg-n{color:#35D49A;background:rgba(53,212,154,.13);border-color:rgba(53,212,154,.30)}
+.bg-p{color:#45D9F5;background:rgba(69,217,245,.12);border-color:rgba(69,217,245,.28)}
+.bg-l{color:#9670FF;background:rgba(150,112,255,.13);border-color:rgba(150,112,255,.30)}
+.cont{font-style:normal;font-size:10px;color:#75849B}
+.freeb{font-size:11.5px;color:#75849B}
+.blk.buf .bl{padding-top:1px}
+.blk.free .bl{padding-top:1px}
+.restb{padding:12px 13px;font-size:13px;color:#A5B1C5}
+.sec{max-width:520px;margin:20px auto 0;padding:0 12px}
+.sec h2{font-size:15px;margin:0 0 4px;display:flex;align-items:center;gap:7px}
+.sec .sh{font-size:11.5px;color:#75849B;margin:0 0 10px}
+.warn{font-size:11.5px;color:#F5C451;background:rgba(245,196,81,.10);border:1px solid rgba(245,196,81,.28);border-radius:12px;padding:8px 10px;margin-bottom:10px}
+.ph{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.038));border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:11px 12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ph .pt{font-size:13px;font-weight:600}
+.ph .pd{font-size:11px;color:#75849B;margin-top:2px}
+.ph .ph2{font-size:11.5px;color:#45D9F5;font-weight:700;flex:0 0 auto}
+.foot{max-width:520px;margin:18px auto 0;padding:0 14px;font-size:11px;color:#75849B;text-align:center}
+.tchip{background:linear-gradient(90deg,#3987FF,#45D9F5);color:#04121F;font-size:10px;font-weight:800;padding:2px 9px;border-radius:99px;letter-spacing:.3px}
+.day{position:relative}
+</style>
+</head>
+<body>
+<header class="hd">
+<div class="hrow"><a class="back" href="../" aria-label="رجوع">→</a><div><div class="hdt">الجدول الملموس</div><div class="hds">من الاثنين 7 ديسمبر 2026 لحد الأحد 3 يناير 2027</div></div></div>
+<div class="stats">
+<div class="stat g"><b>14 ديسمبر</b><span>المتراكم يخلص</span></div>
+<div class="stat b"><b>3 يناير</b><span>المنهج يخلص</span></div>
+<div class="stat v"><b>141.4 س</b><span>إجمالي الساعات</span></div>
+</div>
+<div class="pw"><div class="pbar"><i></i></div><div class="pmeta"><span id="pcnt">0 من 111 بلوك</span><span id="pct">0%</span></div></div>
+</header>
+<main>
+<p class="lead">كل بلوك فيه تشيك — علّم عليه وخلاص، والتقدم بيتحفظ في المتصفح ويفضل زي ما هو لما تقفل الصفحة. البلوكات 7 ساعات محتوى + ساعة هامش تعويض، والخميس نص يوم، والجمعة راحة.</p>
+<article class="day" data-date="2026-12-07">
+<div class="dh"><div class="dhl"><b>الاثنين</b><span class="dhd">7 ديسمبر</span></div><div class="hrs">6.6 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-07|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-07|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">الوحدة 1: العلم بين القانون والضمير + الأسماء الخمسة</span><span class="bg bg-m">متراكم</span><span class="lh">1.53س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-07|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-07|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">تكملة · الوحدة 1: العلم بين القانون والضمير + الأسماء الخمسة</span></div>
+<div class="ls" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">Unit 1 Section A: Social Reflection</span><span class="bg bg-m">متراكم</span><span class="lh">1.32س</span></div>
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و1 د1: بناء الدولة المصرية واستمرارها</span><span class="bg bg-m">متراكم</span><span class="lh">1.33س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-07|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-07|b3"><i></i></label><span class="bt">10:45 – 12:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">تكملة · و1 د1: بناء الدولة المصرية واستمرارها</span></div>
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">1-1 تطور تكنولوجيا المعلومات والتحول الاجتماعي</span><span class="bg bg-m">متراكم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-07|b4"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-07|b4"><i></i></label><span class="bt">13:15 – 14:45</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 1-1 تطور تكنولوجيا المعلومات والتحول الاجتماعي</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-07|b5"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-07|b5"><i></i></label><span class="bt">15:00 – 16:00</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 1-1 تطور تكنولوجيا المعلومات والتحول الاجتماعي</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">16:00 – 17:00</span><span class="bh">هامش</span></div><div class="bl"><div class="ls freeb">هامش تعويض — لو اتأخرت عوّض هنا، ولو خلصت بدري ريّح</div></div></div>
+</div></article>
+<article class="day" data-date="2026-12-08">
+<div class="dh"><div class="dhl"><b>الثلاثاء</b><span class="dhd">8 ديسمبر</span></div><div class="hrs">6.6 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-08|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-08|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">الوحدة 1: الخلق جوهر الفضيلة + تابع الأسماء الخمسة</span><span class="bg bg-m">متراكم</span><span class="lh">1.53س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-08|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-08|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">تكملة · الوحدة 1: الخلق جوهر الفضيلة + تابع الأسماء الخمسة</span></div>
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و1 د2: الدولة القديمة ومقاومة الاحتلال</span><span class="bg bg-m">متراكم</span><span class="lh">1.33س</span></div>
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">1-2 كيف يعمل الذكاء الاصطناعي</span><span class="bg bg-m">متراكم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-08|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-08|b3"><i></i></label><span class="bt">10:45 – 12:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 1-2 كيف يعمل الذكاء الاصطناعي</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-08|b4"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-08|b4"><i></i></label><span class="bt">13:15 – 14:45</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 1-2 كيف يعمل الذكاء الاصطناعي</span></div>
+<div class="ls" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">Unit 1 Section B: Shared Responsibility</span><span class="bg bg-m">متراكم</span><span class="lh">1.32س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-08|b5"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-08|b5"><i></i></label><span class="bt">15:00 – 16:00</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">تكملة · Unit 1 Section B: Shared Responsibility</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">16:00 – 17:00</span><span class="bh">هامش</span></div><div class="bl"><div class="ls freeb">هامش تعويض — لو اتأخرت عوّض هنا، ولو خلصت بدري ريّح</div></div></div>
+</div></article>
+<article class="day" data-date="2026-12-09">
+<div class="dh"><div class="dhl"><b>الأربعاء</b><span class="dhd">9 ديسمبر</span></div><div class="hrs">6.6 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-09|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-09|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و1 د3: التحولات الكبرى (العصر الوسيط)</span><span class="bg bg-m">متراكم</span><span class="lh">1.33س</span></div>
+<div class="ls" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">الوحدة 1: العلم نور (شعر) + تطبيق الأسماء الخمسة</span><span class="bg bg-m">متراكم</span><span class="lh">1.53س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-09|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-09|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">تكملة · الوحدة 1: العلم نور (شعر) + تطبيق الأسماء الخمسة</span></div>
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">1-3 الذكاء الاصطناعي في الحياة والصناعة</span><span class="bg bg-m">متراكم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-09|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-09|b3"><i></i></label><span class="bt">10:45 – 12:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 1-3 الذكاء الاصطناعي في الحياة والصناعة</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-09|b4"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-09|b4"><i></i></label><span class="bt">13:15 – 14:45</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 1-3 الذكاء الاصطناعي في الحياة والصناعة</span></div>
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و1 د4: التحولات الكبرى (العصر الحديث)</span><span class="bg bg-m">متراكم</span><span class="lh">1.33س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-09|b5"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-09|b5"><i></i></label><span class="bt">15:00 – 16:00</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">تكملة · و1 د4: التحولات الكبرى (العصر الحديث)</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">16:00 – 17:00</span><span class="bh">هامش</span></div><div class="bl"><div class="ls freeb">هامش تعويض — لو اتأخرت عوّض هنا، ولو خلصت بدري ريّح</div></div></div>
+</div></article>
+<article class="day" data-date="2026-12-10">
+<div class="dh"><div class="dhl"><b>الخميس</b><span class="dhd">10 ديسمبر</span></div><div class="hrs">3.7 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-10|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-10|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">1-4 القضايا الأخلاقية للذكاء الاصطناعي</span><span class="bg bg-m">متراكم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-10|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-10|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 1-4 القضايا الأخلاقية للذكاء الاصطناعي</span></div>
+<div class="ls" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">Unit 2 Section B: Lifelong Activity + Review A</span><span class="bg bg-m">متراكم</span><span class="lh">1.32س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-10|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-10|b3"><i></i></label><span class="bt">10:30 – 11:30</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">تكملة · Unit 2 Section B: Lifelong Activity + Review A</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">11:30</span><span class="bh">نص يوم</span></div><div class="bl"><div class="ls freeb">باقي اليوم راحة</div></div></div>
+</div></article>
+<article class="day rest" data-date="2026-12-11">
+<div class="dh"><div class="dhl"><b>الجمعة</b><span class="dhd">11 ديسمبر</span></div><div class="hrs resth">راحة</div></div>
+<div class="restb">يوم راحة كامل — مفيش مذاكرة</div>
+<div class="blk" data-k="2026-12-11|lesson">
+<div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-11|lesson"><i></i></label><span class="bt">3:00 م</span><span class="bh">حصة</span></div>
+<div class="bl"><div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">حصة البرمجة</span><span class="bg bg-l">حصة</span></div></div></div>
+</article>
+<article class="day" data-date="2026-12-12">
+<div class="dh"><div class="dhl"><b>السبت</b><span class="dhd">12 ديسمبر</span></div><div class="hrs">6.6 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-12|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-12|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">2-1 التشفير والمصادقة</span><span class="bg bg-m">متراكم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-12|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-12|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 2-1 التشفير والمصادقة</span></div>
+<div class="ls" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">الوحدة 2: بين الذوق والعقل + تابع الممنوع من الصرف</span><span class="bg bg-m">متراكم</span><span class="lh">1.53س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-12|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-12|b3"><i></i></label><span class="bt">10:45 – 12:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">تكملة · الوحدة 2: بين الذوق والعقل + تابع الممنوع من الصرف</span></div>
+<div class="ls" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">Unit 3 Section A: Historical Landscape</span><span class="bg bg-m">متراكم</span><span class="lh">1.32س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-12|b4"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-12|b4"><i></i></label><span class="bt">13:15 – 14:45</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">تكملة · Unit 3 Section A: Historical Landscape</span></div>
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و2 د1: سياسات الاحتلال بمصر</span><span class="bg bg-m">متراكم</span><span class="lh">1.33س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-12|b5"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-12|b5"><i></i></label><span class="bt">15:00 – 16:00</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">تكملة · و2 د1: سياسات الاحتلال بمصر</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">16:00 – 17:00</span><span class="bh">هامش</span></div><div class="bl"><div class="ls freeb">هامش تعويض — لو اتأخرت عوّض هنا، ولو خلصت بدري ريّح</div></div></div>
+</div></article>
+<article class="day" data-date="2026-12-13">
+<div class="dh"><div class="dhl"><b>الأحد</b><span class="dhd">13 ديسمبر</span></div><div class="hrs">6.6 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-13|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-13|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">Unit 3 Section B: Documenting History</span><span class="bg bg-m">متراكم</span><span class="lh">1.32س</span></div>
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">2-2 تصميم أمن الشبكات</span><span class="bg bg-m">متراكم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-13|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-13|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 2-2 تصميم أمن الشبكات</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-13|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-13|b3"><i></i></label><span class="bt">10:45 – 12:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 2-2 تصميم أمن الشبكات</span></div>
+<div class="ls" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">الوحدة 2: أثر الكلمة وحفظ اللسان (شعر) + تطبيق</span><span class="bg bg-m">متراكم</span><span class="lh">1.53س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-13|b4"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-13|b4"><i></i></label><span class="bt">13:15 – 14:45</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">تكملة · الوحدة 2: أثر الكلمة وحفظ اللسان (شعر) + تطبيق</span></div>
+<div class="ls" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">Unit 4 Section A: Food Awareness</span><span class="bg bg-m">متراكم</span><span class="lh">1.32س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-13|b5"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-13|b5"><i></i></label><span class="bt">15:00 – 16:00</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">تكملة · Unit 4 Section A: Food Awareness</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">16:00 – 17:00</span><span class="bh">هامش</span></div><div class="bl"><div class="ls freeb">هامش تعويض — لو اتأخرت عوّض هنا، ولو خلصت بدري ريّح</div></div></div>
+</div></article>
+<article class="day" data-date="2026-12-14">
+<div class="dh"><div class="dhl"><b>الاثنين</b><span class="dhd">14 ديسمبر</span></div><div class="hrs">6.6 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-14|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-14|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">Unit 4 Section B: Online Consumption + Review B</span><span class="bg bg-m">متراكم</span><span class="lh">1.32س</span></div>
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">2-3 الاستجابة للحوادث وإدارة المخاطر</span><span class="bg bg-m">متراكم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-14|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-14|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 2-3 الاستجابة للحوادث وإدارة المخاطر</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-14|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-14|b3"><i></i></label><span class="bt">10:45 – 12:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 2-3 الاستجابة للحوادث وإدارة المخاطر</span></div>
+<div class="ls" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">الوحدة 3: حقوق الإنسان بين العالمية والخصوصية + النعت والبدل</span><span class="bg bg-m">متراكم</span><span class="lh">1.53س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-14|b4"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-14|b4"><i></i></label><span class="bt">13:15 – 14:45</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">تكملة · الوحدة 3: حقوق الإنسان بين العالمية والخصوصية + النعت والبدل</span></div>
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و2 د2: صمود الشعب ومقاومة الاحتلال</span><span class="bg bg-m">متراكم</span><span class="lh">1.33س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-14|b5"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-14|b5"><i></i></label><span class="bt">15:00 – 16:00</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">تكملة · و2 د2: صمود الشعب ومقاومة الاحتلال</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">16:00 – 17:00</span><span class="bh">هامش</span></div><div class="bl"><div class="ls freeb">هامش تعويض — لو اتأخرت عوّض هنا، ولو خلصت بدري ريّح</div></div></div>
+</div></article>
+<article class="day" data-date="2026-12-15">
+<div class="dh"><div class="dhl"><b>الثلاثاء</b><span class="dhd">15 ديسمبر</span></div><div class="hrs">6.6 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-15|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-15|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">3-1 البنية العامة لتطبيقات الويب</span><span class="bg bg-m">متراكم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-15|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-15|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 3-1 البنية العامة لتطبيقات الويب</span></div>
+<div class="ls" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">Unit 5 Section A: Climate Change</span><span class="bg bg-m">متراكم</span><span class="lh">1.32س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-15|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-15|b3"><i></i></label><span class="bt">10:45 – 12:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">تكملة · Unit 5 Section A: Climate Change</span></div>
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و2 د3: ثورة 23 يوليو</span><span class="bg bg-n">جديد</span><span class="lh">1.33س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-15|b4"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-15|b4"><i></i></label><span class="bt">13:15 – 14:45</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">تكملة · و2 د3: ثورة 23 يوليو</span></div>
+<div class="ls" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">الوحدة 3: الحرية الفكرية + العطف</span><span class="bg bg-p">تقديم</span><span class="lh">1.53س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-15|b5"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-15|b5"><i></i></label><span class="bt">15:00 – 16:00</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">تكملة · الوحدة 3: الحرية الفكرية + العطف</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">16:00 – 17:00</span><span class="bh">هامش</span></div><div class="bl"><div class="ls freeb">هامش تعويض — لو اتأخرت عوّض هنا، ولو خلصت بدري ريّح</div></div></div>
+</div></article>
+<article class="day" data-date="2026-12-16">
+<div class="dh"><div class="dhl"><b>الأربعاء</b><span class="dhd">16 ديسمبر</span></div><div class="hrs">6.8 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-16|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-16|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">3-2 طرق الاتصال في تطبيقات الويب</span><span class="bg bg-n">جديد</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-16|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-16|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 3-2 طرق الاتصال في تطبيقات الويب</span></div>
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و2 د4: الهوية الوطنية مقابل الاستعمار الجديد</span><span class="bg bg-p">تقديم</span><span class="lh">1.33س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-16|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-16|b3"><i></i></label><span class="bt">10:45 – 12:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">تكملة · و2 د4: الهوية الوطنية مقابل الاستعمار الجديد</span></div>
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">3-3 أساسيات الواجهة الأمامية</span><span class="bg bg-p">تقديم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-16|b4"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-16|b4"><i></i></label><span class="bt">13:15 – 14:45</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 3-3 أساسيات الواجهة الأمامية</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-16|b5"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-16|b5"><i></i></label><span class="bt">15:00 – 16:00</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 3-3 أساسيات الواجهة الأمامية</span></div>
+<div class="ls" style="--c:#64748B"><span class="sb">قصة</span><span class="lt">قصة: العبرات</span><span class="bg bg-p">تقديم</span><span class="lh">0.6س</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">16:00 – 17:00</span><span class="bh">هامش</span></div><div class="bl"><div class="ls freeb">هامش تعويض — لو اتأخرت عوّض هنا، ولو خلصت بدري ريّح</div></div></div>
+</div></article>
+<article class="day" data-date="2026-12-17">
+<div class="dh"><div class="dhl"><b>الخميس</b><span class="dhd">17 ديسمبر</span></div><div class="hrs">3.7 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-17|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-17|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و3 د1: التحرر ضد الاحتلال الفرنسي والإيطالي</span><span class="bg bg-p">تقديم</span><span class="lh">1.33س</span></div>
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">4-1 أنواع الوسائط وخصائصها</span><span class="bg bg-p">تقديم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-17|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-17|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 4-1 أنواع الوسائط وخصائصها</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-17|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-17|b3"><i></i></label><span class="bt">10:30 – 11:30</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 4-1 أنواع الوسائط وخصائصها</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">11:30</span><span class="bh">نص يوم</span></div><div class="bl"><div class="ls freeb">باقي اليوم راحة</div></div></div>
+</div></article>
+<article class="day rest" data-date="2026-12-18">
+<div class="dh"><div class="dhl"><b>الجمعة</b><span class="dhd">18 ديسمبر</span></div><div class="hrs resth">راحة</div></div>
+<div class="restb">يوم راحة كامل — مفيش مذاكرة</div>
+<div class="blk" data-k="2026-12-18|lesson">
+<div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-18|lesson"><i></i></label><span class="bt">3:00 م</span><span class="bh">حصة</span></div>
+<div class="bl"><div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">حصة البرمجة</span><span class="bg bg-l">حصة</span></div></div></div>
+</article>
+<article class="day" data-date="2026-12-19">
+<div class="dh"><div class="dhl"><b>السبت</b><span class="dhd">19 ديسمبر</span></div><div class="hrs">6.6 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-19|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-19|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">Unit 5 Section B: Egypt's Green Change Makers</span><span class="bg bg-p">تقديم</span><span class="lh">1.32س</span></div>
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و3 د2: التحرر ضد البريطاني والإسباني</span><span class="bg bg-p">تقديم</span><span class="lh">1.33س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-19|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-19|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">تكملة · و3 د2: التحرر ضد البريطاني والإسباني</span></div>
+<div class="ls" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">الوحدة 3: يا أخي الإنسان (شعر)</span><span class="bg bg-p">تقديم</span><span class="lh">1.53س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-19|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-19|b3"><i></i></label><span class="bt">10:45 – 12:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">تكملة · الوحدة 3: يا أخي الإنسان (شعر)</span></div>
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">4-2 تصميم المعلومات وتجربة المستخدم</span><span class="bg bg-p">تقديم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-19|b4"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-19|b4"><i></i></label><span class="bt">13:15 – 14:45</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 4-2 تصميم المعلومات وتجربة المستخدم</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-19|b5"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-19|b5"><i></i></label><span class="bt">15:00 – 16:00</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 4-2 تصميم المعلومات وتجربة المستخدم</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">16:00 – 17:00</span><span class="bh">هامش</span></div><div class="bl"><div class="ls freeb">هامش تعويض — لو اتأخرت عوّض هنا، ولو خلصت بدري ريّح</div></div></div>
+</div></article>
+<article class="day" data-date="2026-12-20">
+<div class="dh"><div class="dhl"><b>الأحد</b><span class="dhd">20 ديسمبر</span></div><div class="hrs">7 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-20|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-20|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و3 د3: مرتكزات الدور المصري</span><span class="bg bg-p">تقديم</span><span class="lh">1.33س</span></div>
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">4-3 أساليب تقييم المواقع</span><span class="bg bg-p">تقديم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-20|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-20|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 4-3 أساليب تقييم المواقع</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-20|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-20|b3"><i></i></label><span class="bt">10:45 – 12:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 4-3 أساليب تقييم المواقع</span></div>
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و3 د4: دور مصر في دعم التحرر</span><span class="bg bg-p">تقديم</span><span class="lh">1.33س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-20|b4"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-20|b4"><i></i></label><span class="bt">13:15 – 14:45</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">تكملة · و3 د4: دور مصر في دعم التحرر</span></div>
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و4 د1: مقدمات الحرب العالمية الأولى</span><span class="bg bg-p">تقديم</span><span class="lh">1.33س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-20|b5"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-20|b5"><i></i></label><span class="bt">15:00 – 16:00</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">تكملة · و4 د1: مقدمات الحرب العالمية الأولى</span></div>
+<div class="ls" style="--c:#64748B"><span class="sb">قصة</span><span class="lt">قصة: وا إسلاماه</span><span class="bg bg-p">تقديم</span><span class="lh">0.6س</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">16:00 – 17:00</span><span class="bh">هامش</span></div><div class="bl"><div class="ls freeb">هامش تعويض — لو اتأخرت عوّض هنا، ولو خلصت بدري ريّح</div></div></div>
+</div></article>
+<article class="day" data-date="2026-12-21">
+<div class="dh"><div class="dhl"><b>الاثنين</b><span class="dhd">21 ديسمبر</span></div><div class="hrs">6.6 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-21|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-21|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">4-4 التحسين التكراري للمواقع</span><span class="bg bg-p">تقديم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-21|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-21|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 4-4 التحسين التكراري للمواقع</span></div>
+<div class="ls" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">Unit 6 Section A: Global Responsibility</span><span class="bg bg-p">تقديم</span><span class="lh">1.32س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-21|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-21|b3"><i></i></label><span class="bt">10:45 – 12:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">تكملة · Unit 6 Section A: Global Responsibility</span></div>
+<div class="ls" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">الوحدة 4: المرأة وبناء الدولة الحديثة</span><span class="bg bg-p">تقديم</span><span class="lh">1.53س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-21|b4"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-21|b4"><i></i></label><span class="bt">13:15 – 14:45</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">تكملة · الوحدة 4: المرأة وبناء الدولة الحديثة</span></div>
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و4 د2: الحرب العالمية الأولى المعارك الكبرى</span><span class="bg bg-p">تقديم</span><span class="lh">1.33س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-21|b5"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-21|b5"><i></i></label><span class="bt">15:00 – 16:00</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">تكملة · و4 د2: الحرب العالمية الأولى المعارك الكبرى</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">16:00 – 17:00</span><span class="bh">هامش</span></div><div class="bl"><div class="ls freeb">هامش تعويض — لو اتأخرت عوّض هنا، ولو خلصت بدري ريّح</div></div></div>
+</div></article>
+<article class="day" data-date="2026-12-22">
+<div class="dh"><div class="dhl"><b>الثلاثاء</b><span class="dhd">22 ديسمبر</span></div><div class="hrs">6.6 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-22|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-22|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">5-1 طرق جمع البيانات</span><span class="bg bg-p">تقديم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-22|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-22|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 5-1 طرق جمع البيانات</span></div>
+<div class="ls" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">Unit 6 Section B: Speaking Up for Others + Review C</span><span class="bg bg-p">تقديم</span><span class="lh">1.32س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-22|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-22|b3"><i></i></label><span class="bt">10:45 – 12:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">تكملة · Unit 6 Section B: Speaking Up for Others + Review C</span></div>
+<div class="ls" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">الوحدة 4: مصر الحقيقة والمرأة المصرية</span><span class="bg bg-p">تقديم</span><span class="lh">1.53س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-22|b4"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-22|b4"><i></i></label><span class="bt">13:15 – 14:45</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">تكملة · الوحدة 4: مصر الحقيقة والمرأة المصرية</span></div>
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و4 د3: مقدمات الحرب العالمية الثانية</span><span class="bg bg-p">تقديم</span><span class="lh">1.33س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-22|b5"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-22|b5"><i></i></label><span class="bt">15:00 – 16:00</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">تكملة · و4 د3: مقدمات الحرب العالمية الثانية</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">16:00 – 17:00</span><span class="bh">هامش</span></div><div class="bl"><div class="ls freeb">هامش تعويض — لو اتأخرت عوّض هنا، ولو خلصت بدري ريّح</div></div></div>
+</div></article>
+<article class="day" data-date="2026-12-23">
+<div class="dh"><div class="dhl"><b>الأربعاء</b><span class="dhd">23 ديسمبر</span></div><div class="hrs">6.6 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-23|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-23|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">5-2 تنقية البيانات وتحويلها</span><span class="bg bg-p">تقديم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-23|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-23|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 5-2 تنقية البيانات وتحويلها</span></div>
+<div class="ls" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">Unit 7 Section A: Where Passion Begins</span><span class="bg bg-p">تقديم</span><span class="lh">1.32س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-23|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-23|b3"><i></i></label><span class="bt">10:45 – 12:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">تكملة · Unit 7 Section A: Where Passion Begins</span></div>
+<div class="ls" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">الوحدة 4: أهواك يا وطني (شعر)</span><span class="bg bg-p">تقديم</span><span class="lh">1.53س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-23|b4"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-23|b4"><i></i></label><span class="bt">13:15 – 14:45</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">تكملة · الوحدة 4: أهواك يا وطني (شعر)</span></div>
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و4 د4: من الحرب العالمية الثانية إلى الحرب الباردة</span><span class="bg bg-p">تقديم</span><span class="lh">1.33س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-23|b5"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-23|b5"><i></i></label><span class="bt">15:00 – 16:00</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">تكملة · و4 د4: من الحرب العالمية الثانية إلى الحرب الباردة</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">16:00 – 17:00</span><span class="bh">هامش</span></div><div class="bl"><div class="ls freeb">هامش تعويض — لو اتأخرت عوّض هنا، ولو خلصت بدري ريّح</div></div></div>
+</div></article>
+<article class="day" data-date="2026-12-24">
+<div class="dh"><div class="dhl"><b>الخميس</b><span class="dhd">24 ديسمبر</span></div><div class="hrs">3.7 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-24|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-24|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">5-3 البيانات المفتوحة وواجهات API</span><span class="bg bg-p">تقديم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-24|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-24|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 5-3 البيانات المفتوحة وواجهات API</span></div>
+<div class="ls" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">Unit 7 Section B: What Passion Leaves Behind</span><span class="bg bg-p">تقديم</span><span class="lh">1.32س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-24|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-24|b3"><i></i></label><span class="bt">10:30 – 11:30</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">تكملة · Unit 7 Section B: What Passion Leaves Behind</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">11:30</span><span class="bh">نص يوم</span></div><div class="bl"><div class="ls freeb">باقي اليوم راحة</div></div></div>
+</div></article>
+<article class="day rest" data-date="2026-12-25">
+<div class="dh"><div class="dhl"><b>الجمعة</b><span class="dhd">25 ديسمبر</span></div><div class="hrs resth">راحة</div></div>
+<div class="restb">يوم راحة كامل — مفيش مذاكرة</div>
+<div class="blk" data-k="2026-12-25|lesson">
+<div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-25|lesson"><i></i></label><span class="bt">3:00 م</span><span class="bh">حصة</span></div>
+<div class="bl"><div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">حصة البرمجة</span><span class="bg bg-l">حصة</span></div></div></div>
+</article>
+<article class="day" data-date="2026-12-26">
+<div class="dh"><div class="dhl"><b>السبت</b><span class="dhd">26 ديسمبر</span></div><div class="hrs">6.6 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-26|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-26|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و5 د1: القضية الفلسطينية حتى 1948</span><span class="bg bg-p">تقديم</span><span class="lh">1.33س</span></div>
+<div class="ls" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">الوحدة 5: التفاوض إستراتيجية القيادة الواعية</span><span class="bg bg-p">تقديم</span><span class="lh">1.53س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-26|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-26|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">تكملة · الوحدة 5: التفاوض إستراتيجية القيادة الواعية</span></div>
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">6-1 الاستدلال الإحصائي</span><span class="bg bg-p">تقديم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-26|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-26|b3"><i></i></label><span class="bt">10:45 – 12:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 6-1 الاستدلال الإحصائي</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-26|b4"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-26|b4"><i></i></label><span class="bt">13:15 – 14:45</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 6-1 الاستدلال الإحصائي</span></div>
+<div class="ls" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">Unit 8 Section A: Bridging Skills and Careers</span><span class="bg bg-p">تقديم</span><span class="lh">1.32س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-26|b5"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-26|b5"><i></i></label><span class="bt">15:00 – 16:00</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">تكملة · Unit 8 Section A: Bridging Skills and Careers</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">16:00 – 17:00</span><span class="bh">هامش</span></div><div class="bl"><div class="ls freeb">هامش تعويض — لو اتأخرت عوّض هنا، ولو خلصت بدري ريّح</div></div></div>
+</div></article>
+<article class="day" data-date="2026-12-27">
+<div class="dh"><div class="dhl"><b>الأحد</b><span class="dhd">27 ديسمبر</span></div><div class="hrs">6.5 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-27|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-27|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و5 د2: مصر والصراع العربي الإسرائيلي</span><span class="bg bg-p">تقديم</span><span class="lh">1.33س</span></div>
+<div class="ls" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">الوحدة 5: القيادة أمانة وعدل</span><span class="bg bg-p">تقديم</span><span class="lh">1.53س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-27|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-27|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">تكملة · الوحدة 5: القيادة أمانة وعدل</span></div>
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">6-2 تحليل الانحدار وتقييمه</span><span class="bg bg-p">تقديم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-27|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-27|b3"><i></i></label><span class="bt">10:45 – 12:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 6-2 تحليل الانحدار وتقييمه</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-27|b4"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-27|b4"><i></i></label><span class="bt">13:15 – 14:45</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 6-2 تحليل الانحدار وتقييمه</span></div>
+<div class="ls" style="--c:#64748B"><span class="sb">قصة</span><span class="lt">قصة: عبقرية عمر</span><span class="bg bg-p">تقديم</span><span class="lh">0.6س</span></div>
+<div class="ls" style="--c:#64748B"><span class="sb">قصة</span><span class="lt">قصة: رجل تحت الصفر</span><span class="bg bg-p">تقديم</span><span class="lh">0.6س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-27|b5"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-27|b5"><i></i></label><span class="bt">15:00 – 16:00</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#64748B"><span class="sb">قصة</span><span class="lt">تكملة · قصة: رجل تحت الصفر</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">16:00 – 17:00</span><span class="bh">هامش</span></div><div class="bl"><div class="ls freeb">هامش تعويض — لو اتأخرت عوّض هنا، ولو خلصت بدري ريّح</div></div></div>
+</div></article>
+<article class="day" data-date="2026-12-28">
+<div class="dh"><div class="dhl"><b>الاثنين</b><span class="dhd">28 ديسمبر</span></div><div class="hrs">6.6 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-28|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-28|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و5 د3: حرب أكتوبر 1973</span><span class="bg bg-p">تقديم</span><span class="lh">1.33س</span></div>
+<div class="ls" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">Unit 8 Section B: Building Future Professionals + Review D</span><span class="bg bg-p">تقديم</span><span class="lh">1.32س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-28|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-28|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">تكملة · Unit 8 Section B: Building Future Professionals + Review D</span></div>
+<div class="ls" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">الوحدة 5: دعوة إلى السلام (شعر)</span><span class="bg bg-p">تقديم</span><span class="lh">1.53س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-28|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-28|b3"><i></i></label><span class="bt">10:45 – 12:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">تكملة · الوحدة 5: دعوة إلى السلام (شعر)</span></div>
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">6-3 تمثيل البيانات المرئي والتواصل</span><span class="bg bg-p">تقديم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-28|b4"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-28|b4"><i></i></label><span class="bt">13:15 – 14:45</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 6-3 تمثيل البيانات المرئي والتواصل</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-28|b5"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-28|b5"><i></i></label><span class="bt">15:00 – 16:00</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 6-3 تمثيل البيانات المرئي والتواصل</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">16:00 – 17:00</span><span class="bh">هامش</span></div><div class="bl"><div class="ls freeb">هامش تعويض — لو اتأخرت عوّض هنا، ولو خلصت بدري ريّح</div></div></div>
+</div></article>
+<article class="day" data-date="2026-12-29">
+<div class="dh"><div class="dhl"><b>الثلاثاء</b><span class="dhd">29 ديسمبر</span></div><div class="hrs">6.8 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-29|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-29|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و5 د4: مصر والقضية بعد أكتوبر 1973</span><span class="bg bg-p">تقديم</span><span class="lh">1.33س</span></div>
+<div class="ls" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">Unit 9 Section A: A Sense of Belonging</span><span class="bg bg-p">تقديم</span><span class="lh">1.32س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-29|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-29|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">تكملة · Unit 9 Section A: A Sense of Belonging</span></div>
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و6 د1: مفهوم السلام العالمي</span><span class="bg bg-p">تقديم</span><span class="lh">1.33س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-29|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-29|b3"><i></i></label><span class="bt">10:45 – 12:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">تكملة · و6 د1: مفهوم السلام العالمي</span></div>
+<div class="ls" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">الوحدة 6: المثقف في العصر الرقمي</span><span class="bg bg-p">تقديم</span><span class="lh">1.53س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-29|b4"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-29|b4"><i></i></label><span class="bt">13:15 – 14:45</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">تكملة · الوحدة 6: المثقف في العصر الرقمي</span></div>
+<div class="ls" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">Unit 9 Section B: Inclusion and Community Action</span><span class="bg bg-p">تقديم</span><span class="lh">1.32س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-29|b5"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-29|b5"><i></i></label><span class="bt">15:00 – 16:00</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">تكملة · Unit 9 Section B: Inclusion and Community Action</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">16:00 – 17:00</span><span class="bh">هامش</span></div><div class="bl"><div class="ls freeb">هامش تعويض — لو اتأخرت عوّض هنا، ولو خلصت بدري ريّح</div></div></div>
+</div></article>
+<article class="day" data-date="2026-12-30">
+<div class="dh"><div class="dhl"><b>الأربعاء</b><span class="dhd">30 ديسمبر</span></div><div class="hrs">6.6 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-30|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-30|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">7-1 أساسيات التعلم الآلي</span><span class="bg bg-p">تقديم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-30|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-30|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 7-1 أساسيات التعلم الآلي</span></div>
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و6 د2: تحديات السلام العالمي</span><span class="bg bg-p">تقديم</span><span class="lh">1.33س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-30|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-30|b3"><i></i></label><span class="bt">10:45 – 12:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">تكملة · و6 د2: تحديات السلام العالمي</span></div>
+<div class="ls" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">الوحدة 6: الثقافة أداة لا حلية</span><span class="bg bg-p">تقديم</span><span class="lh">1.53س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-30|b4"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-30|b4"><i></i></label><span class="bt">13:15 – 14:45</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">تكملة · الوحدة 6: الثقافة أداة لا حلية</span></div>
+<div class="ls" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">Unit 10 Section A: What We Don't See</span><span class="bg bg-p">تقديم</span><span class="lh">1.32س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-30|b5"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-30|b5"><i></i></label><span class="bt">15:00 – 16:00</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">تكملة · Unit 10 Section A: What We Don't See</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">16:00 – 17:00</span><span class="bh">هامش</span></div><div class="bl"><div class="ls freeb">هامش تعويض — لو اتأخرت عوّض هنا، ولو خلصت بدري ريّح</div></div></div>
+</div></article>
+<article class="day" data-date="2026-12-31">
+<div class="dh"><div class="dhl"><b>الخميس</b><span class="dhd">31 ديسمبر</span></div><div class="hrs">3.7 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2026-12-31|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-31|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">7-2 الشبكات العصبية والتعلم العميق</span><span class="bg bg-p">تقديم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-31|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-31|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 7-2 الشبكات العصبية والتعلم العميق</span></div>
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و6 د3: المنظمات الدولية والإقليمية</span><span class="bg bg-p">تقديم</span><span class="lh">1.33س</span></div>
+</div></div>
+<div class="blk" data-k="2026-12-31|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2026-12-31|b3"><i></i></label><span class="bt">10:30 – 11:30</span><span class="bh">1 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">تكملة · و6 د3: المنظمات الدولية والإقليمية</span></div>
+</div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">11:30</span><span class="bh">نص يوم</span></div><div class="bl"><div class="ls freeb">باقي اليوم راحة</div></div></div>
+</div></article>
+<article class="day rest" data-date="2027-01-01">
+<div class="dh"><div class="dhl"><b>الجمعة</b><span class="dhd">1 يناير</span></div><div class="hrs resth">راحة</div></div>
+<div class="restb">يوم راحة كامل — مفيش مذاكرة</div>
+<div class="blk" data-k="2027-01-01|lesson">
+<div class="bhead"><label class="bchk"><input type="checkbox" data-k="2027-01-01|lesson"><i></i></label><span class="bt">3:00 م</span><span class="bh">حصة</span></div>
+<div class="bl"><div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">حصة البرمجة</span><span class="bg bg-l">حصة</span></div></div></div>
+</article>
+<article class="day" data-date="2027-01-02">
+<div class="dh"><div class="dhl"><b>السبت</b><span class="dhd">2 يناير</span></div><div class="hrs">5.9 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2027-01-02|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2027-01-02|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#64748B"><span class="sb">قصة</span><span class="lt">قصة: صح النوم</span><span class="bg bg-p">تقديم</span><span class="lh">0.6س</span></div>
+<div class="ls" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">الوحدة 6: غربة وحنين (شعر)</span><span class="bg bg-p">تقديم</span><span class="lh">1.53س</span></div>
+</div></div>
+<div class="blk" data-k="2027-01-02|b2"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2027-01-02|b2"><i></i></label><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#16A34A"><span class="sb">عربي</span><span class="lt">تكملة · الوحدة 6: غربة وحنين (شعر)</span></div>
+<div class="ls" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">7-3 نماذج اللغة الكبيرة والذكاء التوليدي</span><span class="bg bg-p">تقديم</span><span class="lh">2.41س</span></div>
+</div></div>
+<div class="blk" data-k="2027-01-02|b3"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2027-01-02|b3"><i></i></label><span class="bt">10:45 – 12:15</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 7-3 نماذج اللغة الكبيرة والذكاء التوليدي</span></div>
+</div></div>
+<div class="blk" data-k="2027-01-02|b4"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2027-01-02|b4"><i></i></label><span class="bt">13:15 – 14:45</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls cnt" style="--c:#7C3AED"><span class="sb">برمجة</span><span class="lt">تكملة · 7-3 نماذج اللغة الكبيرة والذكاء التوليدي</span></div>
+<div class="ls" style="--c:#2563EB"><span class="sb">إنجليزي</span><span class="lt">Unit 10 Section B: The Price We Don't Count + Review E</span><span class="bg bg-p">تقديم</span><span class="lh">1.32س</span></div>
+</div></div>
+<div class="blk free"><div class="bhead"><span class="bt">15:00 – 16:00</span><span class="bh">1 ساعة</span></div><div class="bl"><div class="ls freeb">فاضي — كمّل اللي وراك أو ريّح</div></div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">16:00 – 17:00</span><span class="bh">هامش</span></div><div class="bl"><div class="ls freeb">هامش تعويض — لو اتأخرت عوّض هنا، ولو خلصت بدري ريّح</div></div></div>
+</div></article>
+<article class="day" data-date="2027-01-03">
+<div class="dh"><div class="dhl"><b>الأحد</b><span class="dhd">3 يناير</span></div><div class="hrs">1.3 ساعة</div></div>
+<div class="blocks">
+<div class="blk" data-k="2027-01-03|b1"><div class="bhead"><label class="bchk"><input type="checkbox" data-k="2027-01-03|b1"><i></i></label><span class="bt">07:00 – 08:30</span><span class="bh">1.5 ساعة</span></div><div class="bl">
+<div class="ls" style="--c:#D97706"><span class="sb">تاريخ</span><span class="lt">و6 د4: دور مصر في السلام العالمي</span><span class="bg bg-p">تقديم</span><span class="lh">1.33س</span></div>
+</div></div>
+<div class="blk free"><div class="bhead"><span class="bt">08:45 – 10:15</span><span class="bh">1.5 ساعة</span></div><div class="bl"><div class="ls freeb">فاضي — كمّل اللي وراك أو ريّح</div></div></div>
+<div class="blk free"><div class="bhead"><span class="bt">10:45 – 12:15</span><span class="bh">1.5 ساعة</span></div><div class="bl"><div class="ls freeb">فاضي — كمّل اللي وراك أو ريّح</div></div></div>
+<div class="blk free"><div class="bhead"><span class="bt">13:15 – 14:45</span><span class="bh">1.5 ساعة</span></div><div class="bl"><div class="ls freeb">فاضي — كمّل اللي وراك أو ريّح</div></div></div>
+<div class="blk free"><div class="bhead"><span class="bt">15:00 – 16:00</span><span class="bh">1 ساعة</span></div><div class="bl"><div class="ls freeb">فاضي — كمّل اللي وراك أو ريّح</div></div></div>
+<div class="blk buf"><div class="bhead"><span class="bt">16:00 – 17:00</span><span class="bh">هامش</span></div><div class="bl"><div class="ls freeb">هامش تعويض — لو اتأخرت عوّض هنا، ولو خلصت بدري ريّح</div></div></div>
+</div></article>
+</main>
+<section class="sec">
+<h2>المرحلة التانية — المراجعة والامتحانات</h2>
+<p class="sh">بعد ما المنهج يخلص 3 يناير</p>
+<div class="warn">تنبيه: ساعات المرحلة دي تقديرية ومش مقاسة. المقاس بالظبط هو الـ141.4 ساعة اللي فوق.</div>
+<div class="ph"><div><div class="pt">4 – 8 يناير</div><div class="pd">مراجعة الترم الأول + حل نماذج امتحانات</div></div><div class="ph2">~35 ساعة تقديري</div></div>
+<div class="ph"><div><div class="pt">9 – 14 يناير</div><div class="pd">امتحانات المدرسة (مراجعة خفيفة بس)</div></div><div class="ph2">~12 ساعة تقديري</div></div>
+<div class="ph"><div><div class="pt">15 يناير – 31 مارس</div><div class="pd">دورة مراجعة أولى لكل مادة + حل امتحانات سنين سابقة</div></div><div class="ph2">~300 ساعة تقديري</div></div>
+<div class="ph"><div><div class="pt">1 – 30 أبريل</div><div class="pd">دورة تانية + امتحانات تجريبية</div></div><div class="ph2">~120 ساعة تقديري</div></div>
+<div class="ph"><div><div class="pt">1 مايو – 11 يونيو</div><div class="pd">مراجعة نهائية + امتحانات تجريبية (امتحانك 12 يونيو)</div></div><div class="ph2">تقديري</div></div>
+</section>
+<section class="sec">
+<h2>القرار المفتوح</h2>
+<p class="sh">الجدول اللي فوق هو النسخة الكاملة: كل المنهج لحد 3 يناير.</p>
+<div class="ph"><div><div class="pt">نسخة الترم الأول بس</div><div class="pd">تسقيف التقديم عند 21 يناير: المرور الأول يبقى 45 درس / 77 ساعة، ويخلص 21 يناير. الترم التاني يمشي في وقته المدرسي (6 فبراير → 12 مايو) مع مدرسيك.</div></div></div>
+</section>
+<footer class="foot">التقدم محفوظ على الجهاز ده بس (مفيش حساب ولا سيرفر). الأرقام والساعات من قياس حقيقي لمدة شرح كل درس.</footer>
+<script>
+(function(){
+ var K='rescue2027.plan.v1', S={};
+ try{S=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){S={}}
+ var boxes=[].slice.call(document.querySelectorAll('input[data-k]'));
+ function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+ function paint(){
+   var done=0;
+   boxes.forEach(function(b){var on=!!S[b.getAttribute('data-k')];b.checked=on;if(on)done++;});
+   var pct=boxes.length?Math.round(done*100/boxes.length):0;
+   document.querySelector('.pbar i').style.width=pct+'%';
+   document.getElementById('pct').textContent=pct+'%';
+   document.getElementById('pcnt').textContent=done+' من '+boxes.length+' بلوك';
+   [].forEach.call(document.querySelectorAll('.day'),function(d){
+     var bs=[].slice.call(d.querySelectorAll('input[data-k]'));
+     var all=bs.length>0&&bs.every(function(b){return b.checked});
+     d.classList.toggle('done',all);
+   });
+ }
+ boxes.forEach(function(b){b.addEventListener('change',function(){var k=b.getAttribute('data-k');if(b.checked)S[k]=1;else delete S[k];save();paint();});});
+ paint();
+ var t=new Date(),pad=function(n){return (n<10?'0':'')+n};
+ var key=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());
+ var days=[].slice.call(document.querySelectorAll('.day'));
+ var hit=days.filter(function(d){return d.getAttribute('data-date')===key})[0];
+ if(!hit)hit=days[0];
+ if(hit){hit.classList.add('today');
+   var dh=hit.querySelector('.dh .dhl');if(dh){var rb=document.createElement('span');rb.className='tchip';rb.textContent='النهارده';dh.appendChild(rb);}
+   if(hit!==days[0]){hit.parentNode.insertBefore(hit,days[0]);}
+   window.scrollTo(0,0);
+ }
+})();
+</script>
+</body>
+                                                                                                                       </html>
