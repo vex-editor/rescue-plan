@@ -257,6 +257,29 @@ html,body{overflow-x:hidden}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.pgrid label{font-size:12px;color:#64748B;display:flex;flex-direction:column;gap:4px}.pgrid input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid #E2E8F0;border-radius:10px;background:#fff;width:100%;box-sizing:border-box}
 .pgear{margin-inline-start:auto;background:#F1F5F9;border:0;border-radius:9px;font-size:15px;padding:4px 8px;cursor:pointer}
 
+/* avatar + micro-interactions phase */
+.task{transition:transform .12s ease,background .25s}
+.task:active{transform:scale(.985)}
+.mbtn,.cta,.tog,.chip{transition:transform .12s ease}
+.mbtn:active,.cta:active,.tog:active,.chip:active{transform:scale(.95)}
+.xpbar i,.mini i{transition:width .7s cubic-bezier(.25,.9,.3,1)}
+.avcard{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;margin-top:10px}
+.avc1{flex:0 0 auto}
+.avsvg{display:block}
+.avc2{flex:1;min-width:0;display:flex;flex-direction:column}
+.avt{font-weight:800;font-size:15px}
+.avs{font-size:12px;color:#64748B;margin-top:3px}
+.xpbar.av{margin-top:6px}
+.avc3{color:#94A3B8;font-size:22px;font-weight:800}
+.avshow{text-align:center}
+.avgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.avp{opacity:.55;filter:grayscale(.7);border:1px dashed #E2E8F0;border-radius:12px;padding:8px 4px}
+.avp.on{opacity:1;filter:none;border:1px solid #FDE68A;background:#FFFBEB}
+.avp .bi{font-size:22px}
+.avp .bn{font-size:11px;font-weight:700;margin-top:2px}
+.avp .bs{font-size:10px;color:#64748B}
+.lvup .avsvg{margin:0 auto}
+
 </style>
 </head>
 <body>
@@ -392,7 +415,7 @@ function checkBadges(){
 /* ---------- effects ---------- */
 var actx=null;
 function beep(freqs,dur){
-  if(state.meta.muted)return;
+  if(state.meta.muted!==0)return;
   try{
     actx=actx||new (window.AudioContext||window.webkitAudioContext)();
     var t0=actx.currentTime;
@@ -406,7 +429,7 @@ function beep(freqs,dur){
     });
   }catch(e){}
 }
-function buzz(p){try{if(!state.meta.muted&&navigator.vibrate)navigator.vibrate(p);}catch(e){}}
+function buzz(p){try{if(state.meta.muted===0&&navigator.vibrate)navigator.vibrate(p);}catch(e){}}
 var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function confetti(n,x,y){
   if(reduce)return;
@@ -492,6 +515,38 @@ function taskRow(t,late){
     '<span class="tx">'+esc(t.text)+'</span></span><span class="mt"><span class="ty">'+esc(t.typ)+'</span><span class="h">'+esc(t.h)+'</span>'+
     (late?'<span class="ty late">'+esc(late)+'</span>':'')+'</span></span></div>';
 }
+/* ---------- avatar ---------- */
+function avStage(i){return i>=24?3:i>=16?2:i>=8?1:0;}
+var AVSTAGEN=['🌱 مبتدئ','🐎 فارس','⚔️ محارب','👑 أسطورة'];
+function avParts(){var b=state.meta.badges||{};return {sword:!!b.boss1,shield:!!b.boss6,aura:!!b.lv10,crown:!!b.boss24||!!b.s30};}
+function avatarSvg(sz){
+  var lv=levelInfo(),st=avStage(lv.i),p=avParts(),skin='#FCD7B0',shirt=['#60A5FA','#3B82F6','#7C3AED','#B45309'][st];
+  var h='<svg class="avsvg" width="'+sz+'" height="'+sz+'" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">';
+  h+='<circle cx="48" cy="48" r="46" fill="'+(st===3?'#FEF3C7':'#EFF6FF')+'"/>';
+  if(p.aura||st===3)h+='<circle cx="48" cy="48" r="42" fill="none" stroke="#FBBF24" stroke-width="3" opacity=".8"><animate attributeName="r" values="40;44;40" dur="2.4s" repeatCount="indefinite"/></circle>';
+  if(st>=2)h+='<path d="M28 58 Q22 84 34 88 L40 62 Z" fill="#DC2626" opacity=".9"/><path d="M68 58 Q74 84 62 88 L56 62 Z" fill="#DC2626" opacity=".9"/>';
+  h+='<path d="M30 88 Q30 62 48 62 Q66 62 66 88 Z" fill="'+shirt+'"/>';
+  if(st>=2)h+='<circle cx="48" cy="74" r="6" fill="#FDE68A"/>';
+  if(st===3)h+='<path d="M30 88 Q30 62 48 62 Q66 62 66 88 Z" fill="none" stroke="#FDE68A" stroke-width="2"/>';
+  h+='<circle cx="48" cy="42" r="16" fill="'+skin+'"/>';
+  h+='<path d="M32 40 Q32 26 48 26 Q64 26 64 40 Q56 32 48 33 Q40 32 32 40 Z" fill="#3F2D20"/>';
+  h+='<circle cx="42" cy="43" r="2.2" fill="#1F2937"/><circle cx="54" cy="43" r="2.2" fill="#1F2937"/>';
+  h+='<path d="M43 50 Q48 54 53 50" stroke="#1F2937" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  if(st>=1)h+='<path d="M32 38 Q48 31 64 38 L64 34 Q48 27 32 34 Z" fill="'+(st===3?'#FBBF24':'#EF4444')+'"/>';
+  if(p.crown)h+='<path d="M38 26 L42 17 L48 24 L54 17 L58 26 Z" fill="#FBBF24" stroke="#D97706" stroke-width="1.2"/>';
+  if(p.sword)h+='<text x="68" y="80" font-size="18">🗡️</text>';
+  if(p.shield)h+='<text x="6" y="80" font-size="16">🛡️</text>';
+  h+='</svg>';
+  return h;
+}
+function avatarCard(){
+  var lv=levelInfo(),st=avStage(lv.i),p=avParts(),got=(p.sword?1:0)+(p.shield?1:0)+(p.crown?1:0)+(p.aura?1:0);
+  return '<a class="card avcard" href="#/me"><span class="avc1">'+avatarSvg(64)+'</span>'+
+   '<span class="avc2"><span class="avt">'+AVSTAGEN[st]+' · مستوى '+lv.n+'</span>'+
+   '<span class="xpbar av"><i style="width:'+lv.pct+'%"></i></span>'+
+   '<span class="avs">'+(lv.next?'فاضل '+(lv.next-lv.xp)+' نقطة للمستوى '+(lv.n+1):'وصلت لأعلى مستوى')+' · عدّة البطل '+got+'/4</span></span>'+
+   '<span class="avc3">‹</span></a>';
+}
 function greet(){
   var h=new Date().getHours();
   return h<5?'سهران يا مولاي؟':h<12?'صباح الخير يا مولاي':h<17?'أهلاً يا مولاي':'مساء الخير يا مولاي';
@@ -515,7 +570,7 @@ function viewToday(){
   var t=today0(),tk=dkey(t),diff=dayDiff(t,START),mode='during',idx=diff;
   if(diff<0){mode='before';idx=0;}else if(diff>=NDAYS){mode='after';idx=NDAYS-1;}
   var o=DAYS[idx],ds=dayStats(o),st=streakInfo(),h='<div class="wrap">';
-  h+='<div class="greet">'+greet()+'</div>'+headerBar();
+  h+='<div class="greet">'+greet()+'</div>'+headerBar()+avatarCard();
   if(mode==='during')h+=comebackCard();
   if(mode==='before')h+='<div class="note" style="margin-top:12px">الخطة بتبدأ 5 ديسمبر 2026. دي معاينة لأول يوم.</div>';
   if(mode==='after')h+='<div class="note" style="margin-top:12px">الخطة خلصت. راجع وثبّت.</div>';
@@ -621,6 +676,9 @@ function viewMe(){
     '<div class="tmsg">'+lv.icon+' المستوى '+lv.n+' · '+esc(lv.name)+'</div><div class="tsub">رصيدك 🪙 '+balance()+' · إجمالي '+lv.xp+' نقطة</div>'+
     '<div class="xpbar" style="margin-top:8px"><i style="width:'+lv.pct+'%"></i></div>'+
     '<div class="tsub">'+(lv.next?'فاضل '+(lv.next-lv.xp)+' نقطة للمستوى الجاي':'وصلت لأعلى مستوى')+'</div></div></div></section>';
+  h+='<div class="sec">بطلك</div><section class="card avshow">'+avatarSvg(96)+'<div class="avt" style="margin-top:6px">'+AVSTAGEN[avStage(lv.i)]+' · '+lv.icon+' '+esc(lv.name)+'</div>'+
+   '<div class="avs">المرحلة البصرية بتتطور مع مستواك: مبتدئ ← فارس (م8) ← محارب (م16) ← أسطورة (م24)</div><div class="avgrid">'+
+   [['sword','🗡️','سيف الزعيم','اهزم أول زعيم'],['shield','🛡️','درع التنانين','اهزم 6 زعماء'],['aura','✨','هالة النجم','اوصل المستوى 10'],['crown','👑','التاج الذهبي','سلسلة 30 يوم أو هزيمة كل الزعماء']].map(function(a){var on=avParts()[a[0]];return '<div class="avp'+(on?' on':'')+'"><div class="bi">'+(on?a[1]:'🔒')+'</div><div class="bn">'+a[2]+'</div><div class="bs">'+(on?'اتفتح ✓':a[3])+'</div></div>';}).join('')+'</div></section>';
   h+='<div class="stats"><div class="stat"><b>🔥 '+st.cur+'</b><span>سلسلتك الحالية</span></div><div class="stat"><b>🏅 '+st.best+'</b><span>أطول سلسلة</span></div>'+
     '<div class="stat"><b>⏱️ '+m.focusMin+'</b><span>دقيقة تركيز</span></div><div class="stat"><b>✅ '+Object.keys(m.closed).length+'</b><span>يوم مقفول</span></div></div>';
   var ss=subjStats(),sk=Object.keys(ss);
@@ -632,14 +690,14 @@ function viewMe(){
   P.weeks.forEach(function(w,wi){var b=bossInfo(wi);h+='<a class="bdg'+(b.won?' got':'')+'" href="#/w/'+w.n+'"><div class="bi">'+(b.won?'🏆':b.emoji)+'</div><div class="bn">'+esc(b.name)+'</div><div class="bs">'+(b.won?'اتهزم':b.left+'/'+b.hp)+'</div></a>';});
   h+='</div></section>';
   h+='<div class="sec">سجل الالتزام</div><section class="card"><div class="hlegend"><span>الأسابيع من 1 لـ24 (كل عمود أسبوع)</span></div>'+heat()+'</section>';
-  h+='<div class="sec">الأوسمة</div><section class="card"><div class="bgrid">';
+  h+='<div class="sec">الأوسمة ('+Object.keys(m.badges).length+' من '+BADGES.length+')</div><section class="card"><div class="bgrid">';
   BADGES.forEach(function(b){
     var got=!!m.badges[b[0]];
-    h+='<div class="bdg'+(got?' got':'')+'"><div class="bi">'+(got?b[1]:'🔒')+'</div><div class="bn">'+esc(b[2])+'</div><div class="bs">'+esc(b[3])+'</div></div>';
+    h+='<div class="bdg'+(got?' got':'')+'"><div class="bi">'+(got?b[1]:'🔒')+'</div><div class="bn">'+esc(b[2])+'</div><div class="bs">'+(got?'اتفتح '+esc(m.badges[b[0]]):esc(b[3]))+'</div></div>';
   });
   h+='</div></section>';
   h+='<div class="sec">إعدادات</div><section class="card setc">'+
-    '<label class="srow"><span>الصوت والاهتزاز</span><button class="tog" data-mute="1" aria-pressed="'+(m.muted?'false':'true')+'">'+(m.muted?'مقفول':'شغّال')+'</button></label>'+
+    '<label class="srow"><span>المؤثرات الصوتية والاهتزاز</span><button class="tog" data-mute="1" aria-pressed="'+(m.muted===0?'true':'false')+'">'+(m.muted===0?'شغّال':'مقفول')+'</button></label>'+
     '<div class="srow col"><span>ميعاد المذاكرة'+(m.time?' (الحالي '+esc(m.time)+(m.cue?' · '+esc(m.cue):'')+')':'')+'</span>'+
     '<div class="hrow"><label>الساعة<input type="time" id="htime" value="'+esc(m.time||'16:00')+'"></label><label class="grow">بعد إيه؟<input type="text" id="hcue" value="'+esc(m.cue||'')+'" maxlength="40"></label></div>'+
     '<button class="cta ghost" data-savehabit="1">'+(m.time?'حدّث الميعاد':'ثبّت الميعاد')+'</button></div>'+
@@ -672,12 +730,16 @@ function viewMap(){
   h+='<div class="mapbox"><svg id="mapsvg" viewBox="0 0 '+W+' '+H+'" width="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0F2FE"/><stop offset="1" stop-color="#F0FDF4"/></linearGradient></defs><rect width="'+W+'" height="'+H+'" fill="url(#sky)" rx="18"/>';
   var clouds=[[40,150],[300,260],[60,420],[310,560],[30,760],[300,900],[50,1100],[310,1250],[40,1450],[300,1600],[50,1800],[300,1950]];
   clouds.forEach(function(c){if(c[1]<H-60)h+='<g opacity=".7"><ellipse cx="'+c[0]+'" cy="'+c[1]+'" rx="26" ry="9" fill="#fff"/><ellipse cx="'+(c[0]+14)+'" cy="'+(c[1]-7)+'" rx="16" ry="9" fill="#fff"/></g>';});
-  // phase bands
-  var idx=0;
+  // phase bands: RPG world regions
+  var REGIONS=[['🏝️','ساحل البداية'],['🌲','غابة الأساس'],['⛰️','جبال المنهج'],['🌋','بركان المراجعة'],['🏰','قلعة الامتحان']];
+  var idx=0,pi=0;
   P.phases.forEach(function(p){var c=parseInt((p.weeks.match(/\d+/)||[p.weeks==='أسبوعان'?2:1])[0],10);if(p.weeks.indexOf('أسبوعان')>=0)c=2;
-    var y1=mapPos(idx).y-46;h+='<rect x="8" y="'+y1+'" width="344" height="'+(c*MAPDY)+'" rx="14" fill="'+p.color+'" opacity=".07"/>';
-    h+='<text x="352" y="'+(y1+16)+'" text-anchor="end" font-size="11" font-weight="700" fill="'+p.color+'" style="font-family:inherit">المرحلة '+p.n+'</text>';
-    idx+=c;});
+    var y1=mapPos(idx).y-46,full=true,wk;
+    for(wk=idx;wk<idx+c&&wk<n;wk++)if(weekStats(wk).pct!==100)full=false;
+    var rg=REGIONS[pi%REGIONS.length];
+    h+='<rect x="8" y="'+y1+'" width="344" height="'+(c*MAPDY)+'" rx="14" fill="'+p.color+'" opacity="'+(full?'.2':'.07')+'"/>';
+    h+='<text x="352" y="'+(y1+16)+'" text-anchor="end" font-size="11" font-weight="700" fill="'+p.color+'" style="font-family:inherit">'+rg[0]+' '+rg[1]+(full?' ✨':'')+'</text>';
+    idx+=c;pi++;});
   for(var i=0;i<n-1;i++){var done=weekStats(i).pct===100;h+='<path d="'+segD(i)+'" fill="none" stroke="'+(done?P.weeks[i].color:'#CBD5E1')+'" stroke-width="'+(done?5:3)+'" stroke-linecap="round" '+(done?'':'stroke-dasharray="2 9"')+'/>';}
   var cw=calWeek(),R=state.meta.rpg,newU=(typeof R.unlockSeen==='number'&&cw>R.unlockSeen)?cw:-1,unl=Math.max(cw,cur);
   for(var j=0;j<n;j++){var p=mapPos(j),w=P.weeks[j],s=weekStats(j),dn=s.pct===100,isc=j===cur,lock=j>unl&&!dn;var R2=22,C=2*Math.PI*R2,bo=bossInfo(j);
@@ -953,11 +1015,15 @@ function rpgCheck(){
     if(e[0]==='toast')toast(e[1]);
     else{if(e[0]==='boss'){beep([392,523,659,784,1047],0.13);buzz([60,40,60,40,120]);confetti(170);}else{beep([523,659,784],0.11);buzz([40,60,40]);confetti(90);}modal(e[1],e[2]);}
   });
-  nb.forEach(function(b){toast('🏅 وسام جديد: '+b[2]);});
+  var RARE={s30:1,boss24:1,lv10:1,boss12:1};
+  nb.forEach(function(b){
+    if(RARE[b[0]]){beep([784,988,1175,1568],0.13);buzz([60,40,60,40,140]);confetti(160);
+      modal('<div class="mi big">'+b[1]+'</div><div class="mt">إنجاز نادر!</div><div class="mx">'+esc(b[2])+'</div><div class="ms">'+esc(b[3])+'</div>','فخور');}
+    else toast('🏅 وسام جديد: '+b[2]);});
   if(lv.n>(R.lvSeen||0)){
     R.lvSeen=lv.n;
     setTimeout(function(){beep([523,659,784,1047,1319],0.12);buzz([80,60,80,60,160]);confetti(150);
-      modal('<div class="lvup"><span class="lr"></span><span class="lr r2"></span><b>'+lv.n+'</b></div><div class="mt">مستوى جديد!</div><div class="mx">'+lv.icon+' '+esc(lv.name)+'</div><div class="ms">'+(lv.next?'فاضل '+(lv.next-lv.xp)+' نقطة للمستوى '+(lv.n+1):'وصلت لأعلى مستوى!')+'</div>','كمّل');},700);
+      modal('<div class="lvup"><span class="lr"></span><span class="lr r2"></span>'+avatarSvg(84)+'</div><div class="mt">مستوى '+lv.n+'!</div><div class="mx">'+lv.icon+' '+esc(lv.name)+' · '+AVSTAGEN[avStage(lv.i)]+'</div><div class="ms">'+(lv.next?'فاضل '+(lv.next-lv.xp)+' نقطة للمستوى '+(lv.n+1):'وصلت لأعلى مستوى!')+'</div>','كمّل');},700);
   }
   saveNow();
   pulseXP();
@@ -1151,7 +1217,7 @@ document.addEventListener('click',function(e){
       route(true);}
     return;
   }
-  if(e.target.closest('[data-mute]')){state.meta.muted=!state.meta.muted;saveNow();route(true);return;}
+  if(e.target.closest('[data-mute]')){state.meta.muted=state.meta.muted===0?1:0;saveNow();route(true);return;}
   if(e.target.closest('[data-reset]')){
     rpgClick({target:{closest:function(){return {getAttribute:function(k){return k==='data-act'?'resetask':null;}};}}});
     return;
@@ -1176,4 +1242,4 @@ rpgCheck();
 
 </script>
 </body>
-   </html>
+ </html>
