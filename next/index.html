@@ -280,6 +280,35 @@ html,body{overflow-x:hidden}
 .avp .bs{font-size:10px;color:#64748B}
 .lvup .avsvg{margin:0 auto}
 
+/* smart assistant */
+.aicard .aiq{font-size:13.5px;padding:6px 0;border-bottom:1px solid #F1F5F9;line-height:1.6}
+.aicard .aiq:last-of-type{border:0}
+.aiq.warn{color:#B45309}
+.aiq.good{color:#15803D}
+.airow{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;border-bottom:1px solid #F8FAFC}
+.airow.urg{border-right:3px solid #EF4444;padding-right:8px}
+.airow.done{opacity:.5}
+.airow.brk2{opacity:.6;font-size:12px}
+.ain{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:#EFF6FF;color:#2563EB;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center}
+.ait{flex:1;min-width:0}
+.aih{flex:0 0 auto;font-size:11px;color:#64748B;font-weight:700}
+.aift{margin-top:8px;font-size:12px;color:#64748B}
+.aimode{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:#64748B}
+.aimode .tog.on{background:#2563EB;color:#fff;border-color:#2563EB}
+.aistat{font-size:13px;padding:4px 0}
+.aisub{font-size:12.5px;font-weight:800;color:#334155;margin-top:10px}
+.aiwarn{font-size:12.5px;color:#B45309;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:8px 10px;margin-top:8px}
+.aigood{font-size:12.5px;color:#15803D;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:10px;padding:8px 10px;margin-top:8px}
+.aiwk{display:flex;align-items:flex-end;gap:6px;height:64px;margin:8px 0}
+.aiwb{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}
+.aiwb i{width:100%;max-width:22px;background:#93C5FD;border-radius:4px 4px 0 0;display:block}
+.aiwb b{font-size:10px;color:#64748B}
+#aipout:empty{display:none}
+
+/* pomodoro minimize chip */
+.pomox{position:absolute;top:10px;left:10px;width:32px;height:32px;border-radius:50%;border:0;background:#F1F5F9;color:#64748B;font-size:14px;font-weight:800;z-index:2}
+#pomochip{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:60;border:0;border-radius:999px;background:#1E293B;color:#fff;font-size:15px;font-weight:800;padding:10px 18px;box-shadow:0 6px 20px rgba(15,23,42,.35);direction:ltr}
+
 </style>
 </head>
 <body>
@@ -611,7 +640,7 @@ function viewToday(){
       h+='<button class="cta closebtn" data-close="1">🔒 قفّل يومك (+30 نقطة)</button>';
     }
   }
-  if(mode==='during')h+=bossCard(o.wi)+dailyCard();
+  if(mode==='during')h+=bossCard(o.wi)+dailyCard()+aiHomeCard();
   (function(){var cs=currentStage(),pa=typeof state.meta.planeAt==='number'?state.meta.planeAt:cs,pend=cs>pa;
     h+='<a class="planechip'+(pend?' go':'')+'" href="#/map"><span>✈️</span><span>'+(pend?'الطيارة جاهزة تطير للمحطة '+P.weeks[cs].n+'! اضغط تشوفها':'الطيارة عند المحطة '+P.weeks[cs].n+' من '+P.weeks.length)+'</span><span>←</span></a>';})();
   var late=[],i;
@@ -799,7 +828,7 @@ function mapFly(from,to){
 }
 
 /* ---------- focus timer (pomodoro) ---------- */
-var tmr=null,FOCUS=25,BREAK=5,LONG=15,CYCLE=4;
+var tmr=null,tmrMin=false,FOCUS=25,BREAK=5,LONG=15,CYCLE=4;
 function pomoCfg(){var m=state.meta;if(!m.pomo||typeof m.pomo!=='object')m.pomo={f:25,b:5,l:15,c:4,ab:1,af:1,ov:0};var p=m.pomo;
   p.f=Math.min(120,Math.max(5,Math.round(+p.f)||25));p.b=Math.min(60,Math.max(1,Math.round(+p.b)||5));
   p.l=Math.min(90,Math.max(5,Math.round(+p.l)||15));p.c=Math.min(8,Math.max(2,Math.round(+p.c)||4));
@@ -863,6 +892,27 @@ window.__pomoAct=function(a){
     else if(a==='stop'){var el=m.timerStart?Math.floor((Date.now()-m.timerStart)/60000):0;finishFocus(el,false);}
   }catch(e){}
 };
+function minimizeTmr(){
+  tmrMin=true;
+  var o=document.getElementById('tmr');if(o)o.style.display='none';
+  pomoChip();
+}
+function restoreTmr(){
+  tmrMin=false;
+  var c=document.getElementById('pomochip');if(c)c.remove();
+  runTimer();
+}
+function pomoChip(){
+  var m=state.meta,c=document.getElementById('pomochip');
+  if(!m.phase){if(c)c.remove();return;}
+  if(!c){c=document.createElement('button');c.id='pomochip';c.setAttribute('data-tmax','1');document.body.appendChild(c);}
+  var txt;
+  if(m.phase==='break'&&!m.timerEnd)txt='☕ ابدأ الراحة';
+  else if(m.paused){var lp2=Math.max(0,Math.round((m.pausedLeft||0)/1000));txt='⏸️ '+pad(Math.floor(lp2/60))+':'+pad(lp2%60);}
+  else{var lf=Math.max(0,Math.round((m.timerEnd-Date.now())/1000));txt=(m.phase==='focus'?'⏱️ ':'☕ ')+pad(Math.floor(lf/60))+':'+pad(lf%60);}
+  c.textContent=txt;
+}
+function pomoChipOff(){tmrMin=false;var c=document.getElementById('pomochip');if(c)c.remove();}
 function startFocus(){
   pomoCfg();var m=state.meta;m.phase='focus';m.brkLen=0;m.timerStart=Date.now();m.timerEnd=Date.now()+FOCUS*60000;saveNow();
   pomoAlarm(m.timerEnd,'خلصت جلسة التركيز 🎉 ابدأ راحتك');
@@ -871,39 +921,43 @@ function startFocus(){
 }
 function timerHtml(ph){
   var fo=ph==='focus';
-  return '<div class="mdl pomo '+(fo?'':'brk')+'"><div class="steps"><span class="'+(fo?'on':'')+'">① تركيز '+FOCUS+' د</span><span class="ar">←</span><span class="'+(fo?'':'on')+'">② راحة '+BREAK+' د</span></div>'+
+  return '<div class="mdl pomo '+(fo?'':'brk')+'"><button class="pomox" data-tmin="1" aria-label="تصغير">✕</button><div class="steps"><span class="'+(fo?'on':'')+'">① تركيز '+FOCUS+' د</span><span class="ar">←</span><span class="'+(fo?'':'on')+'">② راحة '+BREAK+' د</span></div>'+
     '<div class="mt">'+(fo?'وقت التركيز':'وقت الراحة')+'</div><div class="clock" id="clk">'+pad(fo?FOCUS:BREAK)+':00</div>'+
     '<div class="ms">'+(fo?'اقفل الموبايل وخلّيك في مهمة واحدة بس لحد ما العداد يخلص.':'قوم اتحرك، اشرب مية، وبعيد عن الشاشة. هنكمّل بعد العداد.')+'</div>'+
     '<button class="mbtn ghost" data-tpause="1">'+(state.meta.paused?'▶️ كمّل العداد':'⏸️ إيقاف مؤقت')+'</button>'+
     (fo?'<button class="mbtn ghost" data-tskip2="1">⏭️ تخطي للراحة</button><button class="mbtn ghost" data-tstop="1">وقّف الجلسة</button>':'<button class="mbtn ghost" data-tskip="1">كفاية راحة، يلا نكمّل</button>')+
-    '<button class="mbtn ghost" data-act="pomoset">⚙️ أوقات العداد</button></div>';
+    '<button class="mbtn ghost" data-act="pomoset">⚙️ أوقات العداد</button><button class="mbtn ghost" data-tmin="1">🔽 صغّر العداد وكمّل شغلك</button></div>';
 }
 function runTimer(){
   var m=state.meta,ph=m.phase||'focus',end=m.timerEnd;
   var o=document.getElementById('tmr');
-  if(!o){o=document.createElement('div');o.id='tmr';o.className='ovl tmr';document.body.appendChild(o);}
+  if(!o){o=document.createElement('div');o.id='tmr';o.className='ovl tmr';o.addEventListener('click',function(e){if(e.target===o)minimizeTmr();});document.body.appendChild(o);}
   if(ph==='break'&&!end){
     o.dataset.ph=ph;o.innerHTML='<div class="mdl pomo brk"><div class="mt">وقت الراحة</div><div class="ms">خلصت جلسة التركيز 👏 لما تكون جاهز، ابدأ راحة الـ'+(m.brkLen||BREAK)+' دقايق. ابعد عن الشاشة.</div><button class="mbtn" data-act="brkstart">ابدأ الراحة ('+(m.brkLen||BREAK)+' د)</button><button class="mbtn ghost" data-tskip="1">مش محتاج راحة، كمّل</button></div>';
+    if(tmrMin){o.style.display='none';pomoChip();}else o.style.display='';
     return;
   }
-  if(!end){o.remove();return;}
+  if(!end){o.remove();pomoChipOff();return;}
   o.dataset.ph=ph;o.innerHTML=timerHtml(ph);
+  if(tmrMin){o.style.display='none';pomoChip();}else o.style.display='';
   clearInterval(tmr);
   if(state.meta.paused){
     var lp=Math.max(0,Math.round((state.meta.pausedLeft||0)/1000));
     var cp=document.getElementById('clk');if(cp)cp.textContent=pad(Math.floor(lp/60))+':'+pad(lp%60);
+    if(tmrMin)pomoChip();
     return;
   }
   function tick(){
     if(state.meta.paused)return;
     var left=Math.max(0,Math.round((state.meta.timerEnd-Date.now())/1000));
     var c=document.getElementById('clk');if(c)c.textContent=pad(Math.floor(left/60))+':'+pad(left%60);
+    if(tmrMin)pomoChip();
     if(left<=0){clearInterval(tmr);if(ph==='focus')finishFocus(FOCUS,true);else{var tb=dkey(today0());state.meta.rpg.brkDay[tb]=(state.meta.rpg.brkDay[tb]||0)+1;endBreak();}}
   }
   tick();tmr=setInterval(tick,500);
 }
 function finishFocus(min,full){
-  clearInterval(tmr);pomoAlarmOff();var o=document.getElementById('tmr');if(o)o.remove();
+  pomoChipOff();clearInterval(tmr);pomoAlarmOff();var o=document.getElementById('tmr');if(o)o.remove();
   var m=state.meta;m.timerEnd=0;m.timerStart=0;m.phase='';m.brkLen=0;m.paused=0;m.pausedLeft=0;
   var tkf=dkey(today0());if(min>=5){m.focusMin+=min;m.rpg.focusDay[tkf]=(m.rpg.focusDay[tkf]||0)+min;if(full){m.sessions++;m.rpg.sessDay[tkf]=(m.rpg.sessDay[tkf]||0)+1;}}
   var nb=checkBadges();saveNow();rpgCheck();
@@ -932,13 +986,178 @@ function settleTimer(){
   }
 }
 function endBreak(){
-  clearInterval(tmr);pomoAlarmOff();var o=document.getElementById('tmr');if(o)o.remove();
+  pomoChipOff();clearInterval(tmr);pomoAlarmOff();var o=document.getElementById('tmr');if(o)o.remove();
   var m=state.meta;m.timerEnd=0;m.timerStart=0;m.phase='';m.brkLen=0;m.paused=0;m.pausedLeft=0;saveNow();rpgCheck();
   alarmBeep([784,659,784,659],0.14);buzz([80,60,80]);
   var pc=pomoCfg();
   modal('<div class="mi">⏱️</div><div class="mt">الراحة خلصت</div><div class="ms">جلسة جديدة؟ '+FOCUS+' دقيقة تركيز.</div>',pc.af?'ابدأ جلسة جديدة':'تمام');
   if(pc.af){var wait=setInterval(function(){if(!mopen){clearInterval(wait);if(!state.meta.timerEnd&&state.meta.phase!=='break')startFocus();}},200);}
   route(true);
+}
+
+
+/* ---------- smart study assistant (local rule engine, offline) ---------- */
+function parseH(h){var m=String(h||'').match(/[\d.]+/);return m?parseFloat(m[0]):1;}
+function aiMeta(){var m=state.meta;if(!m.ai||typeof m.ai!=='object')m.ai={recov:{},mode:''};if(!m.ai.recov)m.ai.recov={};return m.ai;}
+function aiBacklog(){
+  var t=today0(),out=[];
+  DAYS.forEach(function(o){if(o.date<t)o.d.tasks.forEach(function(x){if(!state.done[x.id])out.push({t:x,o:o,days:dayDiff(t,o.date)});});});
+  out.sort(function(a,b){return b.days-a.days;});
+  return out;
+}
+function aiSubjects(){
+  var S={},t=today0();
+  DAYS.forEach(function(o){o.d.tasks.forEach(function(x){
+    var k=x.sub;if(!S[k])S[k]={tot:0,done:0,back:0,c:x.color};
+    S[k].tot++;if(state.done[x.id])S[k].done++;else if(o.date<t)S[k].back++;
+  });});
+  return S;
+}
+function aiToday(){
+  var t=today0(),diff=dayDiff(t,START);
+  if(diff<0||diff>=NDAYS)return {o:null,tasks:[]};
+  var o=DAYS[diff],left=o.d.tasks.filter(function(x){return !state.done[x.id];});
+  return {o:o,tasks:left};
+}
+function aiPlan(){
+  var bl=aiBacklog(),td=aiToday(),plan=[],i,mode=aiMeta().mode;
+  for(i=0;i<Math.min(2,bl.length);i++)plan.push({t:bl[i].t,why:'متأخر '+bl[i].days+' يوم',urgent:1});
+  var rest=td.tasks.slice();
+  if(mode==='light')rest=rest.slice(0,Math.max(1,Math.ceil(rest.length/2)));
+  rest.forEach(function(x){plan.push({t:x,why:'مهمة النهارده'});});
+  return plan;
+}
+function aiAttention(){
+  var S=aiSubjects(),best=null,bs=-1;
+  Object.keys(S).forEach(function(k){var sc=S[k].back*10+(S[k].tot?(1-S[k].done/S[k].tot):0);if(sc>bs){bs=sc;best=k;}});
+  return best?{name:best,c:S[best]}:null;
+}
+function aiRecovery(days){
+  var bl=aiBacklog(),plan={},t=today0(),i;
+  var per=Math.min(2,Math.ceil(bl.length/Math.max(1,days)));
+  var di=0;
+  for(i=0;i<bl.length;i++){
+    var tries=0;
+    while(tries<days){
+      var d=addDays(t,di+tries),dk=dkey(d),diff=dayDiff(d,START);
+      var load=diff>=0&&diff<NDAYS?DAYS[diff].d.tasks.length:0;
+      var cur=(plan[dk]||[]).length;
+      if(load<8&&cur<2){if(!plan[dk])plan[dk]=[];plan[dk].push(bl[i].t.id);break;}
+      tries++;
+    }
+    if(tries>=days){var dk2=dkey(addDays(t,days-1));if(!plan[dk2])plan[dk2]=[];plan[dk2].push(bl[i].t.id);}
+  }
+  return plan;
+}
+function aiInsights(){
+  var t=today0(),weeks=[],i,doneDates=state.done;
+  for(i=7;i>=0;i--){
+    var a=addDays(t,-7*(i+1)+1),b=addDays(t,-7*i),c=0,k;
+    for(k in doneDates){var dd=parseKey(doneDates[k]);if(dd>=a&&dd<=b)c++;}
+    weeks.push(c);
+  }
+  var dow=[0,0,0,0,0,0,0];
+  for(k in doneDates){var d2=parseKey(doneDates[k]);dow[d2.getDay()]++;}
+  var DN=['الحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+  var bi=0;for(i=1;i<7;i++)if(dow[i]>dow[bi])bi=i;
+  var last=weeks[7],prev=weeks[6];
+  return {weeks:weeks,bestDay:DN[bi],last:last,prev:prev,delta:last-prev};
+}
+function viewAi(){
+  var bl=aiBacklog(),td=aiToday(),plan=aiPlan(),att=aiAttention(),am=aiMeta(),ins=aiInsights();
+  var tk=dkey(today0());
+  var h='<div class="wrap"><div class="top"><a class="back" href="#/">→</a><div><div class="ttl">🧠 مساعدك الذكي</div><div class="sub2">تحليل محلي على بياناتك بس، من غير إنترنت</div></div></div>';
+
+  /* daily plan */
+  var totH=0;plan.forEach(function(p){totH+=parseH(p.t.h);});
+  h+='<div class="sec">خطة النهارده</div><section class="card aicard">';
+  if(!plan.length)h+='<div class="rempty">مفيش مهام للنهارده. يوم خفيف، استغله في مراجعة حرة أو راحة.</div>';
+  plan.forEach(function(p,i){
+    h+='<div class="airow'+(p.urgent?' urg':'')+'"><span class="ain">'+(i+1)+'</span><span class="ait"><b style="color:'+p.t.color+'">'+esc(p.t.sub)+'</b> · '+esc(p.t.text)+'</span><span class="aih">'+esc(p.t.h)+(p.urgent?' · ⚠️':'')+'</span></div>';
+  });
+  if(plan.length)h+='<div class="aift">المجموع حوالي '+totH.toFixed(1)+' ساعة · نصيحة: ابدأ بأسهل مهمة عشان تكسر الجليد.</div>';
+  h+='<div class="aimode"><span>حجم اليوم:</span>'+[['light','خفيف'],['','عادي']].map(function(mo){return '<button class="tog'+(am.mode===mo[0]?' on':'')+'" data-act="aimode" data-m="'+mo[0]+'">'+mo[1]+'</button>';}).join('')+'</div>';
+  h+='</section>';
+
+  /* backlog analyzer */
+  var S=aiSubjects(),bh=0;bl.forEach(function(b){bh+=parseH(b.t.h);});
+  h+='<div class="sec">تحليل المتراكم</div><section class="card aicard">';
+  if(!bl.length)h+='<div class="rempty">🎉 مفيش متراكم عليك. كل حاجة في معادها.</div>';
+  else{
+    h+='<div class="aistat"><b>'+bl.length+' مهمة</b> متأخرة · حوالي '+bh.toFixed(1)+' ساعة</div>';
+    h+='<div class="sgrid">';
+    Object.keys(S).forEach(function(k){if(S[k].back>0)h+='<div class="sbr"><span class="sn">'+esc(k)+'</span><span class="sbb"><i style="width:'+Math.min(100,S[k].back*20)+'%;background:'+S[k].c+'"></i></span><b>'+S[k].back+'</b></div>';});
+    h+='</div>';
+    h+='<div class="aisub">🔴 عاجل (متأخر أكتر من 3 أيام):</div>';
+    var urg=bl.filter(function(b){return b.days>3;}).slice(0,4);
+    if(!urg.length)h+='<div class="rempty">مفيش مهام عاجلة.</div>';
+    urg.forEach(function(b){h+='<div class="airow urg"><span class="ait">'+esc(b.t.sub)+' · '+esc(b.t.text)+'</span><span class="aih">متأخر '+b.days+' يوم</span></div>';});
+    h+='<div class="aisub">🟡 ممكن يستنى:</div>';
+    var wt=bl.filter(function(b){return b.days<=3;}).slice(0,3);
+    if(!wt.length)h+='<div class="rempty">مفيش.</div>';
+    wt.forEach(function(b){h+='<div class="airow"><span class="ait">'+esc(b.t.sub)+' · '+esc(b.t.text)+'</span><span class="aih">'+b.days+' يوم</span></div>';});
+  }
+  h+='</section>';
+
+  /* recovery plan */
+  h+='<div class="sec">خطة التعويض</div><section class="card aicard">';
+  var rk=Object.keys(am.recov);
+  if(rk.length){
+    h+='<div class="aistat">خطة مقبولة: المهام المعادة موزعة على الأيام الجاية (هتلاقيها في كارت المساعد يومها):</div>';
+    rk.sort().forEach(function(dk){
+      h+='<div class="aisub">'+esc(dk)+':</div>';
+      am.recov[dk].forEach(function(id){var T=TASK[id];if(T)h+='<div class="airow'+(state.done[id]?' done':'')+'"><span class="ait">'+esc(T.t.sub)+' · '+esc(T.t.text)+'</span><span class="aih">'+(state.done[id]?'✓ خلصت':'لسه')+'</span></div>';});
+    });
+    h+='<button class="mbtn ghost" data-act="aireject">إلغاء خطة التعويض</button>';
+  }else if(bl.length){
+    h+='<div class="aistat">أقدر أوزع الـ'+bl.length+' مهمة المتراكمة على الأيام الجاية، بحد أقصى مهمتين زيادة في اليوم عشان مثقلش عليك:</div>';
+    h+='<button class="cta" data-act="airecov">ولّد خطة التعويض</button><button class="mbtn ghost" data-act="aireject">مش دلوقتي</button>';
+  }else h+='<div class="rempty">مفيش حاجة محتاجة تعويض.</div>';
+  h+='</section>';
+
+  /* time planner */
+  h+='<div class="sec">مخطط وقت النهارده</div><section class="card aicard">';
+  h+='<div class="hrow"><label>عندك قد إيه وقت؟ (بالدقايق)<input type="number" inputmode="numeric" min="25" max="360" id="aimins" value="'+(am.mins||60)+'"></label>'+
+     '<label>طول الجلسة<select id="aisess"><option value="25"'+(am.sess===25?' selected':'')+'>25 د</option><option value="50"'+(am.sess===50?' selected':'')+'>50 د</option></select></label></div>';
+  h+='<button class="cta ghost" data-act="aiplan">خططلي الوقت</button><div id="aipout">'+(am.lastPlan||'')+'</div></section>';
+
+  /* insights */
+  var mx=Math.max.apply(null,ins.weeks.concat([1]));
+  h+='<div class="sec">رؤى التقدم</div><section class="card aicard">';
+  h+='<div class="aisub">إنتاجيتك آخر 8 أسابيع (مهام خلصت في الأسبوع):</div><div class="aiwk">';
+  ins.weeks.forEach(function(c,i){h+='<span class="aiwb" title="'+c+'"><i style="height:'+Math.round(c*44/mx)+'px"></i><b>'+c+'</b></span>';});
+  h+='</div>';
+  h+='<div class="aistat">أكتر يوم بتلتزم فيه: <b>'+ins.bestDay+'</b></div>';
+  h+='<div class="aistat">الأسبوع ده: <b>'+ins.last+'</b> مهمة'+(ins.prev||ins.last?' ('+(ins.delta>=0?'+':'')+ins.delta+' عن اللي قبله)':'')+'</div>';
+  if(ins.delta>0&&ins.prev>0)h+='<div class="aigood">📈 إنتاجيتك بتتحسن. استمر.</div>';
+  else if(ins.delta<0)h+='<div class="aiwarn">📉 الأسبوع ده أقل من اللي قبله. مهمة واحدة النهارده تكفي ترجع الإيقاع.</div>';
+  h+='<div class="aisub">الإجمالي: خلصت '+Object.keys(state.done).length+' من 336 مهمة ('+overall().pct+'%)</div>';
+  h+='</section></div>';
+  return h;
+}
+
+
+function aiHomeCard(){
+  if(dayDiff(today0(),START)<0||dayDiff(today0(),START)>=NDAYS)return '';
+  var bl=aiBacklog(),td=aiToday(),att=aiAttention(),am=aiMeta(),tk=dkey(today0());
+  var urgent=bl[0],easy=null,minH=1e9;
+  td.tasks.forEach(function(x){var hh=parseH(x.h);if(hh<minH){minH=hh;easy=x;}});
+  var h='<div class="sec">مساعدك الذكي</div><section class="card aicard">';
+  if(td.tasks.length)h+='<div class="aiq">📚 تذاكر إيه النهارده؟ <b>'+td.tasks.length+' مهمة ('+esc(td.o.d.total)+')</b> — الترتيب المقترح في صفحة المساعد.</div>';
+  else h+='<div class="aiq">📚 يومك مقفول النهارده 🎉 مفيش مهام فاضلة.</div>';
+  if(urgent)h+='<div class="aiq">⚠️ أهم حاجة دلوقتي: <b>'+esc(urgent.t.sub)+' — '+esc(urgent.t.text)+'</b> (متأخرة '+urgent.days+' يوم)</div>';
+  if(att&&att.c.back>0)h+='<div class="aiq">🎯 المادة اللي محتاجة اهتمام: <b style="color:'+att.c.c+'">'+esc(att.name)+'</b> ('+att.c.back+' مهمة متراكمة)</div>';
+  if(easy)h+='<div class="aiq">🌱 أسهل بداية: <b>'+esc(easy.sub)+' — '+esc(easy.text)+'</b> ('+esc(easy.h)+')</div>';
+  if(bl.length>=5)h+='<div class="aiq warn">🧯 عندك '+bl.length+' مهمة متراكمة. مساعدك يقدر يوزعهالك على الأيام الجاية.</div>';
+  var ins=aiInsights();
+  if(ins.delta>0&&ins.prev>0)h+='<div class="aiq good">📈 شغل أحسن من الأسبوع اللي فات بـ'+ins.delta+' مهمة.</div>';
+  h+='<a class="cta ghost" href="#/ai" style="display:block;text-align:center;text-decoration:none;margin-top:8px">افتح مساعدك الذكي</a></section>';
+  if(am.recov[tk]&&am.recov[tk].length){
+    h+='<section class="card aicard"><div class="aisub">🛟 مهام التعويض بتاعتك النهارده (من خطة مساعدك):</div>';
+    am.recov[tk].forEach(function(id){var T=TASK[id];if(T&&!state.done[id])h+=taskRow(T.t,'تعويض');});
+    h+='</section>';
+  }
+  return h;
 }
 
 /* ---------- ics ---------- */
@@ -1150,6 +1369,38 @@ function rpgClick(e){
     pomoAlarm(m2.timerEnd,'الراحة خلصت ⏱️ يلا نكمّل');pomoLive(m2.timerEnd,'☕ راحة');runTimer();return true;
   }
   if(act==='pomoset'){openSheet(pomoForm());return true;}
+  if(act==='aimode'){var am3=aiMeta();am3.mode=a.getAttribute('data-m');saveNow();route(true);return true;}
+  if(act==='airecov'){
+    var am2=aiMeta(),plan2=aiRecovery(7);
+    am2.recov=plan2;saveNow();
+    modal('<div class="mi">🛟</div><div class="mt">خطة التعويض جاهزة</div><div class="ms">وزعت المهام المتراكمة على الأيام الجاية، بحد أقصى مهمتين زيادة في اليوم. هتلاقيهم في كارت المساعد كل يوم. الجدول الأصلي مش اتغير، دي اقتراحات بس وتقدر تلغيها أي وقت.</div>','قبول');
+    route(true);return true;
+  }
+  if(act==='aireject'){var am4=aiMeta();am4.recov={};saveNow();toast('اتلغت خطة التعويض');route(true);return true;}
+  if(act==='aiplan'){
+    var am5=aiMeta(),mins=Math.max(25,Math.min(360,parseInt((document.getElementById('aimins')||{}).value,10)||60));
+    var sess=parseInt((document.getElementById('aisess')||{}).value,10)===50?50:25;
+    am5.mins=mins;am5.sess=sess;
+    var pool=aiPlan().map(function(p){return p.t;});
+    var nS=Math.max(1,Math.floor((mins+5)/(sess+5)));
+    var out='<div class="aisub">خطة '+mins+' دقيقة ≈ '+nS+' جلسة '+sess+' د + راحة 5 د بينهم:</div>',tm=0;
+    for(var si2=0;si2<nS;si2++){
+      var t2=pool[si2%Math.max(1,pool.length)];
+      out+='<div class="airow"><span class="ain">'+(si2+1)+'</span><span class="ait">'+(t2?esc(t2.sub)+' · '+esc(t2.text):'مراجعة حرة')+'</span><span class="aih">'+sess+' د</span></div>';
+      if(si2<nS-1)out+='<div class="airow brk2"><span class="ait">☕ راحة قصيرة</span><span class="aih">5 د</span></div>';
+      tm+=sess;
+    }
+    if(mins>=240)out+='<div class="aiwarn">⏳ '+mins+' دقيقة كتير على مرة واحدة. قسّمهم على فترتين وبينهم راحة طويلة.</div>';
+    out+='<button class="mbtn" data-act="aistart">▶️ ابدأ أول جلسة ('+sess+' د)</button>';
+    am5.lastPlan=out;saveNow();
+    var po=document.getElementById('aipout');if(po)po.innerHTML=out;
+    return true;
+  }
+  if(act==='aistart'){
+    var am6=aiMeta(),ss2=am6.sess===50?50:25;
+    var pc9=pomoCfg();pc9.f=ss2;pomoCfg();save();
+    startFocus();return true;
+  }
   if(act==='pomotest'){if(window.RescueApp&&RescueApp.testAlarm){try{RescueApp.testAlarm();toast('🔔 المنبه هيرن بعد 5 ثواني. اخرج من التطبيق واستنى.');}catch(e){}}return true;}
   if(act==='pomotog'){
     var pk=a.getAttribute('data-k'),pc2=pomoCfg();pc2[pk]=pc2[pk]?0:1;saveNow();
@@ -1222,6 +1473,7 @@ function route(keep){
   if(m){var n=Math.min(P.weeks.length,Math.max(1,parseInt(m[1],10)));app.innerHTML=viewWeek(n);a='#/weeks';}
   else if(hash.indexOf('#/weeks')===0){app.innerHTML=viewWeeks();a='#/weeks';}
   else if(hash.indexOf('#/shop')===0){app.innerHTML=viewShop();a='#/shop';}
+  else if(hash.indexOf('#/ai')===0){app.innerHTML=viewAi();a='#/';}
   else if(hash.indexOf('#/me')===0){app.innerHTML=viewMe();a='#/me';}
   else if(hash.indexOf('#/map')===0||hash.indexOf('#/roadmap')===0){app.innerHTML=viewMap();a='#/map';}
   else app.innerHTML=viewToday();
@@ -1258,6 +1510,8 @@ document.addEventListener('click',function(e){
     route(true);return;
   }
   if(e.target.closest('[data-focus]')){startFocus();return;}
+  if(e.target.closest('[data-tmin]')){minimizeTmr();return;}
+  if(e.target.closest('[data-tmax]')){restoreTmr();return;}
   if(e.target.closest('[data-tskip]')){endBreak();return;}
   if(e.target.closest('[data-tskip2]')){pomoSkip();return;}
   if(e.target.closest('[data-tpause]')){pomoPause();return;}
@@ -1296,4 +1550,4 @@ rpgCheck();
 
 </script>
 </body>
-   </html>
+ </html>
