@@ -215,6 +215,46 @@ html,body{overflow-x:hidden}
 .pomo .steps{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;margin-bottom:10px}.pomo .steps span{padding:5px 10px;border-radius:12px;background:#F1F5F9;color:#94A3B8;font-weight:700}.pomo .steps span.on{background:#2563EB;color:#fff}.pomo.brk .steps span.on{background:#10B981}.pomo.brk .clock{color:#059669}.pomo .steps .ar{background:none;padding:0}
 .planechip{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;background:#fff;border-radius:14px;padding:11px 14px;font-size:13px;color:#334155;text-decoration:none;box-shadow:0 1px 4px rgba(15,23,42,.06)}.planechip span:nth-child(2){flex:1;font-weight:700}.planechip.go{background:linear-gradient(90deg,#2563EB,#7C3AED);color:#fff;animation:pulse 1.6s infinite}
 @keyframes pulse{50%{transform:scale(1.02)}}
+/* ===== RPG ===== */
+.chip{min-width:0}.chip.lvl{min-width:0}.chip .ln{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.xpnote{font-size:11px;color:#64748B;margin-top:5px}
+.xpbar i{background-size:200% 100%;background-image:linear-gradient(90deg,#2563EB,#7C3AED,#2563EB);animation:shim 3s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+.pulse{animation:xpp .6s ease}@keyframes xpp{40%{transform:scale(1.04);box-shadow:0 0 0 4px rgba(124,58,237,.25)}}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 16px;border-radius:14px;font-size:13.5px;font-weight:700;z-index:70;max-width:86vw;text-align:center;animation:tin .3s ease;box-shadow:0 6px 20px rgba(15,23,42,.3)}
+@keyframes tin{from{opacity:0;transform:translate(-50%,-14px)}}
+.bosscard{margin-top:12px;border-top:4px solid #7C3AED}.bosscard.won{border-top-color:#F59E0B;background:linear-gradient(#FFFBEB,#fff)}
+.bhd{display:flex;align-items:center;gap:10px}.be{font-size:34px;line-height:1}.bt{flex:1;min-width:0}.bn{font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:15px}.bs{font-size:11.5px;color:#64748B;margin-top:2px}
+.bhp{font-weight:800;font-size:14px;color:#7C3AED;direction:ltr}
+.hp{height:12px;border-radius:99px;background:#EDE9FE;overflow:hidden;margin-top:10px}.hp i{display:block;height:100%;background:linear-gradient(90deg,#EF4444,#F97316);border-radius:99px;transition:width .6s cubic-bezier(.3,1,.4,1)}
+.bm{font-size:12.5px;color:#475569;margin-top:8px;font-weight:600}
+.bosscard.hit{animation:shk .45s}@keyframes shk{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}}
+.dcard .drow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #F1F5F9;font-size:13.5px}.dcard .drow:last-of-type{border:0}
+.dk{width:30px;height:30px;border-radius:50%;background:#EEF2FF;display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 30px;font-weight:800}
+.drow.on .dk{background:#16A34A;color:#fff}.drow.on .dtx{color:#94A3B8;text-decoration:line-through}.dtx{flex:1;min-width:0;font-weight:600}.dxp{color:#7C3AED;font-weight:800;font-size:12.5px}
+.dft{font-size:12px;color:#64748B;margin-top:8px}.dwarn{margin-top:8px;background:#FFF7ED;border:1px solid #FED7AA;color:#9A3412;border-radius:12px;padding:8px 10px;font-size:12.5px;font-weight:700}
+.cbcard{margin-top:12px;border-top:4px solid #F59E0B;background:linear-gradient(#FFFBEB,#fff)}.cbt{font-weight:800;font-size:15px;font-family:"Noto Kufi Arabic",sans-serif}.cbs{font-size:13px;color:#475569;margin:6px 0;line-height:1.6}
+.cbcard .task{margin-top:6px}.cbcard .cta{margin-top:8px}
+.balcard{text-align:center}.balcard .bl{font-size:12px;color:#64748B}.balcard .bv{font-family:"Noto Kufi Arabic",sans-serif;font-size:34px;font-weight:800;margin:4px 0}.balcard .bs{font-size:12px;color:#64748B}
+.rw{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #F1F5F9}.rw .ri{font-size:26px;width:36px;text-align:center}.rw .rn{flex:1;min-width:0;display:flex;flex-direction:column;font-size:12px;color:#64748B}.rw .rn b{font-size:14px;color:#0F172A}
+.buy{border:0;background:#2563EB;color:#fff;font:inherit;font-weight:700;font-size:13px;padding:8px 14px;border-radius:12px;cursor:pointer}.buy.off{background:#E2E8F0;color:#64748B}
+.ib{border:0;background:#F1F5F9;border-radius:10px;width:34px;height:34px;font-size:14px;cursor:pointer}
+.shoplist .cta{margin-top:12px}.rempty{font-size:13px;color:#64748B;padding:8px 0}.ph2{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #F1F5F9;font-size:13px}.pd2{color:#64748B;font-size:12px}
+.sheet .fld{display:flex;flex-direction:column;gap:10px;text-align:right;margin-top:10px}.sheet label{font-size:12.5px;color:#475569;font-weight:700;display:flex;flex-direction:column;gap:4px}.sheet input{font:inherit;font-size:15px;padding:10px 12px;border:1px solid #CBD5E1;border-radius:12px;width:100%;min-width:0;background:#fff}
+.mbtn.danger{background:#DC2626}
+.mi.big{font-size:64px;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.lvup{position:relative;width:110px;height:110px;margin:6px auto 10px;display:flex;align-items:center;justify-content:center}
+.lvup b{font-family:"Noto Kufi Arabic",sans-serif;font-size:46px;font-weight:800;color:#fff;width:86px;height:86px;border-radius:50%;background:linear-gradient(135deg,#2563EB,#7C3AED);display:flex;align-items:center;justify-content:center;animation:pop .6s cubic-bezier(.2,1.6,.4,1);box-shadow:0 0 0 6px rgba(124,58,237,.18)}
+.lvup .lr{position:absolute;inset:0;border-radius:50%;border:3px solid #7C3AED;opacity:0;animation:ring 1.6s ease-out infinite}.lvup .r2{animation-delay:.6s}
+@keyframes ring{from{transform:scale(.7);opacity:.7}to{transform:scale(1.35);opacity:0}}
+.sc5{font-size:12.5px;color:#7C3AED;font-weight:700;margin-top:8px}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-size:11.5px;color:#475569;margin-top:10px}
+.mn.lock{opacity:.55}.mn.unl{animation:unlk 1.1s cubic-bezier(.2,1.5,.4,1)}@keyframes unlk{from{transform:scale(.2);opacity:0}60%{transform:scale(1.25)}}
+.sbars{display:flex;flex-direction:column;gap:9px}.sbr{display:flex;align-items:center;gap:8px;font-size:13px}.sbr .sn{width:62px;font-weight:700}.sbb{flex:1;height:10px;background:#EDF1F7;border-radius:99px;overflow:hidden}.sbb i{display:block;height:100%;border-radius:99px;transition:width .6s}.sbr b{width:30px;text-align:left;direction:ltr}
+.bgrid.bosses{grid-template-columns:repeat(3,1fr)}.bgrid.bosses .bdg{text-decoration:none;color:inherit}
+.tab .tn{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.pgrid label{font-size:12px;color:#64748B;display:flex;flex-direction:column;gap:4px}.pgrid input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid #E2E8F0;border-radius:10px;background:#fff;width:100%;box-sizing:border-box}
 
 </style>
 </head>
@@ -238,8 +278,8 @@ var START=parseKey(P.start), NDAYS=P.weeks.length*7;
 
 /* ---------- state ---------- */
 function load(){
-  var s=null;
-  try{s=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+  var s=null,raw=null;
+  try{raw=localStorage.getItem(KEY);s=JSON.parse(raw);}catch(e){}
   if(!s){
     s={done:{},notes:{},rating:{},meta:{}};
     try{var o=JSON.parse(localStorage.getItem(OLD));
@@ -249,6 +289,14 @@ function load(){
   var m=s.meta;
   m.bonus=m.bonus||{};m.badges=m.badges||{};m.closed=m.closed||{};m.surp=m.surp||{};m.surpDay=m.surpDay||{};
   m.focusMin=m.focusMin||0;m.sessions=m.sessions||0;
+  if(!m.rpg||typeof m.rpg!=='object'){
+    try{if(raw&&!localStorage.getItem(KEY+'.bak1'))localStorage.setItem(KEY+'.bak1',raw);}catch(e){}
+    m.rpg={};
+  }
+  var R=m.rpg;
+  R.v=1;R.spent=R.spent||0;R.purchases=R.purchases||[];R.bossWon=R.bossWon||{};R.daily=R.daily||{};R.sessDay=R.sessDay||{};R.brkDay=R.brkDay||{};
+  R.focusDay=R.focusDay||{};R.comeback=R.comeback||{};R.repair=R.repair||{};R.cbSeen=R.cbSeen||{};R.lvSeen=R.lvSeen||0;R.init=R.init||0;
+  if(!R.rewards)R.rewards=[{id:'d1',name:'فيلم',icon:'🎬',price:120},{id:'d2',name:'ساعة ألعاب',icon:'🎮',price:100},{id:'d3',name:'وجبة بره',icon:'🍔',price:250},{id:'d4',name:'اشتري حاجة لنفسك',icon:'🛍️',price:600}];
   return s;
 }
 var state=load();
@@ -267,7 +315,7 @@ P.weeks.forEach(function(w,wi){
 function dayStats(o){var tot=o.d.tasks.length,done=0;o.d.tasks.forEach(function(t){if(state.done[t.id])done++;});return {tot:tot,done:done,pct:tot?Math.round(done*100/tot):0};}
 function weekStats(wi){var tot=0,done=0;P.weeks[wi].days.forEach(function(d){d.tasks.forEach(function(t){tot++;if(state.done[t.id])done++;});});return {tot:tot,done:done,pct:tot?Math.round(done*100/tot):0};}
 function overall(){var tot=0,done=0;DAYS.forEach(function(o){o.d.tasks.forEach(function(t){tot++;if(state.done[t.id])done++;});});return {tot:tot,done:done,pct:tot?Math.round(done*100/tot):0};}
-function actSet(){var S={};for(var k in state.done){var v=state.done[k];if(/^\d{4}-\d\d-\d\d$/.test(v))S[v]=(S[v]||0)+1;}return S;}
+function actSet(){var S={};var RR=state.meta&&state.meta.rpg?state.meta.rpg.repair:null;if(RR)for(var rk in RR)S[rk]=1;for(var k in state.done){var v=state.done[k];if(/^\d{4}-\d\d-\d\d$/.test(v))S[v]=(S[v]||0)+1;}return S;}
 function streakInfo(){
   var S=actSet(),keys=Object.keys(S).sort(),t=today0(),tk=dkey(t);
   if(!keys.length)return {cur:0,best:0,todayDone:false};
@@ -281,20 +329,26 @@ function streakInfo(){
   var td=!!S[tk];if(td)cur++;if(cur>best)best=cur;
   return {cur:cur,best:best,todayDone:td};
 }
-var LEVELS=[[0,'مبتدئ','🌱'],[100,'متحمس','🔥'],[300,'منتظم','⚡'],[600,'محارب','⚔️'],[1000,'صقر','🦅'],[1600,'نمر','🐯'],[2500,'أسطورة','👑'],[3600,'بطل البكالوريا','🏆']];
+var LTITLES=[['مبتدئ','🌱'],['متحمس','🔥'],['مواظب','📘'],['منتظم','⚡'],['مجتهد','✏️'],['صامد','🧱'],['مثابر','⛰️'],['متفوق','🎖️'],['فارس','🐎'],['محارب','⚔️'],['مقاتل','🗡️'],['قنّاص','🎯'],['صقر','🦅'],['نسر','🦉'],['فهد','🐆'],['نمر','🐯'],['أسد','🦁'],['تنين صغير','🐲'],['ساحر','🪄'],['كاهن المعرفة','📜'],['حارس القلعة','🏰'],['قائد','🚩'],['بطل','🦸'],['فارس النخبة','🛡️'],['سيد الدرس','🧠'],['أسطورة','🌟'],['ملك التركيز','🔱'],['إمبراطور','👑'],['خالد','♾️'],['بطل البكالوريا','🏆']];
+function lvlReq(n){return n<=1?0:Math.round(40*Math.pow(n-1,1.55));}
+var LEVELS=LTITLES.map(function(t,i){return [lvlReq(i+1),t[0],t[1]];});
 function xpTotal(){
-  var x=0,k;
-  for(k in state.done)x+=10;
+  var x=0,k,i,R=state.meta.rpg,T;
+  for(k in state.done){x+=10;T=TASK[k];if(T&&T.t.typ==='مراجعة')x+=5;}
   for(k in state.meta.bonus)if(state.done[k])x+=state.meta.bonus[k];
   for(k in state.meta.closed)x+=state.meta.closed[k];
   x+=Math.floor(state.meta.focusMin/5);
+  for(i=0;i<P.weeks.length;i++)if(weekStats(i).pct===100)x+=50;
+  for(k in R.bossWon)x+=bossReward((+k)-1);
+  for(k in R.daily){var d=R.daily[k].done;for(var j in d)x+=d[j];}
+  for(k in R.comeback)x+=R.comeback[k].xp||0;
   return x;
 }
 function levelInfo(){
   var x=xpTotal(),i=0;
   for(var j=0;j<LEVELS.length;j++)if(x>=LEVELS[j][0])i=j;
   var cur=LEVELS[i],nx=LEVELS[i+1];
-  return {xp:x,i:i,name:cur[1],icon:cur[2],next:nx?nx[0]:null,pct:nx?Math.round((x-cur[0])*100/(nx[0]-cur[0])):100};
+  return {xp:x,i:i,n:i+1,name:cur[1],icon:cur[2],next:nx?nx[0]:null,pct:nx?Math.round((x-cur[0])*100/(nx[0]-cur[0])):100};
 }
 
 /* ---------- badges ---------- */
@@ -311,12 +365,22 @@ var BADGES=[
  ['day7','🏅','7 أيام مقفولة','قفلت 7 أيام كاملة',function(c){return c.closed>=7;}],
  ['week','🗓️','أسبوع 100%','خلصت كل مهام أسبوع',function(c){return c.weekFull>=1;}],
  ['focus','⏱️','ساعة تركيز','60 دقيقة تركيز',function(c){return c.focus>=60;}],
- ['late','🛟','تعويض','عوّضت مهمة متأخرة',function(c){return c.late>=1;}]
+ ['late','🛟','تعويض','عوّضت مهمة متأخرة',function(c){return c.late>=1;}],
+ ['boss1','👹','صائد الزعماء','هزمت أول زعيم',function(c){return c.boss>=1;}],
+ ['boss6','🐉','قاتل التنانين','هزمت 6 زعماء',function(c){return c.boss>=6;}],
+ ['boss12','⚔️','نص الطريق','هزمت 12 زعيم',function(c){return c.boss>=12;}],
+ ['boss24','👑','سيد الزعماء','هزمت كل الـ24 زعيم',function(c){return c.boss>=24;}],
+ ['lv10','⭐','مستوى 10','وصلت المستوى 10',function(c){return c.lvl>=10;}],
+ ['shop','🛒','أول مكافأة','اشتريت أول مكافأة',function(c){return c.shop>=1;}],
+ ['dc','🎯','التحديات التلاتة','كمّلت تحديات يوم كامل',function(c){return c.dcAll>=1;}],
+ ['back','🌅','العودة','رجعت بعد غياب وكمّلت',function(c){return c.back>=1;}]
 ];
 function badgeCtx(){
   var n=Object.keys(state.done).length,wf=0,i;
   for(i=0;i<P.weeks.length;i++)if(weekStats(i).pct===100)wf++;
-  return {n:n,best:streakInfo().best,closed:Object.keys(state.meta.closed).length,weekFull:wf,focus:state.meta.focusMin,late:state.meta.late||0};
+  return {n:n,best:streakInfo().best,closed:Object.keys(state.meta.closed).length,weekFull:wf,focus:state.meta.focusMin,late:state.meta.late||0,boss:Object.keys(state.meta.rpg.bossWon).length,lvl:levelInfo().n,shop:state.meta.rpg.purchases.length,
+    dcAll:Object.keys(state.meta.rpg.daily).filter(function(k){return state.meta.rpg.daily[k].done.all;}).length,
+    back:Object.keys(state.meta.rpg.comeback).filter(function(k){return state.meta.rpg.comeback[k].done;}).length};
 }
 function checkBadges(){
   var c=badgeCtx(),out=[],tk=dkey(today0());
@@ -390,7 +454,7 @@ function afterToggle(id,on,el){
     beep([660,880],0.09);buzz(25);
     var r=el&&el.querySelector('.box');
     confetti(26,r?r.getBoundingClientRect().left+10:null,r?r.getBoundingClientRect().top+10:null);
-    var tot=10,m=state.meta,tk=dkey(today0());
+    var tot=10,m=state.meta,tk=dkey(today0());if(TASK[id]&&TASK[id].t.typ==='مراجعة')tot+=5;
     if(!m.surp[id]){
       m.surp[id]=1;
       var cnt=m.surpDay[tk]||0;
@@ -408,11 +472,14 @@ function afterToggle(id,on,el){
       setTimeout(function(){beep([523,659,784,1047,1319],0.11);buzz([40,60,40,60,80]);confetti(110);},500);
     }
   }
-  var nb=checkBadges();
-  nb.forEach(function(b,i){
-    setTimeout(function(){beep([784,988,1319],0.12);confetti(80);
-      modal('<div class="mi">'+b[1]+'</div><div class="mt">إنجاز جديد: '+esc(b[2])+'</div><div class="ms">'+esc(b[3])+'</div>','جامد');},800+i*50);
-  });
+  var t2=TASK[id];
+  if(on&&t2){
+    var bc=document.querySelector('.bosscard[data-wk="'+(t2.o.wi+1)+'"]');
+    if(bc){var bi=bossInfo(t2.o.wi);var f=bc.querySelector('.hp i');if(f)f.style.width=Math.round(bi.left*100/Math.max(1,bi.hp))+'%';
+      var ht=bc.querySelector('[data-hpt]');if(ht)ht.textContent=bi.left+'/'+bi.hp;
+      bc.classList.remove('hit');void bc.offsetWidth;bc.classList.add('hit');floatXP('💥 -1',bc.querySelector('.be'));}
+  }
+  rpgCheck();
   saveNow();
 }
 
@@ -429,10 +496,11 @@ function greet(){
   return h<5?'سهران يا مولاي؟':h<12?'صباح الخير يا مولاي':h<17?'أهلاً يا مولاي':'مساء الخير يا مولاي';
 }
 function headerBar(){
-  var st=streakInfo(),lv=levelInfo();
+  var st=streakInfo(),lv=levelInfo(),bal=balance();
   return '<div class="hbar"><a class="chip fire'+(st.todayDone?' lit':'')+'" href="#/me"><span class="ci">🔥</span><b>'+st.cur+'</b><span>يوم</span></a>'+
-    '<a class="chip lvl" href="#/me"><span class="ci">'+lv.icon+'</span><span class="ln">'+esc(lv.name)+'</span><span class="xp">'+lv.xp+' نقطة</span></a></div>'+
-    '<div class="xpbar"><i style="width:'+lv.pct+'%"></i></div>';
+    '<a class="chip lvl" href="#/me"><span class="ci">'+lv.icon+'</span><span class="ln">م'+lv.n+' · '+esc(lv.name)+'</span><span class="xp">🪙 '+bal+'</span></a></div>'+
+    '<div class="xpbar"><i style="width:'+lv.pct+'%"></i></div>'+
+    '<div class="xpnote">'+(lv.next?'فاضل '+(lv.next-lv.xp)+' نقطة للمستوى '+(lv.n+1):'أعلى مستوى')+' · إجمالي '+lv.xp+'</div>';
 }
 function habitCard(){
   var m=state.meta;
@@ -447,10 +515,11 @@ function viewToday(){
   if(diff<0){mode='before';idx=0;}else if(diff>=NDAYS){mode='after';idx=NDAYS-1;}
   var o=DAYS[idx],ds=dayStats(o),st=streakInfo(),h='<div class="wrap">';
   h+='<div class="greet">'+greet()+'</div>'+headerBar();
+  if(mode==='during')h+=comebackCard();
   if(mode==='before')h+='<div class="note" style="margin-top:12px">الخطة بتبدأ 5 ديسمبر 2026. دي معاينة لأول يوم.</div>';
   if(mode==='after')h+='<div class="note" style="margin-top:12px">الخطة خلصت. راجع وثبّت.</div>';
   if(st.cur>0&&!st.todayDone&&mode==='during')h+='<div class="risk">⚠️ سلسلتك '+st.cur+' يوم في خطر. مهمة واحدة بس النهارده وتحميها.</div>';
-  else if(st.cur===0&&mode==='during')h+='<div class="risk soft">ابدأ سلسلتك النهارده. مهمة واحدة تكفي عشان يتحسب اليوم.</div>';
+  else if(st.cur===0&&mode==='during'&&!(cbToday()&&!cbToday().done))h+='<div class="risk soft">ابدأ سلسلتك النهارده. مهمة واحدة تكفي عشان يتحسب اليوم.</div>';
 
   var msg=ds.done===0?'ابدأ بمهمة واحدة بس. أي مهمة. الباقي بيمشي لوحده.':
     ds.done===ds.tot?'اليوم خلص. إنت أقوى من إمبارح.':
@@ -471,10 +540,8 @@ function viewToday(){
   o.d.tasks.forEach(function(x){if(!next&&!state.done[x.id])next=x;});
   if(next){
     h+='<button class="focusbtn" data-focus="1">⏱️ ابدأ جلسة مذاكرة: '+esc(next.sub)+'</button>'+
-      '<div class="pomoex"><div class="pe1"><b>إزاي الجلسة؟ (بومودورو)</b></div><div class="pe2"><span><i>1</i>تركيز '+FOCUS+' دقيقة من غير موبايل</span><span><i>2</i>راحة '+BREAK+' دقايق</span><span><i>3</i>كرر. بعد 4 جلسات خد راحة 15 دقيقة</span></div></div>';
+      '<div class="pomoex"><div class="pe1"><b>إزاي الجلسة؟ (بومودورو)</b></div><div class="pe2"><span><i>1</i>تركيز '+FOCUS+' دقيقة من غير موبايل</span><span><i>2</i>راحة '+BREAK+' دقايق</span><span><i>3</i>كرر. بعد '+CYCLE+' جلسات خد راحة '+LONG+' دقيقة</span></div></div>';
   }
-  (function(){var cs=currentStage(),pa=typeof state.meta.planeAt==='number'?state.meta.planeAt:cs,pend=cs>pa;
-    h+='<a class="planechip'+(pend?' go':'')+'" href="#/map"><span>✈️</span><span>'+(pend?'الطيارة جاهزة تطير للمحطة '+P.weeks[cs].n+'! اضغط تشوفها':'الطيارة عند المحطة '+P.weeks[cs].n+' من '+P.weeks.length)+'</span><span>←</span></a>';})();
   h+='<div class="sec">مهام النهارده</div><section class="card">';
   o.d.tasks.forEach(function(x){h+=taskRow(x);});
   h+='</section>';
@@ -488,6 +555,9 @@ function viewToday(){
       h+='<button class="cta closebtn" data-close="1">🔒 قفّل يومك (+30 نقطة)</button>';
     }
   }
+  if(mode==='during')h+=bossCard(o.wi)+dailyCard();
+  (function(){var cs=currentStage(),pa=typeof state.meta.planeAt==='number'?state.meta.planeAt:cs,pend=cs>pa;
+    h+='<a class="planechip'+(pend?' go':'')+'" href="#/map"><span>✈️</span><span>'+(pend?'الطيارة جاهزة تطير للمحطة '+P.weeks[cs].n+'! اضغط تشوفها':'الطيارة عند المحطة '+P.weeks[cs].n+' من '+P.weeks.length)+'</span><span>←</span></a>';})();
   var late=[],i;
   for(i=0;i<idx;i++)DAYS[i].d.tasks.forEach(function(x){if(!state.done[x.id])late.push({t:x,o:DAYS[i]});});
   if(late.length){
@@ -516,6 +586,7 @@ function viewWeek(n){
     '<div class="sub2">'+esc(w.range)+' · '+esc(w.phaseName)+'</div></div><span class="ph" id="wpct" style="background:'+w.color+';margin-inline-start:auto">'+st.pct+'%</span></div>';
   h+='<section class="card whead" style="--ac:'+w.color+'"><div class="goal">'+esc(w.goal)+'</div><div class="meta"><span class="pill">'+esc(w.budgetTotal)+' ساعة</span>'+
     (w.tag?'<span class="pill">'+esc(w.tag)+'</span>':'')+'<span class="pill" id="wcnt">'+st.done+' من '+st.tot+' مهمة</span></div></section>';
+  h+=bossCard(n-1);
   w.days.forEach(function(d,di){
     var isToday=(pos===(n-1)*7+di);
     h+='<section class="day'+(isToday?' today':'')+'"><div class="dh"><div><div class="dn">'+esc(d.name)+(isToday?' · النهارده':'')+'</div><div class="dd">'+esc(d.date)+'</div></div><span class="dt">'+esc(d.total)+'</span></div>';
@@ -543,14 +614,22 @@ function heat(){
   return h+'</div>';
 }
 function viewMe(){
-  var st=streakInfo(),lv=levelInfo(),ov=overall(),m=state.meta,h='<div class="wrap">';
+  var st=streakInfo(),lv=levelInfo(),ov=overall(),m=state.meta,pc=pomoCfg(),h='<div class="wrap">';
   h+='<div class="top"><div><div class="ttl">إنجازاتي</div><div class="sub2">كل خطوة محسوبة</div></div></div>';
   h+='<section class="card"><div class="trow"><div class="ring big" style="--p:'+ov.pct+'"><span>'+ov.pct+'%</span></div><div class="tinfo"><div class="tdn">'+ov.done+' من '+ov.tot+' مهمة</div>'+
-    '<div class="tmsg">'+lv.icon+' '+esc(lv.name)+' · '+lv.xp+' نقطة</div>'+
+    '<div class="tmsg">'+lv.icon+' المستوى '+lv.n+' · '+esc(lv.name)+'</div><div class="tsub">رصيدك 🪙 '+balance()+' · إجمالي '+lv.xp+' نقطة</div>'+
     '<div class="xpbar" style="margin-top:8px"><i style="width:'+lv.pct+'%"></i></div>'+
     '<div class="tsub">'+(lv.next?'فاضل '+(lv.next-lv.xp)+' نقطة للمستوى الجاي':'وصلت لأعلى مستوى')+'</div></div></div></section>';
   h+='<div class="stats"><div class="stat"><b>🔥 '+st.cur+'</b><span>سلسلتك الحالية</span></div><div class="stat"><b>🏅 '+st.best+'</b><span>أطول سلسلة</span></div>'+
     '<div class="stat"><b>⏱️ '+m.focusMin+'</b><span>دقيقة تركيز</span></div><div class="stat"><b>✅ '+Object.keys(m.closed).length+'</b><span>يوم مقفول</span></div></div>';
+  var ss=subjStats(),sk=Object.keys(ss);
+  if(sk.length){h+='<div class="sec">قوة البطل (مهام خلصت لكل مادة)</div><section class="card"><div class="sbars">';
+    var mx=Math.max.apply(null,sk.map(function(k){return ss[k].n;}));
+    sk.forEach(function(k){h+='<div class="sbr"><span class="sn">'+esc(k)+'</span><span class="sbb"><i style="width:'+Math.round(ss[k].n*100/mx)+'%;background:'+ss[k].c+'"></i></span><b>'+ss[k].n+'</b></div>';});
+    h+='</div></section>';}
+  h+='<div class="sec">الزعماء ('+Object.keys(m.rpg.bossWon).length+' من '+P.weeks.length+')</div><section class="card"><div class="bgrid bosses">';
+  P.weeks.forEach(function(w,wi){var b=bossInfo(wi);h+='<a class="bdg'+(b.won?' got':'')+'" href="#/w/'+w.n+'"><div class="bi">'+(b.won?'🏆':b.emoji)+'</div><div class="bn">'+esc(b.name)+'</div><div class="bs">'+(b.won?'اتهزم':b.left+'/'+b.hp)+'</div></a>';});
+  h+='</div></section>';
   h+='<div class="sec">سجل الالتزام</div><section class="card"><div class="hlegend"><span>الأسابيع من 1 لـ24 (كل عمود أسبوع)</span></div>'+heat()+'</section>';
   h+='<div class="sec">الأوسمة</div><section class="card"><div class="bgrid">';
   BADGES.forEach(function(b){
@@ -563,6 +642,14 @@ function viewMe(){
     '<div class="srow col"><span>ميعاد المذاكرة'+(m.time?' (الحالي '+esc(m.time)+(m.cue?' · '+esc(m.cue):'')+')':'')+'</span>'+
     '<div class="hrow"><label>الساعة<input type="time" id="htime" value="'+esc(m.time||'16:00')+'"></label><label class="grow">بعد إيه؟<input type="text" id="hcue" value="'+esc(m.cue||'')+'" maxlength="40"></label></div>'+
     '<button class="cta ghost" data-savehabit="1">'+(m.time?'حدّث الميعاد':'ثبّت الميعاد')+'</button></div>'+
+    '<div class="srow col"><span>عداد البومودورو (بالدقايق)</span><div class="pgrid">'+
+    '<label>التركيز<input type="number" inputmode="numeric" min="5" max="120" data-pomo="f" value="'+pc.f+'"></label>'+
+    '<label>الراحة القصيرة<input type="number" inputmode="numeric" min="1" max="60" data-pomo="b" value="'+pc.b+'"></label>'+
+    '<label>الراحة الطويلة<input type="number" inputmode="numeric" min="5" max="90" data-pomo="l" value="'+pc.l+'"></label>'+
+    '<label>جلسات قبل الطويلة<input type="number" inputmode="numeric" min="2" max="8" data-pomo="c" value="'+pc.c+'"></label></div>'+
+    '<label class="srow"><span>الراحة تبدأ لوحدها</span><button class="tog" data-act="pomotog" data-k="ab" aria-pressed="'+(pc.ab?'true':'false')+'">'+(pc.ab?'شغّال':'مقفول')+'</button></label>'+
+    '<label class="srow"><span>جلسة جديدة تبدأ لوحدها</span><button class="tog" data-act="pomotog" data-k="af" aria-pressed="'+(pc.af?'true':'false')+'">'+(pc.af?'شغّال':'مقفول')+'</button></label>'+
+    (window.RescueApp?'<div class="tsub" style="margin-top:2px">في التطبيق: العداد بيشتغل ولو قفلته، وبينبّهك بصوت منبه لما الوقت يخلص.</div>':'')+'</div>'+
     '<div class="srow col"><span>احذف تقدمك</span><button class="cta ghost danger" data-reset="1">ابدأ من الصفر</button></div></section>';
   h+='<div class="sec">الصور</div><section class="card"><div class="links"><a href="'+P.links.drive+'" target="_blank" rel="noopener"><span class="ic">🖼️</span><span>مجلد الصور على درايف</span></a>'+
     '<a href="'+P.links.images+'" target="_blank" rel="noopener"><span class="ic">⬇️</span><span>صفحة تحميل الصور</span></a></div></section></div>';
@@ -576,11 +663,11 @@ function segD(i){var p=mapPos(i),q=mapPos(i+1),m=(p.y+q.y)/2;return 'M'+p.x+' '+
 function planeAngle(i){var p=mapPos(i),q=mapPos(Math.min(i+1,P.weeks.length-1));if(q.y===p.y&&q.x===p.x){q=mapPos(i);p=mapPos(Math.max(i-1,0));}return Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;}
 function viewMap(){
   var n=P.weeks.length,cur=currentStage(),W=360,H=MAPY0+(n-1)*MAPDY+90;
-  var ph=P.weeks[cur],st=weekStats(cur),left=st.tot-st.done;
+  var ph=P.weeks[cur],st=weekStats(cur),left=st.tot-st.done,bsx=bossInfo(cur);
   var h='<div class="wrap"><div class="top"><div><div class="ttl">خريطة الرحلة</div><div class="sub2">'+n+' محطة (أسبوع لكل محطة) من 5 ديسمبر 2026 لحد 21 مايو 2027</div></div></div>';
   h+='<section class="card stagecard" style="border-top:4px solid '+ph.color+'"><div class="sc1">✈️ الطيارة واقفة عند</div><div class="sc2">المحطة '+ph.n+' من '+n+'</div><div class="sc3">'+esc(ph.phaseName)+'</div>'+
      '<div class="mini"><i style="width:'+st.pct+'%;background:'+ph.color+'"></i></div><div class="sc4">'+(left>0?'باقي '+left+' مهمة وتطير للمحطة اللي بعدها':'خلصت المحطة دي!')+'</div>'+
-     '<a class="cta" href="#/" style="display:block;text-align:center;text-decoration:none;margin-top:10px">كمّل مهام النهارده</a></section>';
+     '<div class="sc5">'+(bsx.won?'🏆 الزعيم اتهزم':bsx.emoji+' الزعيم: '+esc(bsx.name)+' · فاضل '+bsx.left+' ضربة')+'</div><a class="cta" href="#/" style="display:block;text-align:center;text-decoration:none;margin-top:10px">كمّل مهام النهارده</a></section>';
   h+='<div class="mapbox"><svg id="mapsvg" viewBox="0 0 '+W+' '+H+'" width="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0F2FE"/><stop offset="1" stop-color="#F0FDF4"/></linearGradient></defs><rect width="'+W+'" height="'+H+'" fill="url(#sky)" rx="18"/>';
   var clouds=[[40,150],[300,260],[60,420],[310,560],[30,760],[300,900],[50,1100],[310,1250],[40,1450],[300,1600],[50,1800],[300,1950]];
   clouds.forEach(function(c){if(c[1]<H-60)h+='<g opacity=".7"><ellipse cx="'+c[0]+'" cy="'+c[1]+'" rx="26" ry="9" fill="#fff"/><ellipse cx="'+(c[0]+14)+'" cy="'+(c[1]-7)+'" rx="16" ry="9" fill="#fff"/></g>';});
@@ -591,12 +678,17 @@ function viewMap(){
     h+='<text x="352" y="'+(y1+16)+'" text-anchor="end" font-size="11" font-weight="700" fill="'+p.color+'" style="font-family:inherit">المرحلة '+p.n+'</text>';
     idx+=c;});
   for(var i=0;i<n-1;i++){var done=weekStats(i).pct===100;h+='<path d="'+segD(i)+'" fill="none" stroke="'+(done?P.weeks[i].color:'#CBD5E1')+'" stroke-width="'+(done?5:3)+'" stroke-linecap="round" '+(done?'':'stroke-dasharray="2 9"')+'/>';}
-  for(var j=0;j<n;j++){var p=mapPos(j),w=P.weeks[j],s=weekStats(j),dn=s.pct===100,isc=j===cur;var R=22,C=2*Math.PI*R;
-    h+='<a href="#/w/'+w.n+'"><g>'+(isc?'<circle cx="'+p.x+'" cy="'+p.y+'" r="31" fill="'+w.color+'" opacity=".18"><animate attributeName="r" values="28;35;28" dur="2s" repeatCount="indefinite"/></circle>':'')+
-      '<circle cx="'+p.x+'" cy="'+p.y+'" r="'+R+'" fill="'+(dn?w.color:'#fff')+'" stroke="'+w.color+'" stroke-width="3"/>'+
-      (!dn&&s.pct>0?'<circle cx="'+p.x+'" cy="'+p.y+'" r="'+R+'" fill="none" stroke="'+w.color+'" stroke-width="7" stroke-dasharray="'+(C*s.pct/100)+' '+C+'" transform="rotate(-90 '+p.x+' '+p.y+')" opacity=".45"/>':'')+
+  var cw=calWeek(),R=state.meta.rpg,newU=(typeof R.unlockSeen==='number'&&cw>R.unlockSeen)?cw:-1,unl=Math.max(cw,cur);
+  for(var j=0;j<n;j++){var p=mapPos(j),w=P.weeks[j],s=weekStats(j),dn=s.pct===100,isc=j===cur,lock=j>unl&&!dn;var R2=22,C=2*Math.PI*R2,bo=bossInfo(j);
+    var tg=w.tag||'';var mi=tg.indexOf('امتحانات')>=0?'📝':tg.indexOf('إجازة')>=0?'🏖️':tg.indexOf('رمضان')>=0?'🌙':tg.indexOf('عيد')>=0?'🎉':'';
+    h+='<a href="#/w/'+w.n+'"><g class="mn'+(j===newU?' unl':'')+(lock?' lock':'')+'" style="transform-origin:'+p.x+'px '+p.y+'px">'+(isc?'<circle cx="'+p.x+'" cy="'+p.y+'" r="31" fill="'+w.color+'" opacity=".18"><animate attributeName="r" values="28;35;28" dur="2s" repeatCount="indefinite"/></circle>':'')+
+      '<circle cx="'+p.x+'" cy="'+p.y+'" r="'+R2+'" fill="'+(dn?w.color:'#fff')+'" stroke="'+w.color+'" stroke-width="3"'+(lock?' stroke-dasharray="4 4"':'')+'/>'+
+      (!dn&&s.pct>0?'<circle cx="'+p.x+'" cy="'+p.y+'" r="'+R2+'" fill="none" stroke="'+w.color+'" stroke-width="7" stroke-dasharray="'+(C*s.pct/100)+' '+C+'" transform="rotate(-90 '+p.x+' '+p.y+')" opacity=".45"/>':'')+
       '<text x="'+p.x+'" y="'+(p.y+6)+'" text-anchor="middle" font-size="16" font-weight="800" fill="'+(dn?'#fff':w.color)+'" style="font-family:inherit">'+(dn?'✓':w.n)+'</text>'+
-      '<text x="'+p.x+'" y="'+(p.y+40)+'" text-anchor="middle" font-size="10" fill="#475569" style="font-family:inherit">'+(w.tag?esc(w.tag):'أسبوع '+w.n)+'</text></g></a>';}
+      '<text x="'+(p.x+25)+'" y="'+(p.y-14)+'" text-anchor="middle" font-size="15">'+(bo.won?'🏆':bo.emoji)+'</text>'+
+      (mi?'<text x="'+(p.x-25)+'" y="'+(p.y-14)+'" text-anchor="middle" font-size="15">'+mi+'</text>':'')+
+      (lock?'<text x="'+p.x+'" y="'+(p.y+38)+'" text-anchor="middle" font-size="10" fill="#94A3B8" style="font-family:inherit">🔒 '+(tg?esc(tg):'لسه')+'</text>':
+      '<text x="'+p.x+'" y="'+(p.y+40)+'" text-anchor="middle" font-size="10" fill="#475569" style="font-family:inherit">'+(tg?esc(tg):'أسبوع '+w.n)+'</text>')+'</g></a>';}
   var fp=mapPos(n-1);
   h+='<text x="'+fp.x+'" y="'+(fp.y+70)+'" text-anchor="middle" font-size="30">🏆</text><text x="'+fp.x+'" y="'+(fp.y+86)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309" style="font-family:inherit">الامتحان</text>';
   var shown=(typeof state.meta.planeAt==='number')?Math.min(state.meta.planeAt,n-1):cur;
@@ -604,10 +696,12 @@ function viewMap(){
   var sp=mapPos(shown);
   h+='<g id="plane" transform="translate('+sp.x+' '+(sp.y-2)+')"><g id="planer" transform="rotate('+(planeAngle(shown)+45)+')"><text font-size="34" text-anchor="middle" dominant-baseline="central" style="filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))">✈️</text></g></g>';
   h+='</svg></div>';
+  h+='<div class="mlegend"><span>✓ خلصت</span><span>✈️ إنت هنا</span><span>👹 زعيم الأسبوع</span><span>🏆 اتهزم</span><span>🔒 لسه ما فتحش</span></div>';
   h+='<div class="sec">قواعد الرحلة</div><section class="card">';
   P.rules.forEach(function(r){h+='<div class="rule"><span class="tick">✓</span><span>'+esc(r)+'</span></div>';});
   h+='</section><div class="sec">قبل ما تبدأ</div><div class="note">موعد الامتحان الرسمي لسه مش ثابت: الوزارة متناقضة بين مايو ويونيو 2027. الخطة بتنهي المنهج قبل 21 مايو، وفيه 3 أسابيع احتياطية لو الامتحان اتأجل ليونيو.</div></div>';
   setTimeout(function(){mapFly(shown,cur);},60);
+  if(newU>=0){setTimeout(function(){if(!document.getElementById('mapsvg'))return;R.unlockSeen=cw;saveNow();beep([523,784,1047],0.12);confetti(70);modal('<div class="mi">🔓</div><div class="mt">اتفتح الأسبوع '+P.weeks[cw].n+'</div><div class="ms">محطة جديدة وزعيم جديد: '+esc(BOSSES[cw][0])+'. من غير ضغط، خطوة خطوة.</div>','يلا');},900);}
   return h;
 }
 var flying=false;
@@ -642,9 +736,18 @@ function mapFly(from,to){
 }
 
 /* ---------- focus timer (pomodoro) ---------- */
-var tmr=null,FOCUS=25,BREAK=5;
+var tmr=null,FOCUS=25,BREAK=5,LONG=15,CYCLE=4;
+function pomoCfg(){var m=state.meta;if(!m.pomo||typeof m.pomo!=='object')m.pomo={f:25,b:5,l:15,c:4,ab:1,af:1};var p=m.pomo;
+  p.f=Math.min(120,Math.max(5,Math.round(+p.f)||25));p.b=Math.min(60,Math.max(1,Math.round(+p.b)||5));
+  p.l=Math.min(90,Math.max(5,Math.round(+p.l)||15));p.c=Math.min(8,Math.max(2,Math.round(+p.c)||4));
+  p.ab=p.ab?1:0;p.af=p.af?1:0;
+  FOCUS=p.f;BREAK=p.b;LONG=p.l;CYCLE=p.c;return p;}
+function pomoAlarm(end,txt){if(window.RescueApp&&RescueApp.scheduleTimer){try{RescueApp.scheduleTimer(end,txt);}catch(e){}}}
+function pomoAlarmOff(){if(window.RescueApp&&RescueApp.cancelTimer){try{RescueApp.cancelTimer();}catch(e){}}}
 function startFocus(){
-  var m=state.meta;m.phase='focus';m.timerStart=Date.now();m.timerEnd=Date.now()+FOCUS*60000;saveNow();runTimer();
+  pomoCfg();var m=state.meta;m.phase='focus';m.brkLen=0;m.timerStart=Date.now();m.timerEnd=Date.now()+FOCUS*60000;saveNow();
+  pomoAlarm(m.timerEnd,'خلصت جلسة التركيز 🎉 ابدأ راحتك');
+  runTimer();
 }
 function timerHtml(ph){
   var fo=ph==='focus';
@@ -654,27 +757,35 @@ function timerHtml(ph){
     (fo?'<button class="mbtn ghost" data-tstop="1">وقّف الجلسة</button>':'<button class="mbtn ghost" data-tskip="1">كفاية راحة، يلا نكمّل</button>')+'</div>';
 }
 function runTimer(){
-  var m=state.meta,ph=m.phase||'focus',end=m.timerEnd;if(!end)return;
+  var m=state.meta,ph=m.phase||'focus',end=m.timerEnd;
   var o=document.getElementById('tmr');
   if(!o){o=document.createElement('div');o.id='tmr';o.className='ovl tmr';document.body.appendChild(o);}
+  if(ph==='break'&&!end){
+    o.dataset.ph=ph;o.innerHTML='<div class="mdl pomo brk"><div class="mt">وقت الراحة</div><div class="ms">خلصت جلسة التركيز 👏 لما تكون جاهز، ابدأ راحة الـ'+(m.brkLen||BREAK)+' دقايق. ابعد عن الشاشة.</div><button class="mbtn" data-act="brkstart">ابدأ الراحة ('+(m.brkLen||BREAK)+' د)</button><button class="mbtn ghost" data-tskip="1">مش محتاج راحة، كمّل</button></div>';
+    return;
+  }
+  if(!end){o.remove();return;}
   o.dataset.ph=ph;o.innerHTML=timerHtml(ph);
   clearInterval(tmr);
   function tick(){
     var left=Math.max(0,Math.round((state.meta.timerEnd-Date.now())/1000));
     var c=document.getElementById('clk');if(c)c.textContent=pad(Math.floor(left/60))+':'+pad(left%60);
-    if(left<=0){clearInterval(tmr);if(ph==='focus')finishFocus(FOCUS,true);else endBreak();}
+    if(left<=0){clearInterval(tmr);if(ph==='focus')finishFocus(FOCUS,true);else{var tb=dkey(today0());state.meta.rpg.brkDay[tb]=(state.meta.rpg.brkDay[tb]||0)+1;endBreak();}}
   }
   tick();tmr=setInterval(tick,500);
 }
 function finishFocus(min,full){
-  clearInterval(tmr);var o=document.getElementById('tmr');if(o)o.remove();
-  var m=state.meta;m.timerEnd=0;m.timerStart=0;m.phase='';
-  if(min>=5){m.focusMin+=min;if(full)m.sessions++;}
-  var nb=checkBadges();saveNow();
+  clearInterval(tmr);pomoAlarmOff();var o=document.getElementById('tmr');if(o)o.remove();
+  var m=state.meta;m.timerEnd=0;m.timerStart=0;m.phase='';m.brkLen=0;
+  var tkf=dkey(today0());if(min>=5){m.focusMin+=min;m.rpg.focusDay[tkf]=(m.rpg.focusDay[tkf]||0)+min;if(full){m.sessions++;m.rpg.sessDay[tkf]=(m.rpg.sessDay[tkf]||0)+1;}}
+  var nb=checkBadges();saveNow();rpgCheck();
   if(full){
+    var pc=pomoCfg(),isLong=(m.sessions%pc.c===0),blen=isLong?pc.l:pc.b;
     beep([523,659,784,1047],0.12);buzz([60,60,60]);confetti(90);
-    m.phase='break';m.timerStart=Date.now();m.timerEnd=Date.now()+BREAK*60000;saveNow();
-    modal('<div class="mi">🎉</div><div class="mt">خلصت '+FOCUS+' دقيقة تركيز</div><div class="ms">دلوقتي '+BREAK+' دقايق راحة. ابعد عن الشاشة.</div>','ابدأ الراحة');
+    m.phase='break';m.brkLen=blen;
+    if(pc.ab){m.timerStart=Date.now();m.timerEnd=Date.now()+blen*60000;saveNow();pomoAlarm(m.timerEnd,'الراحة خلصت ⏱️ يلا نكمّل');}
+    else saveNow();
+    modal('<div class="mi">🎉</div><div class="mt">خلصت '+FOCUS+' دقيقة تركيز</div><div class="ms">دلوقتي '+blen+' دقايق راحة'+(isLong?' طويلة، تستاهلها':'')+'. ابعد عن الشاشة.</div>',pc.ab?'ابدأ الراحة':'تمام');
     nb.forEach(function(b){modal('<div class="mi">'+b[1]+'</div><div class="mt">إنجاز جديد: '+esc(b[2])+'</div><div class="ms">'+esc(b[3])+'</div>','جامد');});
     var wait=setInterval(function(){if(!mopen){clearInterval(wait);if(state.meta.phase==='break')runTimer();}},200);
     return;
@@ -682,12 +793,22 @@ function finishFocus(min,full){
   nb.forEach(function(b){modal('<div class="mi">'+b[1]+'</div><div class="mt">إنجاز جديد: '+esc(b[2])+'</div><div class="ms">'+esc(b[3])+'</div>','جامد');});
   route(true);
 }
+function settleTimer(){
+  var m=state.meta;
+  if(m.phase==='break'&&!m.timerEnd){runTimer();return;}
+  if(m.timerEnd&&m.timerEnd>Date.now()){runTimer();return;}
+  if(m.timerEnd){
+    if(m.phase==='focus'&&m.timerStart){var min=Math.max(1,Math.round((m.timerEnd-m.timerStart)/60000));finishFocus(min,true);}
+    else{var tb=dkey(today0());state.meta.rpg.brkDay[tb]=(state.meta.rpg.brkDay[tb]||0)+1;endBreak();}
+  }
+}
 function endBreak(){
-  clearInterval(tmr);var o=document.getElementById('tmr');if(o)o.remove();
-  var m=state.meta;m.timerEnd=0;m.timerStart=0;m.phase='';saveNow();
+  clearInterval(tmr);pomoAlarmOff();var o=document.getElementById('tmr');if(o)o.remove();
+  var m=state.meta;m.timerEnd=0;m.timerStart=0;m.phase='';m.brkLen=0;saveNow();rpgCheck();
   beep([784,659,784],0.12);buzz([80,60,80]);
-  modal('<div class="mi">⏱️</div><div class="mt">الراحة خلصت</div><div class="ms">جلسة جديدة؟ '+FOCUS+' دقيقة تركيز.</div>','ابدأ جلسة جديدة');
-  var wait=setInterval(function(){if(!mopen){clearInterval(wait);if(!state.meta.timerEnd)startFocus();}},200);
+  var pc=pomoCfg();
+  modal('<div class="mi">⏱️</div><div class="mt">الراحة خلصت</div><div class="ms">جلسة جديدة؟ '+FOCUS+' دقيقة تركيز.</div>',pc.af?'ابدأ جلسة جديدة':'تمام');
+  if(pc.af){var wait=setInterval(function(){if(!mopen){clearInterval(wait);if(!state.meta.timerEnd&&state.meta.phase!=='break')startFocus();}},200);}
   route(true);
 }
 
@@ -709,9 +830,254 @@ function downloadIcs(){
   document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},500);
 }
 
+/* ================= RPG layer (v3) ================= */
+var BOSSES=[['غول التأجيل','👹'],['شبح المتراكم','👻'],['عفريت الموبايل','📱'],['وحش النوم','🦥'],['غراب التشتت','🐦'],['تنين الامتحانات','🐉'],['عقرب الخمول','🦂'],['ثعبان الملل','🐍'],['دب الشتاء','🐻'],['ذئب السهر','🐺'],['كابوس الأرق','🌑'],['جني الكسل','🧞'],['عنكبوت التسويف','🕷️'],['عملاق الدروس','🗿'],['سفّاح الوقت','⏳'],['ملك الفوضى','🃏'],['هيدرا النسيان','🐲'],['وحش الحفظ','🦖'],['فارس الظلام','🥷'],['ساحر الخوف','🧙'],['مارد الضغط','💥'],['حارس البوابة','🛡️'],['سيد الرعب','🎃'],['وحش الامتحان الأخير','👑']];
+function calWeek(){return Math.max(0,Math.min(P.weeks.length-1,Math.floor(dayDiff(today0(),START)/7)));}
+function bossReward(wi){return 60+4*wi;}
+function bossInfo(wi){
+  var s=weekStats(wi),b=BOSSES[wi]||BOSSES[BOSSES.length-1],R=state.meta.rpg;
+  return {n:wi+1,name:b[0],emoji:b[1],hp:s.tot,left:s.tot-s.done,done:s.done,pct:s.pct,power:Math.min(5,Math.ceil((wi+1)/5)),reward:bossReward(wi),won:!!R.bossWon[wi+1]};
+}
+function stars(n){var s='';for(var i=0;i<n;i++)s+='★';return s;}
+function balance(){return Math.max(0,xpTotal()-(state.meta.rpg.spent||0));}
+function lastActiveKey(){
+  var ks=Object.keys(actSet()),R=state.meta.rpg,k;
+  for(k in R.focusDay)if(R.focusDay[k]>0)ks.push(k);
+  ks.sort();return ks.length?ks[ks.length-1]:null;
+}
+function gapDays(){var l=lastActiveKey();return l?dayDiff(today0(),parseKey(l)):0;}
+function toast(msg){
+  var o=document.querySelector('.toast');if(o)o.remove();
+  var t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);
+  setTimeout(function(){if(t.parentNode)t.remove();},2800);
+}
+/* daily challenges */
+var CHALL={
+  t1:['🎯','خلّص مهمة دراسة واحدة',10,function(c){return c.doneToday>=1;}],
+  t2:['✌️','خلّص مهمتين النهارده',15,function(c){return c.doneToday>=2;}],
+  f1:['⏱️','جلسة تركيز كاملة (25 دقيقة)',15,function(c){return c.sess>=1;}],
+  b1:['☕','خد استراحة الـ5 دقايق كاملة (الراحة جزء من الخطة)',10,function(c){return c.brk>=1;}],
+  r1:['🔁','راجع درس قديم أو خلّص مهمة متأخرة',15,function(c){return c.rev>=1;}],
+  c1:['🔒','قفّل يومك',20,function(c){return c.closed;}]
+};
+function chCtx(){
+  var tk=dkey(today0()),R=state.meta.rpg,n=0,rev=0,id,T;
+  for(id in state.done){if(state.done[id]===tk){n++;T=TASK[id];if(T&&(T.t.typ==='مراجعة'||T.o.date<today0()))rev++;}}
+  return {doneToday:n,rev:rev,sess:R.sessDay[tk]||0,brk:R.brkDay[tk]||0,closed:!!state.meta.closed[tk]};
+}
+function ensureDaily(tk){
+  var R=state.meta.rpg;
+  if(!R.daily[tk]){
+    var seed=Math.abs(dayDiff(today0(),START)),b=['f1','b1'],c=['r1','c1','t2'];
+    R.daily[tk]={ids:['t1',b[seed%2],c[seed%3]],done:{}};
+    var ks=Object.keys(R.daily).sort();while(ks.length>40){delete R.daily[ks.shift()];}
+    saveNow();
+  }
+  return R.daily[tk];
+}
+/* comeback */
+function cbToday(){return state.meta.rpg.comeback[dkey(today0())]||null;}
+function cbPrepare(){
+  var R=state.meta.rpg,tk=dkey(today0()),diff=dayDiff(today0(),START);
+  if(R.comeback[tk]||diff<0||diff>=NDAYS)return;
+  var g=gapDays();if(g<2)return;
+  var o=DAYS[diff],best=null,bh=1e9;
+  o.d.tasks.forEach(function(t){if(state.done[t.id])return;var h=parseFloat(String(t.h).replace(/[^\d.]/g,''))||1;if(h<bh){bh=h;best=t;}});
+  if(!best)return;
+  R.comeback[tk]={task:best.id,gap:g,xp:0,done:0,repaired:0};saveNow();
+}
+function repairEligible(cb){
+  var R=state.meta.rpg;
+  if(!cb||!cb.done||cb.repaired)return false;
+  var miss=cb.gap-1;if(miss<1||miss>3)return false;
+  if(R.lastRepair&&dayDiff(today0(),parseKey(R.lastRepair))<14)return false;
+  return true;
+}
+/* migration + init */
+function rpgInit(){
+  var R=state.meta.rpg,tk=dkey(today0()),i;
+  if(!R.init){
+    for(i=0;i<P.weeks.length;i++)if(weekStats(i).pct===100&&!R.bossWon[i+1])R.bossWon[i+1]=tk;
+    R.lvSeen=levelInfo().n;R.unlockSeen=calWeek();R.init=1;
+    checkBadges();saveNow();
+  }
+  ensureDaily(tk);cbPrepare();
+  var cb=cbToday();
+  if(cb&&!cb.done&&!R.cbSeen[tk]){
+    R.cbSeen[tk]=1;saveNow();
+    modal('<div class="mi">🌅</div><div class="mt">أهلاً بيك تاني يا مولاي</div><div class="ms">غبت '+cb.gap+' يوم وده عادي جدًا. نقاطك ومستواك وأوسمتك كلها زي ما هي، مفيش حاجة اتمسحت. ابدأ بمهمة صغيرة واحدة بس وهتتحسب لك بنقط زيادة.</div>','يلا نبدأ');
+  }
+}
+/* central reward check: idempotent */
+function rpgCheck(){
+  var R=state.meta.rpg,tk=dkey(today0()),i,ev=[],before=R.lvSeen;
+  var dc=ensureDaily(tk),c=chCtx(),all=true;
+  dc.ids.forEach(function(id){
+    var ch=CHALL[id];
+    if(!dc.done[id]){if(ch[3](c)){dc.done[id]=ch[2];ev.push(['toast','✅ تحدي خلص: '+ch[1]+' (+'+ch[2]+')']);}else all=false;}
+  });
+  if(all&&!dc.done.all){
+    dc.done.all=20;
+    ev.push(['modal','<div class="mi">🎯</div><div class="mt">خلّصت تحديات النهارده</div><div class="mx">+20 نقطة</div><div class="ms">تلاتة وخلصوا. كفاية كده، استريح بقى.</div>','تمام']);
+  }
+  var cb=cbToday();
+  if(cb&&!cb.done&&c.doneToday>=1){
+    cb.done=1;cb.xp=25;
+    ev.push(['modal','<div class="mi">💪</div><div class="mt">رجعت يا بطل</div><div class="mx">+25 نقطة</div><div class="ms">أصعب خطوة هي الرجوع، وإنت عملتها.'+(repairEligible(cb)?' تقدر ترمّم سلسلتك من كارت النهارده.':'')+'</div>','جامد']);
+  }
+  for(i=0;i<P.weeks.length;i++){
+    if(weekStats(i).pct===100&&!R.bossWon[i+1]){
+      R.bossWon[i+1]=tk;var b=bossInfo(i);
+      ev.push(['boss','<div class="mi big">'+b.emoji+'</div><div class="mt">هزمت '+esc(b.name)+'!</div><div class="mx">+'+(b.reward+50)+' نقطة</div><div class="ms">خلصت كل أهداف الأسبوع '+b.n+'. الزعيم اتهزم، وخدت وسام الزعيم.</div>','يلا']);
+    }
+  }
+  var nb=checkBadges();
+  var lv=levelInfo();
+  ev.forEach(function(e){
+    if(e[0]==='toast')toast(e[1]);
+    else{if(e[0]==='boss'){beep([392,523,659,784,1047],0.13);buzz([60,40,60,40,120]);confetti(170);}else{beep([523,659,784],0.11);buzz([40,60,40]);confetti(90);}modal(e[1],e[2]);}
+  });
+  nb.forEach(function(b){toast('🏅 وسام جديد: '+b[2]);});
+  if(lv.n>(R.lvSeen||0)){
+    R.lvSeen=lv.n;
+    setTimeout(function(){beep([523,659,784,1047,1319],0.12);buzz([80,60,80,60,160]);confetti(150);
+      modal('<div class="lvup"><span class="lr"></span><span class="lr r2"></span><b>'+lv.n+'</b></div><div class="mt">مستوى جديد!</div><div class="mx">'+lv.icon+' '+esc(lv.name)+'</div><div class="ms">'+(lv.next?'فاضل '+(lv.next-lv.xp)+' نقطة للمستوى '+(lv.n+1):'وصلت لأعلى مستوى!')+'</div>','كمّل');},700);
+  }
+  saveNow();
+  pulseXP();
+}
+function pulseXP(){
+  var els=document.querySelectorAll('.chip.lvl,.xpbar');
+  for(var i=0;i<els.length;i++){els[i].classList.remove('pulse');void els[i].offsetWidth;els[i].classList.add('pulse');}
+}
+/* sheets */
+function openSheet(html){
+  closeSheet();
+  var o=document.createElement('div');o.className='ovl';o.id='sheet';
+  o.innerHTML='<div class="mdl sheet">'+html+'</div>';document.body.appendChild(o);
+  o.addEventListener('click',function(e){if(e.target===o)closeSheet();});
+}
+function closeSheet(){var o=document.getElementById('sheet');if(o)o.remove();}
+/* views */
+function bossCard(wi){
+  var b=bossInfo(wi),msg=b.won?'اتهزم 🏆 خدت '+(b.reward+50)+' نقطة':b.left===b.hp?'كل مهمة بتخلصها بتضربه. ابدأ بأي واحدة.':'فاضل '+b.left+' ضربة وتهزمه.';
+  return '<section class="card bosscard'+(b.won?' won':'')+'" data-wk="'+b.n+'"><div class="bhd"><span class="be">'+(b.won?'🏆':b.emoji)+'</span><div class="bt"><div class="bn">الزعيم: '+esc(b.name)+'</div><div class="bs">الأسبوع '+b.n+' · قوة '+stars(b.power)+' · جايزة '+(b.reward+50)+'</div></div><span class="bhp" data-hpt="1">'+b.left+'/'+b.hp+'</span></div>'+
+    '<div class="hp"><i style="width:'+Math.round(b.left*100/Math.max(1,b.hp))+'%"></i></div><div class="bm">'+msg+'</div></section>';
+}
+function dailyCard(){
+  var tk=dkey(today0()),dc=ensureDaily(tk),R=state.meta.rpg,h='<div class="sec">تحديات النهارده</div><section class="card dcard">';
+  dc.ids.forEach(function(id){var ch=CHALL[id],d=!!dc.done[id];
+    h+='<div class="drow'+(d?' on':'')+'"><span class="dk">'+(d?'✓':ch[0])+'</span><span class="dtx">'+esc(ch[1])+'</span><span class="dxp">+'+ch[2]+'</span></div>';});
+  var n=dc.ids.filter(function(id){return dc.done[id];}).length;
+  h+='<div class="dft">'+n+' من 3'+(dc.done.all?' · خدت بونص التلاتة (+20)':' · كملهم وخد +20 بونص')+'</div>';
+  if((R.focusDay[tk]||0)>=180)h+='<div class="dwarn">ذاكرت كتير النهارده. استريح، التحديات مش هتزيد.</div>';
+  return h+'</section>';
+}
+function comebackCard(){
+  var cb=cbToday(),h='';
+  if(!cb)return '';
+  var T=TASK[cb.task];
+  if(!cb.done){
+    h+='<section class="card cbcard"><div class="cbt">🌅 أهلاً بيك تاني يا مولاي</div><div class="cbs">غبت '+cb.gap+' يوم وده عادي. مفيش حاجة ضاعت: نقاطك ومستواك وأوسمتك زي ما هي.</div>'+
+      (T?'<div class="cbs">ابدأ بالمهمة الصغيرة دي بس (+25 نقطة زيادة):</div>'+taskRow(T.t):'')+'</section>';
+  }else if(repairEligible(cb)){
+    h+='<section class="card cbcard"><div class="cbt">🛠️ رمّم سلسلتك</div><div class="cbs">نرجّع الـ'+(cb.gap-1)+' يوم اللي فاتوا كأنك ذاكرت فيهم، عشان سلسلتك تكمل. متاحة مرة كل 14 يوم.</div><button class="cta" data-act="repair">رمّم السلسلة</button></section>';
+  }
+  return h;
+}
+function viewShop(){
+  var R=state.meta.rpg,bal=balance(),h='<div class="wrap"><div class="top"><div><div class="ttl">متجر المكافآت</div><div class="sub2">اكسب نقاط من مذاكرتك واصرفها على اللي بتحبه</div></div></div>';
+  h+='<section class="card balcard"><div class="bl">رصيدك</div><div class="bv">🪙 '+bal+'</div><div class="bs">اتصرف '+(R.spent||0)+' · اتكسب '+xpTotal()+'</div></section>';
+  h+='<div class="sec">المكافآت</div><section class="card shoplist">';
+  R.rewards.forEach(function(r){
+    var can=bal>=r.price;
+    h+='<div class="rw"><span class="ri">'+esc(r.icon||'🎁')+'</span><div class="rn"><b>'+esc(r.name)+'</b><span>'+r.price+' نقطة'+(can?'':' · فاضل '+(r.price-bal))+'</span></div>'+
+      '<button class="buy'+(can?'':' off')+'" data-act="buy" data-id="'+r.id+'">اشتري</button><button class="ib" data-act="redit" data-id="'+r.id+'" aria-label="تعديل">✏️</button><button class="ib" data-act="rdel" data-id="'+r.id+'" aria-label="حذف">🗑️</button></div>';
+  });
+  if(!R.rewards.length)h+='<div class="rempty">مفيش مكافآت. أضف أول واحدة.</div>';
+  h+='<button class="cta ghost" data-act="radd">+ أضف مكافأة بنفسك</button></section>';
+  h+='<div class="sec">سجل المشتريات</div><section class="card">';
+  if(!R.purchases.length)h+='<div class="rempty">لسه ما اشتريتش حاجة.</div>';
+  R.purchases.slice().reverse().slice(0,15).forEach(function(p){h+='<div class="ph2"><span>'+esc(p.i||'🎁')+' '+esc(p.n)+'</span><span class="pd2">-'+p.p+' · '+esc(p.d)+'</span></div>';});
+  return h+'</section></div>';
+}
+function rewardForm(r){
+  return '<div class="mt">'+(r?'تعديل مكافأة':'مكافأة جديدة')+'</div><div class="fld"><label>الاسم<input id="rn" type="text" maxlength="30" value="'+esc(r?r.name:'')+'" placeholder="مثلًا: فيلم"></label>'+
+    '<label>السعر بالنقاط<input id="rp" type="number" inputmode="numeric" min="1" max="99999" value="'+(r?r.price:'')+'" placeholder="100"></label>'+
+    '<label>أيقونة<input id="ri" type="text" maxlength="4" value="'+esc(r?r.icon:'🎁')+'"></label></div>'+
+    '<button class="mbtn" data-act="'+(r?'redok':'raddok')+'" data-id="'+(r?r.id:'')+'">حفظ</button><button class="mbtn ghost" data-act="sclose">إلغاء</button>';
+}
+function findReward(id){var L=state.meta.rpg.rewards;for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i];return null;}
+function rpgClick(e){
+  var a=e.target.closest('[data-act]');if(!a)return false;
+  var act=a.getAttribute('data-act'),id=a.getAttribute('data-id'),R=state.meta.rpg,r,bal;
+  if(act==='sclose'){closeSheet();return true;}
+  if(act==='brkstart'){
+    var m2=state.meta,bl2=m2.brkLen||BREAK;m2.phase='break';m2.timerStart=Date.now();m2.timerEnd=Date.now()+bl2*60000;saveNow();
+    pomoAlarm(m2.timerEnd,'الراحة خلصت ⏱️ يلا نكمّل');runTimer();return true;
+  }
+  if(act==='pomotog'){
+    var pk=a.getAttribute('data-k'),pc2=pomoCfg();pc2[pk]=pc2[pk]?0:1;saveNow();route(true);return true;
+  }
+  if(act==='buy'){
+    r=findReward(id);if(!r)return true;bal=balance();
+    if(bal<r.price){toast('رصيدك مش كفاية. فاضل '+(r.price-bal)+' نقطة.');return true;}
+    openSheet('<div class="mi">'+esc(r.icon||'🎁')+'</div><div class="mt">تشتري «'+esc(r.name)+'»؟</div><div class="ms">السعر '+r.price+' نقطة. رصيدك دلوقتي '+bal+' وهيبقى '+(bal-r.price)+'. مستواك مش هيتأثر.</div>'+
+      '<button class="mbtn" data-act="buyok" data-id="'+r.id+'">أكّد الشراء</button><button class="mbtn ghost" data-act="sclose">لأ</button>');
+    return true;
+  }
+  if(act==='buyok'){
+    r=findReward(id);closeSheet();if(!r)return true;bal=balance();
+    if(bal<r.price){toast('رصيدك مش كفاية.');return true;}
+    R.spent=(R.spent||0)+r.price;
+    R.purchases.push({n:r.name,i:r.icon,p:r.price,d:dkey(today0())});
+    var nb=checkBadges();saveNow();beep([784,988,1319],0.1);buzz([40,40,80]);confetti(70);
+    toast('اشتريت «'+r.name+'». استمتع بيها، إنت كسبتها.');
+    nb.forEach(function(b){modal('<div class="mi">'+b[1]+'</div><div class="mt">وسام جديد: '+esc(b[2])+'</div><div class="ms">'+esc(b[3])+'</div>','جامد');});
+    route(true);return true;
+  }
+  if(act==='radd'){openSheet(rewardForm(null));return true;}
+  if(act==='redit'){r=findReward(id);if(r)openSheet(rewardForm(r));return true;}
+  if(act==='raddok'||act==='redok'){
+    var nm=(document.getElementById('rn').value||'').trim(),pr=parseInt(document.getElementById('rp').value,10),ic=(document.getElementById('ri').value||'').trim()||'🎁';
+    if(!nm){toast('اكتب اسم المكافأة');return true;}
+    if(!(pr>=1&&pr<=99999)){toast('اكتب سعر صحيح بالنقاط');return true;}
+    if(act==='raddok'){R.rewards.push({id:'u'+Date.now().toString(36),name:nm,icon:ic,price:pr});}
+    else{r=findReward(id);if(r){r.name=nm;r.icon=ic;r.price=pr;}}
+    saveNow();closeSheet();route(true);return true;
+  }
+  if(act==='rdel'){
+    r=findReward(id);if(!r)return true;
+    openSheet('<div class="mt">تحذف «'+esc(r.name)+'»؟</div><div class="ms">بيتشال من المتجر بس. سجل مشترياتك وقيمة نقاطك ما بيتأثروش.</div><button class="mbtn danger" data-act="rdelok" data-id="'+r.id+'">احذف</button><button class="mbtn ghost" data-act="sclose">لأ</button>');
+    return true;
+  }
+  if(act==='rdelok'){R.rewards=R.rewards.filter(function(x){return x.id!==id;});saveNow();closeSheet();route(true);return true;}
+  if(act==='repair'){
+    var cb=cbToday();
+    if(repairEligible(cb)){
+      var tk0=today0();
+      for(var k=1;k<=cb.gap-1;k++)R.repair[dkey(addDays(tk0,-k))]=1;
+      R.lastRepair=dkey(tk0);cb.repaired=1;saveNow();
+      beep([523,784,1047],0.12);confetti(80);toast('🛠️ السلسلة اتصلحت. كمّل!');route(true);
+    }
+    return true;
+  }
+  if(act==='resetask'){
+    openSheet('<div class="mt">تمسح كل تقدمك؟</div><div class="ms">هتتمسح المهام والنقاط والمستويات والمشتريات. ده مفيهوش رجوع.</div><button class="mbtn danger" data-act="resetok">أيوه امسح كل حاجة</button><button class="mbtn ghost" data-act="sclose">لأ، سيبها</button>');
+    return true;
+  }
+  if(act==='resetok'){closeSheet();localStorage.removeItem(KEY);localStorage.removeItem(OLD);state=load();rpgInit();route();return true;}
+  return false;
+}
+function subjStats(){
+  var S={},id,T;
+  for(id in state.done){T=TASK[id];if(T){var k=T.t.sub;if(!S[k])S[k]={n:0,c:T.t.color};S[k].n++;}}
+  return S;
+}
+
 /* ---------- router ---------- */
 var app=document.getElementById('app'),nav=document.getElementById('nav');
-var TABS=[['#/','🎯','اليوم'],['#/weeks','📅','الأسابيع'],['#/me','🏆','إنجازاتي'],['#/map','🗺️','الخريطة']];
+var TABS=[['#/','🎯','اليوم'],['#/weeks','📅','الأسابيع'],['#/map','🗺️','الخريطة'],['#/shop','🛒','المتجر'],['#/me','🏆','أنا']];
 function tabs(active){
   nav.innerHTML='<div class="in">'+TABS.map(function(t){return '<a href="'+t[0]+'" class="tab'+(t[0]===active?' on':'')+'"><span class="ti">'+t[1]+'</span><span class="tn">'+t[2]+'</span></a>';}).join('')+'</div>';
 }
@@ -719,6 +1085,7 @@ function route(keep){
   var hash=location.hash||'#/',y=window.scrollY,m=hash.match(/^#\/w\/(\d+)/),a='#/';
   if(m){var n=Math.min(P.weeks.length,Math.max(1,parseInt(m[1],10)));app.innerHTML=viewWeek(n);a='#/weeks';}
   else if(hash.indexOf('#/weeks')===0){app.innerHTML=viewWeeks();a='#/weeks';}
+  else if(hash.indexOf('#/shop')===0){app.innerHTML=viewShop();a='#/shop';}
   else if(hash.indexOf('#/me')===0){app.innerHTML=viewMe();a='#/me';}
   else if(hash.indexOf('#/map')===0||hash.indexOf('#/roadmap')===0){app.innerHTML=viewMap();a='#/map';}
   else app.innerHTML=viewToday();
@@ -727,6 +1094,7 @@ function route(keep){
 
 /* ---------- events ---------- */
 document.addEventListener('click',function(e){
+  if(rpgClick(e))return;
   var t=e.target.closest('[data-task]');
   if(t){
     var id=t.getAttribute('data-task'),on;
@@ -747,10 +1115,10 @@ document.addEventListener('click',function(e){
   }
   if(e.target.closest('[data-close]')){
     var tk=dkey(today0());state.meta.closed[tk]=30;
-    var nb=checkBadges();saveNow();
+    saveNow();
     beep([523,659,784,1047,1319],0.11);buzz([40,60,40,60,80]);confetti(140);
     modal('<div class="mi">🔒</div><div class="mt">يومك اتقفل</div><div class="mx">+30 نقطة</div><div class="ms">النهارده بقى ملكك. نام مرتاح وارجع بكرة.</div>','تمام');
-    nb.forEach(function(b){modal('<div class="mi">'+b[1]+'</div><div class="mt">إنجاز جديد: '+esc(b[2])+'</div><div class="ms">'+esc(b[3])+'</div>','جامد');});
+    rpgCheck();
     route(true);return;
   }
   if(e.target.closest('[data-focus]')){startFocus();return;}
@@ -767,22 +1135,25 @@ document.addEventListener('click',function(e){
   }
   if(e.target.closest('[data-mute]')){state.meta.muted=!state.meta.muted;saveNow();route(true);return;}
   if(e.target.closest('[data-reset]')){
-    if(window.confirm('تمسح كل تقدمك ونقاطك وأوسمتك؟ ده مفيهوش رجوع.')){localStorage.removeItem(KEY);localStorage.removeItem(OLD);state=load();route();}
+    rpgClick({target:{closest:function(){return {getAttribute:function(k){return k==='data-act'?'resetask':null;}};}}});
     return;
   }
 });
 document.addEventListener('input',function(e){
   var ta=e.target;
   if(ta&&ta.getAttribute&&ta.getAttribute('data-notes')){state.notes[ta.getAttribute('data-notes')]=ta.value;save();}
+  if(ta&&ta.getAttribute&&ta.getAttribute('data-pomo')){var p3=pomoCfg();p3[ta.getAttribute('data-pomo')]=+ta.value;pomoCfg();save();}
 });
 document.addEventListener('keydown',function(e){
   if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('task')){e.preventDefault();e.target.click();}
 });
 window.addEventListener('hashchange',function(){route();});
-document.addEventListener('visibilitychange',function(){if(!document.hidden&&document.getElementById('app')&&(location.hash||'#/')==='#/')route(true);});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&document.getElementById('app')){settleTimer();if((location.hash||'#/')==='#/')route(true);}});
+pomoCfg();
+rpgInit();
 route();
-if(state.meta.timerEnd&&state.meta.timerEnd>Date.now())runTimer();
-else if(state.meta.timerEnd){state.meta.timerEnd=0;saveNow();}
+settleTimer();
+rpgCheck();
 })();
 
 </script>
