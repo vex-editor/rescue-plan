@@ -738,10 +738,10 @@ function mapFly(from,to){
 
 /* ---------- focus timer (pomodoro) ---------- */
 var tmr=null,FOCUS=25,BREAK=5,LONG=15,CYCLE=4;
-function pomoCfg(){var m=state.meta;if(!m.pomo||typeof m.pomo!=='object')m.pomo={f:25,b:5,l:15,c:4,ab:1,af:1};var p=m.pomo;
+function pomoCfg(){var m=state.meta;if(!m.pomo||typeof m.pomo!=='object')m.pomo={f:25,b:5,l:15,c:4,ab:1,af:1,ov:0};var p=m.pomo;
   p.f=Math.min(120,Math.max(5,Math.round(+p.f)||25));p.b=Math.min(60,Math.max(1,Math.round(+p.b)||5));
   p.l=Math.min(90,Math.max(5,Math.round(+p.l)||15));p.c=Math.min(8,Math.max(2,Math.round(+p.c)||4));
-  p.ab=p.ab?1:0;p.af=p.af?1:0;
+  p.ab=p.ab?1:0;p.af=p.af?1:0;p.ov=p.ov?1:0;
   FOCUS=p.f;BREAK=p.b;LONG=p.l;CYCLE=p.c;return p;}
 function pomoForm(){
   var pc=pomoCfg();
@@ -752,11 +752,12 @@ function pomoForm(){
   '<label>جلسات قبل الراحة الطويلة<input type="number" inputmode="numeric" min="2" max="8" data-pomo="c" value="'+pc.c+'"></label></div>'+
   '<button class="mbtn ghost" data-act="pomotog" data-k="ab">الراحة تبدأ لوحدها: '+(pc.ab?'شغّال':'مقفول')+'</button>'+
   '<button class="mbtn ghost" data-act="pomotog" data-k="af">جلسة جديدة تبدأ لوحدها: '+(pc.af?'شغّال':'مقفول')+'</button>'+
+  (window.RescueApp&&RescueApp.overlayTimer?'<button class="mbtn ghost" data-act="pomotog" data-k="ov">النافذة العائمة فوق التطبيقات: '+(pc.ov?'شغّال':'مقفول')+'</button>':'')+
   '<button class="mbtn" data-act="sclose">تمام</button>';
 }
 function pomoAlarm(end,txt){if(window.RescueApp&&RescueApp.scheduleTimer){try{RescueApp.scheduleTimer(end,txt);}catch(e){}}}
 function pomoAlarmOff(){if(window.RescueApp&&RescueApp.cancelTimer){try{RescueApp.cancelTimer();}catch(e){}}}
-function pomoLive(end,label){if(window.RescueApp&&RescueApp.ongoingTimer){try{RescueApp.ongoingTimer(end,label);}catch(e){}}}
+function pomoLive(end,label){if(window.RescueApp&&RescueApp.ongoingTimer){try{RescueApp.ongoingTimer(end,label);}catch(e){}}if(pomoCfg().ov&&window.RescueApp&&RescueApp.overlayTimer){try{RescueApp.overlayTimer(end,label);}catch(e){}}}
 function startFocus(){
   pomoCfg();var m=state.meta;m.phase='focus';m.brkLen=0;m.timerStart=Date.now();m.timerEnd=Date.now()+FOCUS*60000;saveNow();
   pomoAlarm(m.timerEnd,'خلصت جلسة التركيز 🎉 ابدأ راحتك');
@@ -1175,4 +1176,4 @@ rpgCheck();
 
 </script>
 </body>
- </html>
+   </html>
