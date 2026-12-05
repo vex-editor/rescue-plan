@@ -878,8 +878,17 @@ function pomoForm(){
   '<button class="mbtn ghost" data-act="pomotog" data-k="ab">الراحة تبدأ لوحدها: '+(pc.ab?'شغّال':'مقفول')+'</button>'+
   '<button class="mbtn ghost" data-act="pomotog" data-k="af">جلسة جديدة تبدأ لوحدها: '+(pc.af?'شغّال':'مقفول')+'</button>'+
   (window.RescueApp&&RescueApp.overlayTimer?'<button class="mbtn ghost" data-act="pomotog" data-k="ov">النافذة العائمة فوق التطبيقات: '+(pc.ov?'شغّال':'مقفول')+'</button>':'')+
+  (window.RescueApp&&RescueApp.overlayState?'<div class="cs" style="font-size:12.5px;margin:2px 2px 6px">'+esc(ovStateText())+'</div>':'')+
+  (window.RescueApp&&RescueApp.overlayTest?'<button class="mbtn ghost" data-act="ovtest">🧪 جرّب النافذة العائمة (5 دقايق)</button>':'')+
   (window.RescueApp&&RescueApp.testAlarm?'<button class="mbtn ghost" data-act="pomotest">🔔 جرّب المنبه (هيرن بعد 5 ثواني)</button>':'')+
   '<button class="mbtn" data-act="sclose">تمام</button>';
+}
+function ovStateText(){
+  try{
+    var s=JSON.parse(RescueApp.overlayState());
+    if(!s.perm)return 'الإذن مش متفعّل: دوس «جرّب» وهيوديك لإعدادات الإذن، فعّله وارجع.';
+    return 'الإذن متفعّل'+(s.shown?' والنافذة ظاهرة دلوقتي':'')+(s.err?' · آخر خطأ: '+s.err:'');
+  }catch(e){return 'مش قادر أقرا الحالة';}
 }
 function pomoAlarm(end,txt){if(window.RescueApp&&RescueApp.scheduleTimer){try{RescueApp.scheduleTimer(end,txt);}catch(e){}}}
 function pomoAlarmOff(){if(window.RescueApp&&RescueApp.cancelTimer){try{RescueApp.cancelTimer();}catch(e){}}}
@@ -1473,8 +1482,10 @@ function rpgClick(e){
     startFocus();return true;
   }
   if(act==='pomotest'){if(window.RescueApp&&RescueApp.testAlarm){try{RescueApp.testAlarm();toast('🔔 المنبه هيرن بعد 5 ثواني. اخرج من التطبيق واستنى.');}catch(e){}}return true;}
+  if(act==='ovtest'){if(window.RescueApp&&RescueApp.overlayTest){try{RescueApp.overlayTest();toast('لو الإذن مش متفعّل هتفتح إعدادات الإذن. فعّله وارجع للتطبيق واضغط «جرّب» تاني.');}catch(e){}}return true;}
   if(act==='pomotog'){
     var pk=a.getAttribute('data-k'),pc2=pomoCfg();pc2[pk]=pc2[pk]?0:1;saveNow();
+    if(pk==='ov'&&window.RescueApp&&RescueApp.setOverlayEnabled){try{RescueApp.setOverlayEnabled(pc2.ov);}catch(e){}}
     if(document.getElementById('sheet'))openSheet(pomoForm());else route(true);return true;
   }
   if(act==='buy'){
@@ -1902,10 +1913,11 @@ pomoCfg();
 rpgInit();
 route();
 setTimeout(function(){try{widgetSync();}catch(e){}},1500);
+setTimeout(function(){try{if(window.RescueApp&&RescueApp.setOverlayEnabled)RescueApp.setOverlayEnabled(pomoCfg().ov);}catch(e){}},1200);
 settleTimer();
 rpgCheck();
 })();
 
 </script>
 </body>
- </html>
+   </html>
