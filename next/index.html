@@ -308,6 +308,35 @@ html,body{overflow-x:hidden}
 /* pomodoro minimize chip */
 .pomox{position:absolute;top:10px;left:10px;width:32px;height:32px;border-radius:50%;border:0;background:#F1F5F9;color:#64748B;font-size:14px;font-weight:800;z-index:2}
 #pomochip{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:60;border:0;border-radius:999px;background:#1E293B;color:#fff;font-size:15px;font-weight:800;padding:10px 18px;box-shadow:0 6px 20px rgba(15,23,42,.35);direction:ltr}
+/* exam mode */
+.excd{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #EEF1F6}
+.excd:last-child{border-bottom:0}
+.exs{background:#0F172A;color:#fff;border-radius:8px;padding:2px 10px;font-size:13px;font-weight:700}
+.exn{font-weight:800;font-size:16px}
+.exd{color:#64748B;font-size:12px;margin-inline-start:auto}
+.exrow{padding:8px 0;border-bottom:1px solid #EEF1F6}
+.exrow:last-child{border-bottom:0}
+.exh{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.exh2{font-weight:700;font-size:13px}
+.exs2{color:#64748B;font-size:12px;margin-top:3px}
+.exsub{font-weight:800;margin:10px 0 4px}
+.exrev{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 0;border-bottom:1px solid #F1F4F9}
+.exrev.hard .ext{color:#DC2626}
+.exrev:last-child{border-bottom:0}
+.ext{font-size:13px;flex:1}
+.exb{display:flex;gap:4px}
+.mini{border:1px solid #E2E8F0;background:#fff;border-radius:8px;padding:3px 9px;font:inherit;font-size:12px;cursor:pointer}
+.mini.on{background:#2563EB;color:#fff;border-color:#2563EB}
+.bar{height:8px;background:#EEF1F6;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.bar.boss{height:10px}
+.exq{padding:10px 0;border-bottom:1px solid #EEF1F6}
+.exq:last-of-type{border-bottom:0}
+.exopt{display:block;padding:8px 10px;margin:4px 0;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;font-size:14px}
+.exwr{width:100%;font:inherit;border:1px solid #E2E8F0;border-radius:10px;padding:8px;margin-top:6px;background:#F8FAFC}
+.exchart{width:100%;margin-top:10px}
+.card.calm{background:#F0FDF4;border:1px solid #BBF7D0}
+.examhome{margin-top:10px}
 
 </style>
 </head>
@@ -600,6 +629,7 @@ function viewToday(){
   if(diff<0){mode='before';idx=0;}else if(diff>=NDAYS){mode='after';idx=NDAYS-1;}
   var o=DAYS[idx],ds=dayStats(o),st=streakInfo(),h='<div class="wrap">';
   h+='<div class="greet">'+greet()+'</div>'+headerBar()+avatarCard();
+  h+=examHomeCard();
   if(mode==='during')h+=comebackCard();
   if(mode==='before')h+='<div class="note" style="margin-top:12px">الخطة بتبدأ 5 ديسمبر 2026. دي معاينة لأول يوم.</div>';
   if(mode==='after')h+='<div class="note" style="margin-top:12px">الخطة خلصت. راجع وثبّت.</div>';
@@ -1497,9 +1527,232 @@ function subjStats(){
   return S;
 }
 
+/* ---------- exam mode ---------- */
+var EXKEY='rescue2027.exam.v1';
+function examLoad(){try{var x=JSON.parse(localStorage.getItem(EXKEY)||'{}');}catch(e){var x={};}
+  x.on=x.on?1:0;x.dates=x.dates||{};x.rev=x.rev||{};x.hard=x.hard||{};
+  x.mocks=x.mocks||[];x.results=x.results||[];x.check=x.check||[];x.bosses=x.bosses||{};x.draft=x.draft||null;return x;}
+var EX=examLoad();
+function examSave(){try{localStorage.setItem(EXKEY,JSON.stringify(EX));}catch(e){}}
+var EXSUBJ=[['عربي','#16A34A'],['تاريخ','#D97706'],['إنجليزي','#2563EB'],['برمجة','#7C3AED']];
+function subjLessons(sub){var L=[];for(var id in TASK){if(TASK[id].t.sub===sub)L.push({id:id,t:TASK[id].t});}
+  L.sort(function(a,b){return a.id<b.id?-1:1;});return L;}
+function examSubjStats(sub){
+  var L=subjLessons(sub),done=0,rv=0;
+  L.forEach(function(l){if(state.done[l.id])done++;if(EX.rev[l.id]&&EX.rev[l.id].r1)rv++;});
+  var rs=EX.results.filter(function(r){return r.sub===sub&&r.graded;}),avg=0;
+  if(rs.length)avg=Math.round(rs.reduce(function(s,r){return s+r.score*100/r.max;},0)/rs.length);
+  var donePct=L.length?Math.round(done*100/L.length):0;
+  var revPct=done?Math.round(rv*100/done):0;
+  var prep=Math.round(donePct*0.5+revPct*0.3+avg*0.2);
+  return {tot:L.length,done:done,donePct:donePct,rev:rv,revPct:revPct,mocks:rs.length,avg:avg,prep:prep};}
+function bossHP(sub){
+  var L=subjLessons(sub),hp=100,revd=0;
+  L.forEach(function(l){if(EX.rev[l.id]&&EX.rev[l.id].r1)revd++;});
+  hp-=revd*2;
+  EX.results.forEach(function(r){if(r.sub===sub&&r.graded&&r.score*100>=60*r.max)hp-=10;});
+  return Math.max(0,hp);}
+function examDaysLeft(sub){var d=EX.dates[sub];if(!d)return null;
+  return dayDiff(parseKey(d),today0());}
+function nearestExam(){var best=null;
+  EXSUBJ.forEach(function(s){var n=examDaysLeft(s[0]);if(n!==null&&n>=0&&(best===null||n<best.n))best={sub:s[0],color:s[1],n:n};});
+  return best;}
+function examHomeCard(){
+  if(!EX.on)return '';
+  var nx=nearestExam();if(!nx)return '';
+  var h='<section class="card examhome" style="border-right:4px solid '+nx.color+'">';
+  if(nx.n<=1)h+='<div class="ct">🧘 يوم الامتحان'+(nx.n===1?' قرب':'')+' — هدّي بالك</div>';
+  else h+='<div class="ct">⏳ وضع الامتحانات شغّال</div>';
+  h+='<div class="cs">'+esc(nx.sub)+' بعد <b>'+nx.n+' يوم</b>. <a href="#/exam">افتح لوحة الامتحانات</a></div></section>';
+  return h;}
+function examDatesSheet(){
+  var h='<div class="mt">مواعيد الامتحانات</div><div class="ms">حدّد ميعاد امتحان كل مادة. التواريخ دي بتاعتك — مش بنخترع مواعيد.</div><div class="fld">';
+  EXSUBJ.forEach(function(s){h+='<label>'+esc(s[0])+'<input type="date" data-exdate="'+esc(s[0])+'" value="'+(EX.dates[s[0]]||'')+'"></label>';});
+  h+='</div><button class="mbtn" data-act="sclose">تمام</button>';
+  return h;}
+function viewExam(){
+  var h='<header class="top"><h1>🎓 وضع الامتحانات</h1><p>من إنهاء المنهج لليلة الامتحان</p></header>';
+  h+='<section class="card"><button class="mbtn'+(EX.on?' danger':'')+'" data-act="extog">'+ (EX.on?'⏹ اقفل وضع الامتحانات':'▶️ شغّل وضع الامتحانات') +'</button>';
+  if(EX.on)h+='<div class="cs" style="margin-top:8px">خطة الـ 24 أسبوع زي ما هي محفوظة — وضع الامتحانات بيضيف عليها، مش بيمسح حاجة.</div></section>';
+  else h+='</section>';
+  if(!EX.on)return h+'<section class="card"><div class="cs">شغّل الوضع عشان تظهر العدّادات والمراجعة والامتحانات التجريبية والزعماء.</div></section>';
+  /* countdowns */
+  h+='<section class="card"><div class="ct">⏳ عدّاد الامتحانات <button class="mini" data-act="exdates">✏️ المواعيد</button></div>';
+  var any=false;
+  EXSUBJ.forEach(function(s){var n=examDaysLeft(s[0]);if(n===null)return;any=true;
+    h+='<div class="excd"><span class="exs" style="background:'+s[1]+'">'+esc(s[0])+'</span>'+
+    '<span class="exn">'+(n<0?'خلص':n===0?'النهارده!':n===1?'بكرة':n+' يوم')+'</span>'+
+    '<span class="exd">'+esc(EX.dates[s[0]])+(n>=30?'':n>=14?' · 🟡':n>=7?' · 🟠':' · 🔴')+'</span></div>';});
+  if(!any)h+='<div class="cs">لسه محددتش مواعيد. دوس «المواعيد» وسجّل ميعاد كل مادة.</div>';
+  h+='</section>';
+  /* dashboard */
+  h+='<section class="card"><div class="ct">📊 لوحة التحضير</div>';
+  EXSUBJ.forEach(function(s){var st=examSubjStats(s[0]);
+    h+='<div class="exrow"><div class="exh"><b style="color:'+s[1]+'">'+esc(s[0])+'</b><span>'+st.prep+'% جاهزية</span></div>'+
+    '<div class="bar"><i style="width:'+st.prep+'%;background:'+s[1]+'"></i></div>'+
+    '<div class="exs2">دروس خلصت '+st.done+'/'+st.tot+' · مراجعة أولى '+st.rev+'/'+st.done+' · تجريبية '+st.mocks+(st.mocks?' (متوسط '+st.avg+'%)':'')+'</div></div>';});
+  h+='</section>';
+  /* revision */
+  h+='<section class="card"><div class="ct">📖 وضع المراجعة</div><div class="cs">علّم الدروس اللي راجعتها: مراجعة أولى، تانية، ونهائية. اللي محتاج تركيز علّمه ⚠️.</div>';
+  EXSUBJ.forEach(function(s){var L=subjLessons(s[0]).filter(function(l){return state.done[l.id];});
+    if(!L.length)return;
+    h+='<div class="exsub" style="color:'+s[1]+'">'+esc(s[0])+'</div>';
+    L.forEach(function(l){var r=EX.rev[l.id]||{};
+      h+='<div class="exrev'+(EX.hard[l.id]?' hard':'')+'"><span class="ext">'+esc(l.t.text)+'</span><span class="exb">'+
+      '<button class="mini'+(r.r1?' on':'')+'" data-act="exrev" data-id="'+l.id+'" data-r="r1">١</button>'+
+      '<button class="mini'+(r.r2?' on':'')+'" data-act="exrev" data-id="'+l.id+'" data-r="r2">٢</button>'+
+      '<button class="mini'+(r.r3?' on':'')+'" data-act="exrev" data-id="'+l.id+'" data-r="r3">٣</button>'+
+      '<button class="mini'+(EX.hard[l.id]?' on':'')+'" data-act="exhard" data-id="'+l.id+'">⚠️</button>'+
+      '</span></div>';});});
+  h+='</section>';
+  /* mocks */
+  h+='<section class="card"><div class="ct">📝 امتحانات تجريبية <button class="mini" data-act="exmnew">➕ امتحان جديد</button></div>';
+  if(!EX.mocks.length)h+='<div class="cs">اعمل امتحان تجريبي بأسئلتك: اختيار من متعدد، صح/غلط، ومقالية. التصحيح تلقائي للاختيارات ويدوي للمقالي.</div>';
+  EX.mocks.forEach(function(m){
+    h+='<div class="exrow"><div class="exh"><b>'+esc(m.title)+'</b><span style="color:'+m.color+'">'+esc(m.sub)+'</span></div>'+
+    '<div class="exs2">'+m.qs.length+' سؤال · درجة '+m.max+'</div>'+
+    '<div class="exb"><button class="mini" data-act="exmtake" data-id="'+m.id+'">▶️ ابدأ</button>'+
+    '<button class="mini" data-act="exmedit" data-id="'+m.id+'">✏️</button>'+
+    '<button class="mini" data-act="exmdel" data-id="'+m.id+'">🗑</button></div></div>';});
+  if(EX.results.length){h+='<div class="ct" style="margin-top:10px">📈 النتائج</div>';
+    var rr=EX.results.slice().sort(function(a,b){return a.date<b.date?-1:1;});
+    rr.slice(-8).forEach(function(r){var p=Math.round(r.score*100/r.max);
+      h+='<div class="exrev"><span class="ext">'+esc(r.title)+'</span><span class="exh2" style="color:'+(p>=60?'#16A34A':'#DC2626')+'">'+(r.graded?r.score+'/'+r.max+' ('+p+'%)':'يستني التصحيح اليدوي')+'</span></div>';});
+    h+=examChart(rr);}
+  h+='</section>';
+  /* bosses */
+  h+='<section class="card"><div class="ct">👹 زعماء الامتحانات</div><div class="cs">دم الزعيم بينقص بشغلك الحقيقي بس: كل درس بمراجعة أولى −2، وكل امتحان تجريبي فوق 60% −10.</div>';
+  EXSUBJ.forEach(function(s){var hp=bossHP(s[0]),dead=EX.bosses[s[0]]&&EX.bosses[s[0]].dead;
+    h+='<div class="exrow"><div class="exh"><b>'+(dead?'🏆':'👹')+' زعيم '+esc(s[0])+'</b><span>'+(dead?'اتهزم!':'الدم '+hp+'/100')+'</span></div>'+
+    '<div class="bar boss"><i style="width:'+hp+'%;background:'+(dead?'#16A34A':'#DC2626')+'"></i></div></div>';});
+  h+='</section>';
+  /* exam day */
+  var nx=nearestExam();
+  if(nx&&nx.n<=2){
+    h+='<section class="card calm"><div class="ct">🧘 '+(nx.n===0?'يوم الامتحان':'ليلة الامتحان')+' — '+esc(nx.sub)+'</div>'+
+    '<div class="cs">واجهة هادية. راجع النقاط دي بس، ومفيش إشعارات تزعجك.</div>';
+    EX.check.forEach(function(c,i){h+='<div class="exrev"><span class="ext">'+(c.done?'✅ ':'⬜ ')+esc(c.t)+'</span><button class="mini" data-act="exchk" data-i="'+i+'">'+(c.done?'تراجع':'خلصت')+'</button></div>';});
+    h+='<div class="fld"><label>ضيف نقطة للقائمة<input type="text" data-exchk-new placeholder="مثال: بطاقة الجلوس، أقلام، مراجعة الخط الزمني"></label></div>'+
+    '<button class="mbtn ghost" data-act="exchkadd">➕ ضيف</button></section>';
+  }
+  else{
+    h+='<section class="card"><div class="ct">🧘 وضع يوم الامتحان</div><div class="cs">بيظهر لوحده قبل أقرب امتحان بيومين، بقائمة مراجعة هادية ومن غير مقاطعات.</div></section>';
+  }
+  return h;}
+function examChart(rr){
+  var pts=rr.filter(function(r){return r.graded;});if(pts.length<2)return '';
+  var w=320,hgt=90,pad=8,step=(w-pad*2)/Math.max(1,pts.length-1),d='';
+  pts.slice(-12).forEach(function(r,i){var x=pad+i*step,y=hgt-8-(r.score*100/r.max)*(hgt-16)/100;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' ';});
+  return '<svg class="exchart" viewBox="0 0 '+w+' '+hgt+'"><path d="'+d+'" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/></svg><div class="cs">تحسّن درجاتك عبر الامتحانات التجريبية</div>';}
+function mockSheet(m){
+  var h='<div class="mt">'+(m.id?'تعديل':'امتحان جديد')+'</div><div class="fld">'+
+  '<label>اسم الامتحان<input type="text" data-exf="title" value="'+esc(m.title||'')+'" placeholder="مثال: تجريبي عربي 1"></label>'+
+  '<label>المادة<select data-exf="sub">'+EXSUBJ.map(function(s){return '<option'+(m.sub===s[0]?' selected':'')+'>'+esc(s[0])+'</option>';}).join('')+'</select></label></div>';
+  h+='<div class="ct">الأسئلة ('+(m.qs?m.qs.length:0)+')</div>';
+  (m.qs||[]).forEach(function(q,i){h+='<div class="exrev"><span class="ext">'+(i+1)+'. '+esc(q.q)+' <small>('+(q.t==='mcq'?'اختيارات':q.t==='tf'?'صح/غلط':'مقالي')+' — '+q.m+' درجة)</small></span><button class="mini" data-act="exqdel" data-i="'+i+'">🗑</button></div>';});
+  h+='<div class="ct" style="margin-top:8px">ضيف سؤال</div><div class="fld">'+
+  '<label>السؤال<input type="text" data-exq="q"></label>'+
+  '<label>النوع<select data-exq="t"><option value="mcq">اختيار من متعدد</option><option value="tf">صح / غلط</option><option value="wr">مقالي</option></select></label>'+
+  '<label>الاختيارات (للاختيار من متعدد: كل اختيار في سطر، وابدأ الصح بـ *)<textarea data-exq="o" rows="3" placeholder="* الإجابة الصح&#10;اختيار تاني&#10;اختيار تالت"></textarea></label>'+
+  '<label>لصح/غلط: الإجابة الصح؟<select data-exq="a"><option value="1">صح</option><option value="0">غلط</option></select></label>'+
+  '<label>الدرجة<input type="number" inputmode="numeric" data-exq="m" value="5" min="1" max="50"></label></div>'+
+  '<button class="mbtn ghost" data-act="exqadd">➕ ضيف السؤال</button>'+
+  '<button class="mbtn" data-act="exmsave" data-id="'+(m.id||'')+'">💾 احفظ الامتحان</button>';
+  return h;}
+function viewTake(m){
+  var h='<header class="top"><h1>📝 '+esc(m.title)+'</h1><p>'+esc(m.sub)+' · '+m.qs.length+' سؤال · درجة '+m.max+'</p></header><section class="card">';
+  m.qs.forEach(function(q,i){
+    h+='<div class="exq"><div class="ext"><b>'+(i+1)+'.</b> '+esc(q.q)+' <small>('+q.m+' درجة)</small></div>';
+    if(q.t==='mcq')q.o.forEach(function(o,oi){h+='<label class="exopt"><input type="radio" name="q'+i+'" value="'+oi+'"> '+esc(o)+'</label>';});
+    else if(q.t==='tf')h+='<label class="exopt"><input type="radio" name="q'+i+'" value="1"> صح</label><label class="exopt"><input type="radio" name="q'+i+'" value="0"> غلط</label>';
+    else h+='<textarea class="exwr" data-wr="'+i+'" rows="3" placeholder="اكتب إجابتك هنا..."></textarea>';
+    h+='</div>';});
+  h+='<button class="mbtn" data-act="exmsub" data-id="'+m.id+'">✅ سلّم الامتحان</button></section>';
+  return h;}
+function gradeSheet(m,res){
+  var h='<div class="mt">تصحيح المقالي</div><div class="ms">الاختيارات وصح/غلط اتصححوا تلقائي: '+res.auto+'/'+res.autoMax+'. قيّم إجاباتك المقالية بنفسك بصراحة.</div>';
+  res.wr.forEach(function(w,j){var q=m.qs[w.i];
+    h+='<div class="exq"><div class="ext"><b>'+(w.i+1)+'.</b> '+esc(q.q)+'</div><div class="cs">إجابتك: '+esc(w.a||'(فاضي)')+'</div>'+
+    '<div class="fld"><label>درجتك من '+q.m+'<input type="number" inputmode="numeric" min="0" max="'+q.m+'" data-exgrade="'+j+'" value="0"></label></div></div>';});
+  h+='<button class="mbtn" data-act="exgdone" data-id="'+res.id+'">احفظ التصحيح</button>';
+  return h;}
+function examClick(e){
+  var b=e.target.closest('[data-act]');if(!b)return false;
+  var act=b.getAttribute('data-act'),id=b.getAttribute('data-id');
+  if(act==='extog'){EX.on=EX.on?0:1;examSave();route(true);return true;}
+  if(act==='exdates'){openSheet(examDatesSheet());return true;}
+  if(act==='exrev'){var r=EX.rev[id]||(EX.rev[id]={});var k=b.getAttribute('data-r');
+    if(r[k])delete r[k];else r[k]=Date.now();examSave();route(true);return true;}
+  if(act==='exhard'){if(EX.hard[id])delete EX.hard[id];else EX.hard[id]=1;examSave();route(true);return true;}
+  if(act==='exmnew'){EX.draft={title:'',sub:'عربي',qs:[]};examSave();openSheet(mockSheet(EX.draft));return true;}
+  if(act==='exmedit'){var m0=findMock(id);if(m0){EX.draft=JSON.parse(JSON.stringify(m0));examSave();openSheet(mockSheet(EX.draft));}return true;}
+  if(act==='exqdel'){if(EX.draft)EX.draft.qs.splice(+b.getAttribute('data-i'),1);examSave();openSheet(mockSheet(EX.draft));return true;}
+  if(act==='exqadd'){
+    if(!EX.draft)EX.draft={title:'',sub:'عربي',qs:[]};
+    var g=function(k){var el=document.querySelector('[data-exq="'+k+'"]');return el?el.value:'';};
+    var q={q:g('q').trim(),t:g('t'),m:Math.max(1,Math.min(50,Math.round(+g('m'))||5))};
+    if(!q.q){modal('<div class="mt">اكتب السؤال الأول</div>','تمام');return true;}
+    if(q.t==='mcq'){
+      var lines=g('o').split('\n').map(function(s){return s.trim();}).filter(function(s){return s;});
+      q.a=-1;q.o=lines.map(function(s,i){if(s.charAt(0)==='*'){q.a=q.o.length;return s.slice(1).trim();}return s;});
+      if(q.o.length<2||q.a<0){modal('<div class="mt">للاختيارات: اكتب اختيارين على الأقل وابدأ الصح بـ *</div>','تمام');return true;}
+    } else if(q.t==='tf'){q.a=+g('a');}
+    EX.draft.qs.push(q);
+    var tEl=document.querySelector('[data-exf="title"]'),sEl=document.querySelector('[data-exf="sub"]');
+    if(tEl)EX.draft.title=tEl.value;if(sEl)EX.draft.sub=sEl.value;
+    examSave();openSheet(mockSheet(EX.draft));return true;}
+  if(act==='exmsave'){
+    if(!EX.draft)return true;
+    var t2=document.querySelector('[data-exf="title"]'),s2=document.querySelector('[data-exf="sub"]');
+    if(t2)EX.draft.title=t2.value.trim();if(s2)EX.draft.sub=s2.value;
+    if(!EX.draft.title||!EX.draft.qs.length){modal('<div class="mt">الامتحان محتاج اسم وسؤال واحد على الأقل</div>','تمام');return true;}
+    EX.draft.max=EX.draft.qs.reduce(function(s,q){return s+q.m;},0);
+    EX.draft.color=(EXSUBJ.filter(function(s){return s[0]===EX.draft.sub;})[0]||['','#0F172A'])[1];
+    if(!EX.draft.id)EX.draft.id='m'+Date.now();
+    var ix=-1;EX.mocks.forEach(function(m,i2){if(m.id===EX.draft.id)ix=i2;});
+    if(ix>=0)EX.mocks[ix]=EX.draft;else EX.mocks.push(EX.draft);
+    EX.draft=null;examSave();closeSheet();route(true);
+    modal('<div class="mi">📝</div><div class="mt">الامتحان اتحفظ</div><div class="ms">تلاقيه في قسم الامتحانات التجريبية.</div>','تمام');return true;}
+  if(act==='exmdel'){openSheet('<div class="mt">تمسح الامتحان ده؟</div><div class="ms">نتائجه المحفوظة هتفضل في السجل.</div><button class="mbtn danger" data-act="exmdelok" data-id="'+id+'">امسح</button><button class="mbtn ghost" data-act="sclose">لأ</button>');return true;}
+  if(act==='exmdelok'){EX.mocks=EX.mocks.filter(function(m){return m.id!==id;});examSave();closeSheet();route(true);return true;}
+  if(act==='exmtake'){var m3=findMock(id);if(m3){location.hash='#/examt/'+id;}return true;}
+  if(act==='exmsub'){
+    var m4=findMock(id);if(!m4)return true;
+    var res={id:'r'+Date.now(),mockId:m4.id,sub:m4.sub,title:m4.title,date:dkey(today0()),auto:0,autoMax:0,wr:[],graded:false,score:0,max:m4.max};
+    m4.qs.forEach(function(q,i){
+      if(q.t==='wr'){var ta=document.querySelector('[data-wr="'+i+'"]');res.wr.push({i:i,a:ta?ta.value.trim():''});}
+      else{res.autoMax+=q.m;var sel=document.querySelector('input[name="q'+i+'"]:checked');
+        if(sel&&+sel.value===q.a)res.auto+=q.m;}});
+    if(res.wr.length){EX.pending=res;examSave();openSheet(gradeSheet(m4,res));}
+    else{res.graded=true;res.score=res.auto;EX.results.push(res);examSave();examAfterResult(res);}
+    return true;}
+  if(act==='exgdone'){
+    var res2=EX.pending;if(!res2)return true;
+    var extra=0;res2.wr.forEach(function(w,j){var el=document.querySelector('[data-exgrade="'+j+'"]');var v=el?+el.value||0:0;extra+=v;});
+    res2.graded=true;res2.score=res2.auto+extra;EX.results.push(res2);EX.pending=null;
+    examSave();closeSheet();examAfterResult(res2);return true;}
+  if(act==='exchk'){var ci=+b.getAttribute('data-i');if(EX.check[ci])EX.check[ci].done=EX.check[ci].done?0:1;examSave();route(true);return true;}
+  if(act==='exchkadd'){var inEl=document.querySelector('[data-exchk-new]');var tv=inEl?inEl.value.trim():'';
+    if(tv){EX.check.push({t:tv,done:0});examSave();route(true);}return true;}
+  return false;}
+function findMock(id){var f=null;EX.mocks.forEach(function(m){if(m.id===id)f=m;});return f;}
+function examAfterResult(res){
+  var p=Math.round(res.score*100/res.max);
+  beep(p>=60?[523,659,784,1047]:[330,294],0.12);if(p>=60){confetti(80);}
+  modal('<div class="mi">'+(p>=60?'🏆':'💪')+'</div><div class="mt">'+res.score+'/'+res.max+' ('+p+'%)</div><div class="ms">'+(p>=60?'درجة كويسة — دم الزعيم نقص!':'أقل من 60% — المادة دي محتاجة تركيز زيادة.')+'</div>','تمام');
+  examBossCheck();
+  route(true);}
+function examBossCheck(){
+  EXSUBJ.forEach(function(s){var hp=bossHP(s[0]);
+    if(hp<=0&&!(EX.bosses[s[0]]&&EX.bosses[s[0]].dead)){
+      EX.bosses[s[0]]={dead:1,at:Date.now()};examSave();
+      confetti(140);buzz([60,60,60,60,120]);
+      modal('<div class="mi">🏆</div><div class="mt">هزمت زعيم '+esc(s[0])+'!</div><div class="ms">ده بمجهودك الحقيقي: مراجعات وامتحانات فعلية. مبروك يا بطل.</div>','جامد');}});}
+window.__exam={get EX(){return EX;},set EX(v){EX=v;},save:examSave,bossHP:bossHP,TASK:function(){return TASK;},state:function(){return state;},saveNow:function(){saveNow();},route:function(x){route(x);},bossCheck:examBossCheck};
+
 /* ---------- router ---------- */
 var app=document.getElementById('app'),nav=document.getElementById('nav');
-var TABS=[['#/','🎯','اليوم'],['#/weeks','📅','الأسابيع'],['#/map','🗺️','الخريطة'],['#/shop','🛒','المتجر'],['#/me','🏆','أنا']];
+var TABS=[['#/','🎯','اليوم'],['#/weeks','📅','الأسابيع'],['#/map','🗺️','الخريطة'],['#/exam','🎓','الامتحان'],['#/shop','🛒','المتجر'],['#/me','🏆','أنا']];
 function tabs(active){
   nav.innerHTML='<div class="in">'+TABS.map(function(t){return '<a href="'+t[0]+'" class="tab'+(t[0]===active?' on':'')+'"><span class="ti">'+t[1]+'</span><span class="tn">'+t[2]+'</span></a>';}).join('')+'</div>';
 }
@@ -1507,6 +1760,8 @@ function route(keep){
   var hash=location.hash||'#/',y=window.scrollY,m=hash.match(/^#\/w\/(\d+)/),a='#/';
   if(m){var n=Math.min(P.weeks.length,Math.max(1,parseInt(m[1],10)));app.innerHTML=viewWeek(n);a='#/weeks';}
   else if(hash.indexOf('#/weeks')===0){app.innerHTML=viewWeeks();a='#/weeks';}
+  else if(hash.indexOf('#/examt/')===0){var __m=findMock(hash.split('/')[2]);app.innerHTML=__m?viewTake(__m):viewExam();a='#/exam';}
+  else if(hash.indexOf('#/exam')===0){app.innerHTML=viewExam();a='#/exam';}
   else if(hash.indexOf('#/shop')===0){app.innerHTML=viewShop();a='#/shop';}
   else if(hash.indexOf('#/ai')===0){app.innerHTML=viewAi();a='#/';}
   else if(hash.indexOf('#/me')===0){app.innerHTML=viewMe();a='#/me';}
@@ -1518,6 +1773,7 @@ function route(keep){
 /* ---------- events ---------- */
 document.addEventListener('click',function(e){
   if(rpgClick(e))return;
+  if(examClick(e))return;
   var t=e.target.closest('[data-task]');
   if(t){
     var id=t.getAttribute('data-task'),on;
@@ -1585,4 +1841,4 @@ rpgCheck();
 
 </script>
 </body>
-                                                                                                  </html>
+ </html>
