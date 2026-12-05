@@ -255,6 +255,7 @@ html,body{overflow-x:hidden}
 .tab .tn{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.pgrid label{font-size:12px;color:#64748B;display:flex;flex-direction:column;gap:4px}.pgrid input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid #E2E8F0;border-radius:10px;background:#fff;width:100%;box-sizing:border-box}
+.pgear{margin-inline-start:auto;background:#F1F5F9;border:0;border-radius:9px;font-size:15px;padding:4px 8px;cursor:pointer}
 
 </style>
 </head>
@@ -540,7 +541,7 @@ function viewToday(){
   o.d.tasks.forEach(function(x){if(!next&&!state.done[x.id])next=x;});
   if(next){
     h+='<button class="focusbtn" data-focus="1">⏱️ ابدأ جلسة مذاكرة: '+esc(next.sub)+'</button>'+
-      '<div class="pomoex"><div class="pe1"><b>إزاي الجلسة؟ (بومودورو)</b></div><div class="pe2"><span><i>1</i>تركيز '+FOCUS+' دقيقة من غير موبايل</span><span><i>2</i>راحة '+BREAK+' دقايق</span><span><i>3</i>كرر. بعد '+CYCLE+' جلسات خد راحة '+LONG+' دقيقة</span></div></div>';
+      '<div class="pomoex"><div class="pe1"><b>إزاي الجلسة؟ (بومودورو)</b><button class="pgear" data-act="pomoset" aria-label="إعدادات العداد">⚙️</button></div><div class="pe2"><span><i>1</i>تركيز '+FOCUS+' دقيقة من غير موبايل</span><span><i>2</i>راحة '+BREAK+' دقايق</span><span><i>3</i>كرر. بعد '+CYCLE+' جلسات خد راحة '+LONG+' دقيقة</span></div></div>';
   }
   h+='<div class="sec">مهام النهارده</div><section class="card">';
   o.d.tasks.forEach(function(x){h+=taskRow(x);});
@@ -742,11 +743,24 @@ function pomoCfg(){var m=state.meta;if(!m.pomo||typeof m.pomo!=='object')m.pomo=
   p.l=Math.min(90,Math.max(5,Math.round(+p.l)||15));p.c=Math.min(8,Math.max(2,Math.round(+p.c)||4));
   p.ab=p.ab?1:0;p.af=p.af?1:0;
   FOCUS=p.f;BREAK=p.b;LONG=p.l;CYCLE=p.c;return p;}
+function pomoForm(){
+  var pc=pomoCfg();
+  return '<div class="mt">إعدادات العداد</div><div class="fld">'+
+  '<label>دقايق التركيز<input type="number" inputmode="numeric" min="5" max="120" data-pomo="f" value="'+pc.f+'"></label>'+
+  '<label>الراحة القصيرة<input type="number" inputmode="numeric" min="1" max="60" data-pomo="b" value="'+pc.b+'"></label>'+
+  '<label>الراحة الطويلة<input type="number" inputmode="numeric" min="5" max="90" data-pomo="l" value="'+pc.l+'"></label>'+
+  '<label>جلسات قبل الراحة الطويلة<input type="number" inputmode="numeric" min="2" max="8" data-pomo="c" value="'+pc.c+'"></label></div>'+
+  '<button class="mbtn ghost" data-act="pomotog" data-k="ab">الراحة تبدأ لوحدها: '+(pc.ab?'شغّال':'مقفول')+'</button>'+
+  '<button class="mbtn ghost" data-act="pomotog" data-k="af">جلسة جديدة تبدأ لوحدها: '+(pc.af?'شغّال':'مقفول')+'</button>'+
+  '<button class="mbtn" data-act="sclose">تمام</button>';
+}
 function pomoAlarm(end,txt){if(window.RescueApp&&RescueApp.scheduleTimer){try{RescueApp.scheduleTimer(end,txt);}catch(e){}}}
 function pomoAlarmOff(){if(window.RescueApp&&RescueApp.cancelTimer){try{RescueApp.cancelTimer();}catch(e){}}}
+function pomoLive(end,label){if(window.RescueApp&&RescueApp.ongoingTimer){try{RescueApp.ongoingTimer(end,label);}catch(e){}}}
 function startFocus(){
   pomoCfg();var m=state.meta;m.phase='focus';m.brkLen=0;m.timerStart=Date.now();m.timerEnd=Date.now()+FOCUS*60000;saveNow();
   pomoAlarm(m.timerEnd,'خلصت جلسة التركيز 🎉 ابدأ راحتك');
+  pomoLive(m.timerEnd,'⏱️ تركيز شغال');
   runTimer();
 }
 function timerHtml(ph){
@@ -754,7 +768,8 @@ function timerHtml(ph){
   return '<div class="mdl pomo '+(fo?'':'brk')+'"><div class="steps"><span class="'+(fo?'on':'')+'">① تركيز '+FOCUS+' د</span><span class="ar">←</span><span class="'+(fo?'':'on')+'">② راحة '+BREAK+' د</span></div>'+
     '<div class="mt">'+(fo?'وقت التركيز':'وقت الراحة')+'</div><div class="clock" id="clk">'+pad(fo?FOCUS:BREAK)+':00</div>'+
     '<div class="ms">'+(fo?'اقفل الموبايل وخلّيك في مهمة واحدة بس لحد ما العداد يخلص.':'قوم اتحرك، اشرب مية، وبعيد عن الشاشة. هنكمّل بعد العداد.')+'</div>'+
-    (fo?'<button class="mbtn ghost" data-tstop="1">وقّف الجلسة</button>':'<button class="mbtn ghost" data-tskip="1">كفاية راحة، يلا نكمّل</button>')+'</div>';
+    (fo?'<button class="mbtn ghost" data-tstop="1">وقّف الجلسة</button>':'<button class="mbtn ghost" data-tskip="1">كفاية راحة، يلا نكمّل</button>')+
+    '<button class="mbtn ghost" data-act="pomoset">⚙️ أوقات العداد</button></div>';
 }
 function runTimer(){
   var m=state.meta,ph=m.phase||'focus',end=m.timerEnd;
@@ -783,7 +798,7 @@ function finishFocus(min,full){
     var pc=pomoCfg(),isLong=(m.sessions%pc.c===0),blen=isLong?pc.l:pc.b;
     beep([523,659,784,1047],0.12);buzz([60,60,60]);confetti(90);
     m.phase='break';m.brkLen=blen;
-    if(pc.ab){m.timerStart=Date.now();m.timerEnd=Date.now()+blen*60000;saveNow();pomoAlarm(m.timerEnd,'الراحة خلصت ⏱️ يلا نكمّل');}
+    if(pc.ab){m.timerStart=Date.now();m.timerEnd=Date.now()+blen*60000;saveNow();pomoAlarm(m.timerEnd,'الراحة خلصت ⏱️ يلا نكمّل');pomoLive(m.timerEnd,isLong?'☕ راحة طويلة':'☕ راحة');}
     else saveNow();
     modal('<div class="mi">🎉</div><div class="mt">خلصت '+FOCUS+' دقيقة تركيز</div><div class="ms">دلوقتي '+blen+' دقايق راحة'+(isLong?' طويلة، تستاهلها':'')+'. ابعد عن الشاشة.</div>',pc.ab?'ابدأ الراحة':'تمام');
     nb.forEach(function(b){modal('<div class="mi">'+b[1]+'</div><div class="mt">إنجاز جديد: '+esc(b[2])+'</div><div class="ms">'+esc(b[3])+'</div>','جامد');});
@@ -1014,10 +1029,12 @@ function rpgClick(e){
   if(act==='sclose'){closeSheet();return true;}
   if(act==='brkstart'){
     var m2=state.meta,bl2=m2.brkLen||BREAK;m2.phase='break';m2.timerStart=Date.now();m2.timerEnd=Date.now()+bl2*60000;saveNow();
-    pomoAlarm(m2.timerEnd,'الراحة خلصت ⏱️ يلا نكمّل');runTimer();return true;
+    pomoAlarm(m2.timerEnd,'الراحة خلصت ⏱️ يلا نكمّل');pomoLive(m2.timerEnd,'☕ راحة');runTimer();return true;
   }
+  if(act==='pomoset'){openSheet(pomoForm());return true;}
   if(act==='pomotog'){
-    var pk=a.getAttribute('data-k'),pc2=pomoCfg();pc2[pk]=pc2[pk]?0:1;saveNow();route(true);return true;
+    var pk=a.getAttribute('data-k'),pc2=pomoCfg();pc2[pk]=pc2[pk]?0:1;saveNow();
+    if(document.getElementById('sheet'))openSheet(pomoForm());else route(true);return true;
   }
   if(act==='buy'){
     r=findReward(id);if(!r)return true;bal=balance();
