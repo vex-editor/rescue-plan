@@ -850,7 +850,41 @@ function pomoForm(){
 function pomoAlarm(end,txt){if(window.RescueApp&&RescueApp.scheduleTimer){try{RescueApp.scheduleTimer(end,txt);}catch(e){}}}
 function pomoAlarmOff(){if(window.RescueApp&&RescueApp.cancelTimer){try{RescueApp.cancelTimer();}catch(e){}}}
 function pomoAlarmPause(){if(window.RescueApp&&RescueApp.pauseAlarm){try{RescueApp.pauseAlarm();}catch(e){}}}
+var __almA=null,__almBad=false;
+function __beepOsc(freqs,dur){
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.resume)actx.resume();
+    var t0=actx.currentTime;
+    freqs.forEach(function(f,i){
+      var o=actx.createOscillator(),g=actx.createGain();
+      o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,t0+i*dur);
+      g.gain.exponentialRampToValue(0.28,t0+i*dur+0.02);
+      g.gain.exponentialRampToValue(0.0001,t0+(i+1)*dur+0.25);
+      o.connect(g);g.connect(actx.destination);
+      o.start(t0+i*dur);o.stop(t0+(i+1)*dur+0.3);
+    });
+  }catch(e){}
+}
+function alarmSoundFile(freqs,dur){
+  if(__almBad)return false;
+  try{
+    if(!__almA){
+      __almA=new Audio('alarm.mp3');
+      __almA.onerror=function(){__almBad=true;__almA=null;__beepOsc(freqs,dur);};
+    }
+    var a=__almA;if(!a)return false;
+    a.currentTime=0;
+    var p=a.play();
+    if(p&&p.catch)p.catch(function(e){if(!__almBad){__almBad=true;__almA=null;__beepOsc(freqs,dur);}});
+    setTimeout(function(){try{a.pause();a.currentTime=0;}catch(e){}},7000);
+    return true;
+  }catch(e){return false;}
+}
+document.addEventListener('pointerdown',function(){if(__almA){try{__almA.pause();__almA.currentTime=0;}catch(e){}}},{capture:true});
 function alarmBeep(freqs,dur){
+  if(alarmSoundFile(freqs,dur))return;
   try{
     actx=actx||new (window.AudioContext||window.webkitAudioContext)();
     if(actx.resume)actx.resume();
@@ -1550,4 +1584,4 @@ rpgCheck();
 
 </script>
 </body>
- </html>
+                                                                                                  </html>
