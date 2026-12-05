@@ -337,6 +337,9 @@ html,body{overflow-x:hidden}
 .exchart{width:100%;margin-top:10px}
 .card.calm{background:#F0FDF4;border:1px solid #BBF7D0}
 .examhome{margin-top:10px}
+.card .fld{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.card .fld label{font-size:12.5px;color:#475569;font-weight:700;display:flex;flex-direction:column;gap:4px}
+.card .fld input,.card .fld select,.card .fld textarea{font:inherit;font-size:15px;padding:10px 12px;border:1px solid #CBD5E1;border-radius:12px;width:100%;min-width:0;background:#fff;box-sizing:border-box;text-align:start}
 
 </style>
 </head>
@@ -1565,6 +1568,10 @@ function bossHP(sub){
   hp-=revd*2;
   EX.results.forEach(function(r){if(r.sub===sub&&r.graded&&r.score*100>=60*r.max)hp-=10;});
   return Math.max(0,hp);}
+var EXMONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function fmtDateAr(k){if(!k)return '';var a=k.split('-');if(a.length<3)return k;
+  return (+a[2])+' '+EXMONTHS[(+a[1])-1]+' '+(+a[0]);}
+function qsN(n){return n===1?'سؤال واحد':n===2?'سؤالين':n+' أسئلة';}
 function examDaysLeft(sub){var d=EX.dates[sub];if(!d)return null;
   return dayDiff(parseKey(d),today0());}
 function nearestExam(){var best=null;
@@ -1584,7 +1591,7 @@ function examDatesSheet(){
   h+='</div><button class="mbtn" data-act="sclose">تمام</button>';
   return h;}
 function viewExam(){
-  var h='<header class="top"><h1>🎓 وضع الامتحانات</h1><p>من إنهاء المنهج لليلة الامتحان</p></header>';
+  var h='<div class="wrap"><div class="top"><div><div class="ttl">🎓 وضع الامتحانات</div><div class="sub2">من إنهاء المنهج لليلة الامتحان</div></div></div>';
   h+='<section class="card"><button class="mbtn'+(EX.on?' danger':'')+'" data-act="extog">'+ (EX.on?'⏹ اقفل وضع الامتحانات':'▶️ شغّل وضع الامتحانات') +'</button>';
   if(EX.on)h+='<div class="cs" style="margin-top:8px">خطة الـ 24 أسبوع زي ما هي محفوظة — وضع الامتحانات بيضيف عليها، مش بيمسح حاجة.</div></section>';
   else h+='</section>';
@@ -1595,7 +1602,7 @@ function viewExam(){
   EXSUBJ.forEach(function(s){var n=examDaysLeft(s[0]);if(n===null)return;any=true;
     h+='<div class="excd"><span class="exs" style="background:'+s[1]+'">'+esc(s[0])+'</span>'+
     '<span class="exn">'+(n<0?'خلص':n===0?'النهارده!':n===1?'بكرة':n+' يوم')+'</span>'+
-    '<span class="exd">'+esc(EX.dates[s[0]])+(n>=30?'':n>=14?' · 🟡':n>=7?' · 🟠':' · 🔴')+'</span></div>';});
+    '<span class="exd">'+esc(fmtDateAr(EX.dates[s[0]]))+'</span></div>';});
   if(!any)h+='<div class="cs">لسه محددتش مواعيد. دوس «المواعيد» وسجّل ميعاد كل مادة.</div>';
   h+='</section>';
   /* dashboard */
@@ -1623,14 +1630,14 @@ function viewExam(){
   if(!EX.mocks.length)h+='<div class="cs">اعمل امتحان تجريبي بأسئلتك: اختيار من متعدد، صح/غلط، ومقالية. التصحيح تلقائي للاختيارات ويدوي للمقالي.</div>';
   EX.mocks.forEach(function(m){
     h+='<div class="exrow"><div class="exh"><b>'+esc(m.title)+'</b><span style="color:'+m.color+'">'+esc(m.sub)+'</span></div>'+
-    '<div class="exs2">'+m.qs.length+' سؤال · درجة '+m.max+'</div>'+
+    '<div class="exs2">'+qsN(m.qs.length)+' · درجة '+m.max+'</div>'+
     '<div class="exb"><button class="mini" data-act="exmtake" data-id="'+m.id+'">▶️ ابدأ</button>'+
     '<button class="mini" data-act="exmedit" data-id="'+m.id+'">✏️</button>'+
     '<button class="mini" data-act="exmdel" data-id="'+m.id+'">🗑</button></div></div>';});
   if(EX.results.length){h+='<div class="ct" style="margin-top:10px">📈 النتائج</div>';
     var rr=EX.results.slice().sort(function(a,b){return a.date<b.date?-1:1;});
     rr.slice(-8).forEach(function(r){var p=Math.round(r.score*100/r.max);
-      h+='<div class="exrev"><span class="ext">'+esc(r.title)+'</span><span class="exh2" style="color:'+(p>=60?'#16A34A':'#DC2626')+'">'+(r.graded?r.score+'/'+r.max+' ('+p+'%)':'يستني التصحيح اليدوي')+'</span></div>';});
+      h+='<div class="exrev"><span class="ext">'+esc(r.title)+' <small style="color:#94A3B8">'+esc(fmtDateAr(r.date))+'</small></span><span class="exh2" style="color:'+(p>=60?'#16A34A':'#DC2626')+'">'+(r.graded?r.score+'/'+r.max+' ('+p+'%)':'يستني التصحيح اليدوي')+'</span></div>';});
     h+=examChart(rr);}
   h+='</section>';
   /* bosses */
@@ -1651,12 +1658,21 @@ function viewExam(){
   else{
     h+='<section class="card"><div class="ct">🧘 وضع يوم الامتحان</div><div class="cs">بيظهر لوحده قبل أقرب امتحان بيومين، بقائمة مراجعة هادية ومن غير مقاطعات.</div></section>';
   }
-  return h;}
+  return h+'</div>';}
 function examChart(rr){
   var pts=rr.filter(function(r){return r.graded;});if(pts.length<2)return '';
-  var w=320,hgt=90,pad=8,step=(w-pad*2)/Math.max(1,pts.length-1),d='';
-  pts.slice(-12).forEach(function(r,i){var x=pad+i*step,y=hgt-8-(r.score*100/r.max)*(hgt-16)/100;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' ';});
-  return '<svg class="exchart" viewBox="0 0 '+w+' '+hgt+'"><path d="'+d+'" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/></svg><div class="cs">تحسّن درجاتك عبر الامتحانات التجريبية</div>';}
+  pts=pts.slice(-8);
+  var w=320,hgt=120,padX=18,padY=16,step=(w-padX*2)/Math.max(1,pts.length-1),d='',dots='',labels='';
+  var ys=pts.map(function(r){return r.score*100/r.max;});
+  ys.forEach(function(v,i){var x=w-padX-i*step,y=hgt-padY-(v/100)*(hgt-padY*2);
+    d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' ';
+    dots+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.6" fill="#2563EB"/>';
+    labels+='<text x="'+x.toFixed(1)+'" y="'+(y-9).toFixed(1)+'" font-size="9" fill="#475569" text-anchor="middle">'+Math.round(v)+'%</text>';});
+  return '<svg class="exchart" viewBox="0 0 '+w+' '+hgt+'" preserveAspectRatio="none" style="height:120px">'+
+    '<line x1="'+padX+'" y1="'+(hgt-padY)+'" x2="'+(w-padX)+'" y2="'+(hgt-padY)+'" stroke="#E6ECF5" stroke-width="1"/>'+
+    '<line x1="'+padX+'" y1="'+padY+'" x2="'+(w-padX)+'" y2="'+padY+'" stroke="#F1F5F9" stroke-width="1" stroke-dasharray="4 4"/>'+
+    '<path d="'+d+'" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+dots+labels+'</svg>'+
+    '<div class="cs">آخر '+pts.length+' امتحانات — النسبة المئوية لكل امتحان</div>';}
 function mockSheet(m){
   var h='<div class="mt">'+(m.id?'تعديل':'امتحان جديد')+'</div><div class="fld">'+
   '<label>اسم الامتحان<input type="text" data-exf="title" value="'+esc(m.title||'')+'" placeholder="مثال: تجريبي عربي 1"></label>'+
@@ -1673,14 +1689,14 @@ function mockSheet(m){
   '<button class="mbtn" data-act="exmsave" data-id="'+(m.id||'')+'">💾 احفظ الامتحان</button>';
   return h;}
 function viewTake(m){
-  var h='<header class="top"><h1>📝 '+esc(m.title)+'</h1><p>'+esc(m.sub)+' · '+m.qs.length+' سؤال · درجة '+m.max+'</p></header><section class="card">';
+  var h='<div class="wrap"><div class="top"><a class="back" href="#/exam">→</a><div><div class="ttl">📝 '+esc(m.title)+'</div><div class="sub2">'+esc(m.sub)+' · '+qsN(m.qs.length)+' · درجة '+m.max+'</div></div></div><section class="card">';
   m.qs.forEach(function(q,i){
     h+='<div class="exq"><div class="ext"><b>'+(i+1)+'.</b> '+esc(q.q)+' <small>('+q.m+' درجة)</small></div>';
     if(q.t==='mcq')q.o.forEach(function(o,oi){h+='<label class="exopt"><input type="radio" name="q'+i+'" value="'+oi+'"> '+esc(o)+'</label>';});
     else if(q.t==='tf')h+='<label class="exopt"><input type="radio" name="q'+i+'" value="1"> صح</label><label class="exopt"><input type="radio" name="q'+i+'" value="0"> غلط</label>';
     else h+='<textarea class="exwr" data-wr="'+i+'" rows="3" placeholder="اكتب إجابتك هنا..."></textarea>';
     h+='</div>';});
-  h+='<button class="mbtn" data-act="exmsub" data-id="'+m.id+'">✅ سلّم الامتحان</button></section>';
+  h+='<button class="mbtn" data-act="exmsub" data-id="'+m.id+'">✅ سلّم الامتحان</button></section></div>';
   return h;}
 function gradeSheet(m,res){
   var h='<div class="mt">تصحيح المقالي</div><div class="ms">الاختيارات وصح/غلط اتصححوا تلقائي: '+res.auto+'/'+res.autoMax+'. قيّم إجاباتك المقالية بنفسك بصراحة.</div>';
@@ -1892,4 +1908,4 @@ rpgCheck();
 
 </script>
 </body>
-   </html>
+ </html>
