@@ -32,12 +32,12 @@ var START=parseKey(P.start), NDAYS=P.weeks.length*7;
 
 /* ---------- state ---------- */
 function load(){
-var s=null,raw=null;
+var s=null,raw=null,o=null;
 try{raw=localStorage.getItem(KEY);s=JSON.parse(raw);}catch(e){}
+try{o=JSON.parse(localStorage.getItem(OLD));}catch(e){o=null;}
 if(!s){
 s={done:{},notes:{},rating:{},meta:{}};
-try{var o=JSON.parse(localStorage.getItem(OLD));
-if(o){for(var k in o.done)s.done[k]='legacy';s.notes=o.notes||{};s.rating=o.rating||{};}}catch(e){}
+if(o){for(var k in o.done)s.done[k]='legacy';s.notes=o.notes||{};s.rating=o.rating||{};}
 }
 s.done=s.done||{};s.notes=s.notes||{};s.rating=s.rating||{};s.meta=s.meta||{};
 var m=s.meta;
@@ -51,6 +51,17 @@ var R=m.rpg;
 R.v=1;R.spent=R.spent||0;R.purchases=R.purchases||[];R.bossWon=R.bossWon||{};R.daily=R.daily||{};R.sessDay=R.sessDay||{};R.brkDay=R.brkDay||{};
 R.focusDay=R.focusDay||{};R.comeback=R.comeback||{};R.repair=R.repair||{};R.cbSeen=R.cbSeen||{};R.lvSeen=R.lvSeen||0;R.init=R.init||0;
 if(!R.rewards)R.rewards=[{id:'d1',name:'فيلم',icon:'🎬',price:120},{id:'d2',name:'ساعة ألعاب',icon:'🎮',price:100},{id:'d3',name:'وجبة بره',icon:'🍔',price:250},{id:'d4',name:'اشتري حاجة لنفسك',icon:'🛍️',price:600}];
+/* one-time reconcile: never hide progress the old site (v1) recorded.
+v1 is kept untouched; missing completions are merged in once, then flagged in v2 meta. */
+if(o&&o.done&&!m.v1Merged){
+var added=0,lk,valid={},wi,di,ti;
+for(wi=0;wi<P.weeks.length;wi++)for(di=0;di<P.weeks[wi].days.length;di++){var ts=P.weeks[wi].days[di].tasks;for(ti=0;ti<ts.length;ti++)valid[ts[ti].id]=1;}
+for(lk in o.done){if(o.done[lk]&&!s.done[lk]&&valid[lk]){s.done[lk]='legacy';added++;}}
+for(lk in (o.notes||{})){if(!(lk in s.notes))s.notes[lk]=o.notes[lk];}
+for(lk in (o.rating||{})){if(!(lk in s.rating))s.rating[lk]=o.rating[lk];}
+m.v1Merged=1;m.v1Added=added;
+try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}
+}
 return s;
 }
 var state=load();
@@ -1217,7 +1228,7 @@ if(act==='resetask'){
 openSheet('<div class="mt">تمسح كل تقدمك؟</div><div class="ms">هتتمسح المهام والنقاط والمستويات والمشتريات. ده مفيهوش رجوع.</div><button class="mbtn danger" data-act="resetok">أيوه امسح كل حاجة</button><button class="mbtn ghost" data-act="sclose">لأ، سيبها</button>');
 return true;
 }
-if(act==='resetok'){closeSheet();localStorage.removeItem(KEY);localStorage.removeItem(OLD);state=load();rpgInit();route();return true;}
+if(act==='resetok'){closeSheet();localStorage.removeItem(KEY);localStorage.removeItem(OLD);localStorage.removeItem(OLD+'.merged');state=load();rpgInit();route();return true;}
 return false;
 }
 function subjStats(){
