@@ -769,6 +769,7 @@ function viewMe(){
     '<label class="srow"><span>جلسة جديدة تبدأ لوحدها</span><button class="tog" data-act="pomotog" data-k="af" aria-pressed="'+(pc.af?'true':'false')+'">'+(pc.af?'شغّال':'مقفول')+'</button></label>'+
     (window.RescueApp?'<div class="tsub" style="margin-top:2px">في التطبيق: العداد بيشتغل ولو قفلته، وبينبّهك بصوت منبه لما الوقت يخلص.</div>':'')+'</div>'+
     '<div class="srow col"><span>احذف تقدمك</span><button class="cta ghost danger" data-reset="1">ابدأ من الصفر</button></div></section>';
+  h+=bkCard();
   h+='<div class="sec">الصور</div><section class="card"><div class="links"><a href="'+P.links.drive+'" target="_blank" rel="noopener"><span class="ic">🖼️</span><span>مجلد الصور على درايف</span></a>'+
     '<a href="'+P.links.images+'" target="_blank" rel="noopener"><span class="ic">⬇️</span><span>صفحة تحميل الصور</span></a></div></section></div>';
   return h;
@@ -1762,6 +1763,42 @@ function examBossCheck(){
       modal('<div class="mi">🏆</div><div class="mt">هزمت زعيم '+esc(s[0])+'!</div><div class="ms">ده بمجهودك الحقيقي: مراجعات وامتحانات فعلية. مبروك يا بطل.</div>','جامد');}});}
 window.__exam={get EX(){return EX;},set EX(v){EX=v;},save:examSave,bossHP:bossHP,TASK:function(){return TASK;},state:function(){return state;},saveNow:function(){saveNow();},route:function(x){route(x);},bossCheck:examBossCheck};
 
+/* ---------- backup export / import ---------- */
+function bkCard(){
+  return '<section class="card"><div class="ct">💾 نسخة احتياطية</div><div class="cs">احفظ تقدمك كله (النقاط والمهام والامتحانات) كنص تحتفظ بيه، وارجّعه وقت ما تحب.</div>'+
+  '<button class="mbtn" data-act="bkexp">📤 صدّر نسخة</button><button class="mbtn ghost" data-act="bkimp">📥 استرجع نسخة</button></section>';
+}
+function bkBuild(){
+  var o={app:'rescue-plan',v:1,at:new Date().toISOString(),data:{}};
+  [KEY,EXKEY].forEach(function(k){var v=localStorage.getItem(k);if(v!==null)o.data[k]=v;});
+  return JSON.stringify(o);
+}
+function bkClick(e){
+  var b=e.target.closest('[data-act]');if(!b)return false;
+  var act=b.getAttribute('data-act');
+  if(act==='bkexp'){
+    var t=bkBuild(),done='';
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);done=' واتنسخت للحافظة.';}}catch(x){}
+    try{var bl=new Blob([t],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='rescue-backup-'+dkey(today0())+'.json';if(!window.RescueApp){document.body.appendChild(a);a.click();a.remove();}}catch(x){}
+    openSheet('<div class="mt">نسختك جاهزة</div><div class="ms">انسخ النص ده كله واحفظه في ملاحظات أو ابعته لنفسك.'+done+'</div><textarea class="exwr" id="bktxt" rows="6" readonly>'+esc(t)+'</textarea><button class="mbtn" data-act="bkcopy">📋 انسخ</button><button class="mbtn ghost" data-act="sclose">تمام</button>');
+    return true;}
+  if(act==='bkcopy'){var ta=document.getElementById('bktxt');if(ta){ta.select();try{document.execCommand('copy');}catch(x){}}return true;}
+  if(act==='bkimp'){
+    openSheet('<div class="mt">استرجاع نسخة</div><div class="ms">الصق النص اللي صدّرته. هنحفظ بياناتك الحالية الأول عشان تقدر ترجع لها.</div><textarea class="exwr" id="bkin" rows="6" placeholder="الصق هنا..."></textarea><button class="mbtn danger" data-act="bkok">استرجع</button><button class="mbtn ghost" data-act="sclose">لأ</button>');
+    return true;}
+  if(act==='bkok'){
+    var el=document.getElementById('bkin'),o;
+    try{o=JSON.parse(el?el.value.trim():'');}catch(x){o=null;}
+    if(!o||o.app!=='rescue-plan'||!o.data||typeof o.data!=='object'){modal('<div class="mt">النص ده مش نسخة صحيحة</div><div class="ms">متغيّرش أي حاجة في بياناتك.</div>','تمام');return true;}
+    var ok=true;
+    [KEY,EXKEY].forEach(function(k){if(o.data[k]!==undefined){try{JSON.parse(o.data[k]);}catch(x){ok=false;}}});
+    if(!ok||(o.data[KEY]===undefined&&o.data[EXKEY]===undefined)){modal('<div class="mt">النسخة تالفة</div><div class="ms">متغيّرش أي حاجة في بياناتك.</div>','تمام');return true;}
+    try{localStorage.setItem('rescue2027.backup.prev',bkBuild());}catch(x){}
+    [KEY,EXKEY].forEach(function(k){if(o.data[k]!==undefined)localStorage.setItem(k,o.data[k]);});
+    closeSheet();location.reload();return true;}
+  return false;
+}
+
 /* ---------- router ---------- */
 var app=document.getElementById('app'),nav=document.getElementById('nav');
 var TABS=[['#/','🎯','اليوم'],['#/weeks','📅','الأسابيع'],['#/map','🗺️','الخريطة'],['#/exam','🎓','الامتحان'],['#/shop','🛒','المتجر'],['#/me','🏆','أنا']];
@@ -1786,6 +1823,7 @@ function route(keep){
 document.addEventListener('click',function(e){
   if(rpgClick(e))return;
   if(examClick(e))return;
+  if(bkClick(e))return;
   var t=e.target.closest('[data-task]');
   if(t){
     var id=t.getAttribute('data-task'),on;
@@ -1854,4 +1892,4 @@ rpgCheck();
 
 </script>
 </body>
- </html>
+   </html>
