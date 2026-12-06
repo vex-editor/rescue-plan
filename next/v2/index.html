@@ -434,7 +434,7 @@ h+='<section class="card"><div class="trow"><div class="ring big" style="--p:'+o
 '<div class="tsub">'+(lv.next?'فاضل '+(lv.next-lv.xp)+' نقطة للمستوى الجاي':'وصلت لأعلى مستوى')+'</div></div></div></section>';
 h+='<div class="sec">بطلك</div><section class="card avshow">'+avatarSvg(96)+'<div class="avt" style="margin-top:6px">'+AVSTAGEN[avStage(lv.i)]+' · '+lv.icon+' '+esc(lv.name)+'</div>'+
 '<div class="avs">المرحلة البصرية بتتطور مع مستواك: مبتدئ ← فارس (م8) ← محارب (م16) ← أسطورة (م24)</div><div class="avgrid">'+
-[['sword','🗡️','سيف الزعيم','اهزم أول زعيم'],['shield','🛡️','درع التنانين','اهزم 6 زعماء'],['aura','✨','هالة النجم','اوصل المستوى 10'],['crown','👑','التاج الذهبي','سلسلة 30 يوم أو هزيمة كل الزعماء']].map(function(a){var on=avParts()[a[0]];return '<div class="avp'+(on?' on':'')+'"><div class="bi">'+(on?a[1]:'🔒')+'</div><div class="bn">'+a[2]+'</div><div class="bs">'+(on?'اتفتح ✓':a[3])+'</div></div>';}).join('')+'</div></section>';
+[['sword','🗡️','سيف الزعيم','اهزم أول زعيم'],['shield','🛡️','درع نص الطريق','اهزم الزعيم التاني'],['aura','✨','هالة النجم','اوصل المستوى 10'],['crown','👑','تاج الختام','الزعماء التلاتة أو الأسابيع التلاتة']].map(function(a){var on=avParts()[a[0]];return '<div class="avp'+(on?' on':'')+'"><div class="bi">'+(on?a[1]:'🔒')+'</div><div class="bn">'+a[2]+'</div><div class="bs">'+(on?'اتفتح ✓':a[3])+'</div></div>';}).join('')+'</div></section>';
 h+='<div class="stats"><div class="stat"><b>🔥 '+st.cur+'</b><span>سلسلتك الحالية</span></div><div class="stat"><b>🏅 '+st.best+'</b><span>أطول سلسلة</span></div>'+
 '<div class="stat"><b>⏱️ '+m.focusMin+'</b><span>دقيقة تركيز</span></div><div class="stat"><b>✅ '+Object.keys(m.closed).length+'</b><span>يوم مقفول</span></div></div>';
 var ss=subjStats(),sk=Object.keys(ss);
@@ -1634,4 +1634,4 @@ rpgCheck();
 
 </script>
 </body>
-</html>
+                                             </html>
