@@ -19,7 +19,7 @@
 <script>
 (function(){
 'use strict';
-var P=window.PLAN, KEY='rescue2027.v3', OLD='rescue2027.v1', DAYMS=86400000;
+var P=window.PLAN, KEY='rescue2027.v3', OLD='rescue2027.v3.legacy', DAYMS=86400000;
 function pad(n){return n<10?'0'+n:''+n;}
 function dkey(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 function parseKey(k){var a=k.split('-');return new Date(+a[0],+a[1]-1,+a[2]);}
@@ -1262,8 +1262,8 @@ var j={day:dkey(t),lvl:li.n,name:li.name,xp:li.xp,nxt:li.next,pct:li.pct,streak:
 try{RescueApp.syncWidget(JSON.stringify(j));}catch(e){}
 }
 /* ---------- exam mode ---------- */
-var EXKEY='rescue2027.exam.v1';
-function examLoad(){try{var x=JSON.parse(localStorage.getItem(EXKEY)||'{}');}catch(e){var x={};}
+var EXKEY='rescue2027.v3.exam.v1';
+function examLoad(){try{var raw=localStorage.getItem(EXKEY);if(raw===null){var lg=localStorage.getItem('rescue2027.exam.v1');if(lg!==null){localStorage.setItem(EXKEY,lg);raw=lg;}}var x=JSON.parse(raw||'{}');}catch(e){var x={};}
 x.on=x.on?1:0;x.dates=x.dates||{};x.rev=x.rev||{};x.hard=x.hard||{};
 x.mocks=x.mocks||[];x.results=x.results||[];x.check=x.check||[];x.bosses=x.bosses||{};x.draft=x.draft||null;return x;}
 var EX=examLoad();
@@ -1527,7 +1527,7 @@ if(!o||o.app!=='rescue-plan'||!o.data||typeof o.data!=='object'){modal('<div cla
 var ok=true;
 [KEY,EXKEY].forEach(function(k){if(o.data[k]!==undefined){try{JSON.parse(o.data[k]);}catch(x){ok=false;}}});
 if(!ok||(o.data[KEY]===undefined&&o.data[EXKEY]===undefined)){modal('<div class="mt">النسخة تالفة</div><div class="ms">متغيّرش أي حاجة في بياناتك.</div>','تمام');return true;}
-try{localStorage.setItem('rescue2027.backup.prev',bkBuild());}catch(x){}
+try{localStorage.setItem('rescue2027.v3.backup.prev',bkBuild());}catch(x){}
 [KEY,EXKEY].forEach(function(k){if(o.data[k]!==undefined)localStorage.setItem(k,o.data[k]);});
 closeSheet();location.reload();return true;}
 return false;
@@ -1634,4 +1634,4 @@ rpgCheck();
 
 </script>
 </body>
-  </html>
+</html>
