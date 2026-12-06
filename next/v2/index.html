@@ -445,7 +445,7 @@ h+='</div></section>';}
 h+='<div class="sec">الزعماء ('+Object.keys(m.rpg.bossWon).length+' من '+P.weeks.length+')</div><section class="card"><div class="bgrid bosses">';
 P.weeks.forEach(function(w,wi){var b=bossInfo(wi);h+='<a class="bdg'+(b.won?' got':'')+'" href="#/w/'+w.n+'"><div class="bi">'+(b.won?'🏆':b.emoji)+'</div><div class="bn">'+esc(b.name)+'</div><div class="bs">'+(b.won?'اتهزم':b.left+'/'+b.hp)+'</div></a>';});
 h+='</div></section>';
-h+='<div class="sec">سجل الالتزام</div><section class="card"><div class="hlegend"><span>الأسابيع من 1 لـ24 (كل عمود أسبوع)</span></div>'+heat()+'</section>';
+h+='<div class="sec">سجل الالتزام</div><section class="card"><div class="hlegend"><span>الأسابيع من 1 لـ3 (كل عمود أسبوع)</span></div>'+heat()+'</section>';
 h+='<div class="sec">الأوسمة ('+Object.keys(m.badges).length+' من '+BADGES.length+')</div><section class="card"><div class="bgrid">';
 BADGES.forEach(function(b){
 var got=!!m.badges[b[0]];
@@ -1634,4 +1634,4 @@ rpgCheck();
 
 </script>
 </body>
-                                             </html>
+  </html>
